@@ -38,7 +38,10 @@ ROCM_PACKAGES = {
     "tokenspeed-iris",
     "tokenspeed-tritonblas",
 }
-INDEX_ROOTS = ("cu129", "cu130", "cu134", "nightly", "nightly/cu130", "nightly/rocm7.2", "rocm7.2")
+INDEX_ROOTS = (
+    "cu129", "cu130", "cu134", "nightly", "nightly/cu130", "nightly/rocm7.2", "rocm7.2", "universal",
+    "archive/cu130", "archive/cu134", "archive/rocm7.2", "archive/universal",
+)
 
 
 def fetch_releases(token: str | None) -> list[dict]:

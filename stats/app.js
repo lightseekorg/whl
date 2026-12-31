@@ -108,6 +108,14 @@
     $("platform").value = state.platform;
   }
 
+  function indexNote(item, platform) {
+    if (!item.indexed) return "Not indexed";
+    const roots = item.indexed_in;
+    const archived = platform === "all" ? roots.every((root) => root.startsWith("archive/"))
+      : roots.includes("archive/" + platform) && !roots.includes(platform);
+    return archived ? "Archive only" : "";
+  }
+
   function renderSummary() {
     const {pkg, data, platform} = state;
     const scope = pkg || data;
@@ -117,7 +125,8 @@
     const releases = (item) => filtered ? item.release_list.filter((r) => r.platform === platform) : item.release_list;
     state.rows = pkg ? releases(pkg).map((r, order) => ({...r, name: r.tag, order})) : packages.map((item) => ({
       name: item.name, downloads: filtered ? item.platforms[platform].downloads : item.downloads,
-      date: releases(item)[0].date, indexed: item.indexed,
+      date: releases(item)[0].date,
+      indexNote: indexNote(item, platform),
       platforms: filtered ? [platform] : Object.keys(item.platforms).sort(),
     }));
     const latestDate = pkg && state.rows[0].date;
@@ -145,6 +154,14 @@
   function renderRows() {
     const {pkg, total, rows} = state;
     const sort = $("sort").value;
+    // The package ranking and the release list have independent sort orders.
+    const target = new URL(location.href);
+    target.searchParams.delete("sort");
+    target.hash = "";
+    if (pkg) {
+      if (state.listSort && state.listSort !== "downloads") target.searchParams.set("sort", state.listSort);
+      $("back").href = target;
+    }
     const normalize = (s) => s.toLowerCase().replace(/[-_.]+/g, "-");
     const query = normalize($("search").value.trim());
     const max = rows[0]?.downloads || 1;
@@ -156,12 +173,12 @@
     $("count").textContent = query ? `${visible.length} of ${rows.length}` : fmt(rows.length);
     $("no-results").hidden = visible.length > 0;
     $("rows").innerHTML = visible.map((item) => {
-      const url = pkg ? item.url : "#" + encodeURIComponent(item.name);
+      const url = pkg ? item.url : target.pathname + target.search + "#" + encodeURIComponent(item.name);
       const platforms = pkg ? [item.platform] : item.platforms;
       return `<tr>
         <td class="rank">${item.rank}</td>
         <td class="name"><a href="${escapeHtml(url)}">${escapeHtml(item.name)}</a>
-          ${!pkg && !item.indexed ? '<small>Not indexed</small>' : ""}</td>
+          ${item.indexNote ? `<small>${item.indexNote}</small>` : ""}</td>
         <td class="number"><div class="volume"><span class="track"><span style="width:${item.downloads / max * 100}%"></span></span>${fmt(item.downloads)}</div></td>
         <td class="share">${pct(item.downloads, total)}</td>
         <td class="platforms">${platforms.map((key) =>
@@ -172,10 +189,10 @@
     }).join("");
   }
 
-  function selectPlatform(key) {
+  function setFilter(param, value) {
     const url = new URL(location.href);
-    if (key === "all") url.searchParams.delete("platform");
-    else url.searchParams.set("platform", key);
+    if (value) url.searchParams.set(param, value);
+    else url.searchParams.delete(param);
     history.pushState(null, "", url);
     renderPage();
   }
@@ -189,22 +206,31 @@
     const platforms = (pkg || state.data).platforms;
     const platform = key && Object.hasOwn(platforms, key) ? key : "all";
     if (platform === "all" && key !== null) url.searchParams.delete("platform");
+    const defaultSort = pkg ? "latest" : "downloads";
+    const requestedSort = url.searchParams.get("sort");
+    const sorts = {downloads: "Most downloaded", latest: "Latest release", name: "Name A–Z"};
+    if (!pkg) sorts.priority = "Core first";
+    const sort = Object.hasOwn(sorts, requestedSort) ? requestedSort : defaultSort;
+    if (sort === defaultSort && requestedSort !== null) url.searchParams.delete("sort");
     if (!url.hash) url.hash = "";
     if (url.href !== location.href) history.replaceState(null, "", url);
 
-    // A platform change keeps the current search, sort and keyboard focus.
+    // Keep search and keyboard focus when only the platform or sort changes.
     if (state.rows && pkg === state.pkg) {
+      $("sort").value = sort;
       if (state.platform !== platform) {
         state.platform = platform;
         $("platform").value = platform;
         renderSummary();
+      } else {
+        renderRows();
       }
       return;
     }
     state.platform = platform;
     if (!state.pkg) {
       state.query = $("search").value;
-      state.sort = $("sort").value || "downloads";
+      state.listSort = $("sort").value || "downloads";
     }
     state.pkg = pkg;
     $("back").hidden = !pkg;
@@ -214,10 +240,8 @@
     $("search").value = pkg ? "" : state.query;
     $("search").placeholder = pkg ? "Search releases…" : "Search packages…";
     $("search").setAttribute("aria-label", $("search").placeholder);
-    $("sort").replaceChildren(new Option("Most downloaded", "downloads"), new Option("Latest release", "latest"),
-      new Option("Name A–Z", "name"));
-    if (!pkg) $("sort").add(new Option("Core first", "priority"));
-    $("sort").value = pkg ? "latest" : state.sort;
+    $("sort").replaceChildren(...Object.entries(sorts).map(([key, label]) => new Option(label, key)));
+    $("sort").value = sort;
     $("columns").innerHTML = `<tr>
       <th class="rank" title="Download rank">#</th><th>${pkg ? "Release tag" : "Package"}</th>
       <th class="number">Downloads</th><th class="share">Share</th>
@@ -437,13 +461,26 @@
       : trendChartHtml(rows, state.period, "Download changes by " + state.period);
   }
 
+  function showView() {
+    renderPage();
+    $("title").focus({preventScroll: true});
+    window.scrollTo(0, 0);
+  }
+
+  function followViewLink(event) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.pushState(null, "", event.target.closest("a").href);
+    showView();
+  }
+
   function bindEvents() {
-    $("platform").addEventListener("change", (event) => selectPlatform(event.target.value));
+    $("platform").addEventListener("change", (event) => setFilter("platform", event.target.value));
     $("legend").addEventListener("click", (event) => {
       const button = event.target.closest("button");
       if (!button) return;
       const key = button.dataset.platform;
-      selectPlatform(key === state.platform ? "all" : key);
+      setFilter("platform", key === state.platform ? null : key);
     });
     $("trend-periods").addEventListener("click", (event) => {
       if (!event.target.dataset.period) return;
@@ -451,15 +488,19 @@
       renderTrend();
     });
     $("search").addEventListener("input", renderRows);
-    $("sort").addEventListener("change", renderRows);
+    $("sort").addEventListener("change", (event) => setFilter("sort", event.target.value));
     $("clear").addEventListener("click", () => {
       $("search").value = "";
       $("search").focus();
       renderRows();
     });
+    $("back").addEventListener("click", followViewLink);
     $("rows").addEventListener("click", (event) => {
-      if (event.target.closest("a") || window.getSelection().toString()) return;
-      event.target.closest("tr")?.querySelector("a").click();
+      if (event.target.closest("a")) {
+        if (!state.pkg) followViewLink(event);
+      } else if (!window.getSelection().toString()) {
+        event.target.closest("tr")?.querySelector("a").click();
+      }
     });
     // Keep SVG labels at their intended size when the layout changes.
     let plotWidth = 0;
@@ -469,11 +510,7 @@
       plotWidth = width;
     }).observe($("plot"));
     window.addEventListener("popstate", renderPage);
-    window.addEventListener("hashchange", () => {
-      renderPage();
-      $("title").focus({preventScroll: true});
-      window.scrollTo(0, 0);
-    });
+    window.addEventListener("hashchange", showView);
   }
 
   async function fetchJson(name) {
