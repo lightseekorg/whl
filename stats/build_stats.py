@@ -25,6 +25,13 @@ PLATFORM_LABELS = {
     "universal": "Universal",
     "unknown": "Unknown",
 }
+# Native wheels can depend on Python and the OS while serving every GPU backend.
+UNIVERSAL_PACKAGES = {
+    "smg",
+    "tokenspeed-scheduler",
+    "tokenspeed-futuretensor",
+    "futuretensor",
+}
 ROCM_PACKAGES = {
     "tokenspeed-kernel-amd",
     "tokenspeed-iris",
@@ -83,6 +90,8 @@ def platform_for(tag: str, package: str, assets: list[dict]) -> str:
         return "rocm7.2"
     if package in ROCM_PACKAGES:
         return "rocm7.2"
+    if package in UNIVERSAL_PACKAGES:
+        return "universal"
     # Classify each package within the release. Source archives carry no wheel tags.
     wheels = [asset["name"] for asset in assets if asset["name"].endswith(".whl")]
     if wheels and all(name.endswith("-none-any.whl") for name in wheels):
@@ -143,7 +152,7 @@ def build(repo_root: pathlib.Path, token: str | None) -> tuple[dict, list[dict]]
     age_totals = {"0-30": 0, "31-90": 0, "91-180": 0, "181+": 0}
     total_downloads = 0
     total_assets = 0
-    release_count = 0
+    published_at: dict[str, dt.datetime] = {}
 
     for release in releases_raw:
         # A write-scoped token also lists drafts, which must not reach the public snapshot.
@@ -159,8 +168,8 @@ def build(repo_root: pathlib.Path, token: str | None) -> tuple[dict, list[dict]]
         if not by_package:
             continue
 
-        release_count += 1
         published = dt.datetime.fromisoformat(release["published_at"].replace("Z", "+00:00"))
+        published_at[release["tag_name"]] = published
         date = published.date().isoformat()
         bucket = age_bucket(published, now)
 
@@ -196,9 +205,6 @@ def build(repo_root: pathlib.Path, token: str | None) -> tuple[dict, list[dict]]
             pkg["downloads"] += downloads
             pkg["assets"] += len(assets)
             pkg["releases"] += 1
-            if date > pkg["latest_date"]:
-                pkg["latest_date"] = date
-                pkg["latest_tag"] = release["tag_name"]
             pkg_platform = pkg["platforms"].setdefault(platform, {"downloads": 0, "assets": 0, "releases": 0})
             pkg_platform["downloads"] += downloads
             pkg_platform["assets"] += len(assets)
@@ -216,7 +222,9 @@ def build(repo_root: pathlib.Path, token: str | None) -> tuple[dict, list[dict]]
     for platform, tags in platform_release_tags.items():
         platform_totals[platform]["releases"] = len(tags)
     for pkg in packages.values():
-        pkg["release_list"].sort(key=lambda item: (item["date"], item["tag"]), reverse=True)
+        pkg["release_list"].sort(key=lambda item: (published_at[item["tag"]], item["tag"]), reverse=True)
+        pkg["latest_date"] = pkg["release_list"][0]["date"]
+        pkg["latest_tag"] = pkg["release_list"][0]["tag"]
         pkg["indexed"] = bool(pkg["indexed_in"])
 
     latest = {
@@ -227,7 +235,7 @@ def build(repo_root: pathlib.Path, token: str | None) -> tuple[dict, list[dict]]
         "totals": {
             "downloads": total_downloads,
             "assets": total_assets,
-            "releases": release_count,
+            "releases": len(published_at),
             "packages": len(packages),
             "platforms": len(platform_totals),
         },

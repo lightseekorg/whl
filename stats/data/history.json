@@ -5,8 +5,8 @@
     "total": 108671,
     "platforms": {
       "cu129": 52280,
-      "universal": 18327,
-      "unknown": 15417,
+      "universal": 20515,
+      "unknown": 13229,
       "cu130": 13120,
       "rocm7.2": 9273,
       "cu134": 254
@@ -41,10 +41,10 @@
     },
     "package_platforms": {
       "futuretensor": {
-        "unknown": 15
+        "universal": 15
       },
       "smg": {
-        "unknown": 1217
+        "universal": 1217
       },
       "smg-grpc-proto": {
         "universal": 992
@@ -99,7 +99,7 @@
         "cu134": 9
       },
       "tokenspeed-futuretensor": {
-        "unknown": 15
+        "universal": 15
       },
       "tokenspeed-iris": {
         "rocm7.2": 55
@@ -122,7 +122,7 @@
         "universal": 12
       },
       "tokenspeed-scheduler": {
-        "unknown": 941
+        "universal": 941
       },
       "tokenspeed-triton-kernels": {
         "universal": 133
