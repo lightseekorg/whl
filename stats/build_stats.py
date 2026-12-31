@@ -22,7 +22,8 @@ PLATFORM_LABELS = {
     "cu134": "CUDA 13.4",
     "cu135": "CUDA 13.5",
     "rocm7.2": "ROCm 7.2",
-    "generic": "Generic / no CUDA tag",
+    "universal": "Universal",
+    "unknown": "Unknown",
 }
 ROCM_PACKAGES = {
     "tokenspeed-kernel-amd",
@@ -74,7 +75,7 @@ def package_from_asset(name: str) -> str | None:
     return base.replace("_", "-")
 
 
-def platform_for(tag: str, package: str) -> str:
+def platform_for(tag: str, package: str, assets: list[dict]) -> str:
     match = re.search(r"-(cu\d{2,3})(?:$|-)", tag)
     if match:
         return match.group(1)
@@ -82,7 +83,11 @@ def platform_for(tag: str, package: str) -> str:
         return "rocm7.2"
     if package in ROCM_PACKAGES:
         return "rocm7.2"
-    return "generic"
+    # Classify each package within the release. Source archives carry no wheel tags.
+    wheels = [asset["name"] for asset in assets if asset["name"].endswith(".whl")]
+    if wheels and all(name.endswith("-none-any.whl") for name in wheels):
+        return "universal"
+    return "unknown"
 
 
 def age_bucket(published: dt.datetime, now: dt.datetime) -> str:
@@ -161,7 +166,7 @@ def build(repo_root: pathlib.Path, token: str | None) -> tuple[dict, list[dict]]
 
         for package, assets in by_package.items():
             downloads = sum(int(asset.get("download_count", 0)) for asset in assets)
-            platform = platform_for(release["tag_name"], package)
+            platform = platform_for(release["tag_name"], package, assets)
 
             entry = {
                 "tag": release["tag_name"],

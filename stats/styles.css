@@ -12,7 +12,8 @@
 [data-platform="cu130"] { --color: #8d68e5; }
 [data-platform="cu134"] { --color: #ec6486; }
 [data-platform="rocm7.2"] { --color: #f3a332; }
-[data-platform="generic"] { --color: #14ada0; }
+[data-platform="universal"] { --color: #14ada0; }
+[data-platform="unknown"] { --color: #748399; }
 
 body {
   margin: 0;
@@ -39,8 +40,7 @@ nav, nav a, .theme-switch, .periods, .toolbar, h2, .page-title, .distribution, f
 nav { gap: 26px; min-height: 66px; }
 nav a { gap: 8px; color: var(--muted); font-weight: 500; }
 nav a:hover, .name a:hover { color: var(--blue); text-decoration: none; }
-.brand { color: var(--ink); font-size: 19px; font-weight: 700; letter-spacing: -.5px; }
-.brand img { background: white; border-radius: 6px; padding: 2px; }
+.brand img { display: block; object-fit: contain; background: white; border-radius: 6px; padding: 3px 6px; }
 .repository { margin-left: auto; }
 .repository svg { width: 19px; height: 19px; }
 .theme-switch, .periods { padding: 3px; border-radius: 9px; background: var(--canvas); }
@@ -204,7 +204,7 @@ footer span { margin-right: auto; }
 }
 @media (max-width: 670px) {
   nav { gap: 12px; min-height: 56px; font-size: 13px; }
-  nav .brand { font-size: 0; gap: 0; }
+  .brand img { width: 32px; height: 27px; padding: 2px; }
   main.wrap { padding: 22px 0; }
   .page-title { align-items: start; flex-direction: column; }
   #back + .page-title { margin-bottom: 14px; }

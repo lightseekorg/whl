@@ -4,11 +4,12 @@
     "captured_at": "2026-12-31T02:33:52Z",
     "total": 108671,
     "platforms": {
-      "cu134": 254,
       "cu129": 52280,
-      "generic": 33744,
+      "universal": 18327,
+      "unknown": 15417,
+      "cu130": 13120,
       "rocm7.2": 9273,
-      "cu130": 13120
+      "cu134": 254
     },
     "packages": {
       "futuretensor": 15,
@@ -40,19 +41,19 @@
     },
     "package_platforms": {
       "futuretensor": {
-        "generic": 15
+        "unknown": 15
       },
       "smg": {
-        "generic": 1217
+        "unknown": 1217
       },
       "smg-grpc-proto": {
-        "generic": 992
+        "universal": 992
       },
       "smg-grpc-servicer": {
-        "generic": 987
+        "universal": 987
       },
       "tokenspeed": {
-        "generic": 16005
+        "universal": 16005
       },
       "tokenspeed-deepep": {
         "cu134": 12,
@@ -70,14 +71,14 @@
         "cu129": 4680
       },
       "tokenspeed-engine": {
-        "generic": 13223
+        "unknown": 13223
       },
       "tokenspeed-fa3": {
         "cu130": 94,
         "cu129": 5622
       },
       "tokenspeed-fa4": {
-        "generic": 198
+        "universal": 198
       },
       "tokenspeed-fast-hadamard-transform": {
         "cu134": 24,
@@ -98,7 +99,7 @@
         "cu134": 9
       },
       "tokenspeed-futuretensor": {
-        "generic": 15
+        "unknown": 15
       },
       "tokenspeed-iris": {
         "rocm7.2": 55
@@ -106,7 +107,7 @@
       "tokenspeed-kernel": {
         "rocm7.2": 3925,
         "cu130": 11758,
-        "generic": 6,
+        "unknown": 6,
         "cu129": 48
       },
       "tokenspeed-kernel-amd": {
@@ -118,13 +119,13 @@
         "cu129": 7743
       },
       "tokenspeed-quack": {
-        "generic": 12
+        "universal": 12
       },
       "tokenspeed-scheduler": {
-        "generic": 941
+        "unknown": 941
       },
       "tokenspeed-triton-kernels": {
-        "generic": 133
+        "universal": 133
       },
       "tokenspeed-tritonblas": {
         "rocm7.2": 37

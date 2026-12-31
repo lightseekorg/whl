@@ -77,7 +77,7 @@
     const share = value / total * 100;
     return share > 0 && share < 0.1 ? "&lt;0.1%" : `${share.toFixed(1)}%`;
   };
-  const platformLabel = (key) => key === "generic" ? "Untagged" : state.data.platform_labels[key] || key;
+  const platformLabel = (key) => state.data.platform_labels[key] || key;
   const dateFormat = new Intl.DateTimeFormat("en-US", {
     year: "numeric", month: "short", day: "numeric", timeZone: "UTC",
   });
@@ -465,7 +465,7 @@
     if (!$("dashboard")) {
       const url = new URL(location.href);
       if (!url.searchParams.has("v")) {
-        url.searchParams.set("v", "20261231-2");
+        url.searchParams.set("v", "20261231-3");
         location.replace(url);
       }
       return;
