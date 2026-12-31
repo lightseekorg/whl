@@ -389,7 +389,7 @@ code {
   box-shadow: 0 0 0 1px var(--borderColor-accent-emphasis);
 }
 .toolbar-control { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.control-label { color: var(--fgColor-muted); font-size: 12px; white-space: nowrap; }
+.control-label { color: var(--fgColor-muted); font-size: 12px; font-weight: 400; white-space: nowrap; }
 .segmented {
   display: inline-flex;
   flex-wrap: wrap;
@@ -429,11 +429,11 @@ code {
 }
 .select-input {
   height: 32px;
-  padding: 5px 8px;
+  padding: 5px 24px 5px 8px;
   font-family: inherit;
   font-size: 12px;
   color: var(--fgColor-default);
-  background: var(--bgColor-default);
+  background-color: var(--bgColor-default);
   border: 1px solid var(--borderColor-default);
   border-radius: 6px;
 }
@@ -480,6 +480,7 @@ code {
   overflow: hidden;
 }
 .bar-fill {
+  display: block;
   height: 100%;
   min-width: 2px;
   border-radius: 6px;
@@ -675,6 +676,7 @@ button.mini-bar-row:hover span:first-child { color: var(--fgColor-accent); }
   overflow: hidden;
 }
 .mini-bar-fill {
+  display: block;
   height: 100%;
   border-radius: 6px;
   background: var(--platform-color, var(--bgColor-accent-emphasis));
@@ -773,6 +775,10 @@ button.mini-bar-row:hover span:first-child { color: var(--fgColor-accent); }
 .footer a { color: var(--fgColor-muted); }
 .footer a:hover { color: var(--fgColor-accent); }
 
+@media (max-width: 1200px) {
+  .charts-grid,
+  .detail-grid { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 1012px) {
   .page-grid { grid-template-columns: minmax(0, 1fr); }
   .sidebar { order: 2; }
@@ -784,10 +790,8 @@ button.mini-bar-row:hover span:first-child { color: var(--fgColor-accent); }
   .overview-stat { border-bottom: 1px solid var(--borderColor-default); }
   .overview-stat:nth-child(2n) { border-right: 0; }
   .overview-stat:nth-last-child(-n + 2) { border-bottom: 0; }
-  .charts-grid { grid-template-columns: minmax(0, 1fr); }
   .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpi:nth-child(2n) { border-right: 0; }
-  .detail-grid { grid-template-columns: minmax(0, 1fr); }
   .bar-row { grid-template-columns: minmax(90px, 140px) minmax(0, 1fr) 64px; }
   .mini-bar-row { grid-template-columns: 96px minmax(0, 1fr) 88px; }
 }

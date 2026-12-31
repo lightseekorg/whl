@@ -110,14 +110,14 @@
         <section class="Box toolbar" aria-label="Filters">
           <div class="search-wrap">
             <svg><use href="#octicon-search"/></svg>
-            <input id="package-search" class="form-control search-input" type="search" placeholder="Filter packages…" autocomplete="off">
+            <input id="package-search" class="form-control search-input" type="search" aria-label="Filter packages" placeholder="Filter packages…" autocomplete="off">
           </div>
           <div class="toolbar-control">
             <span class="control-label">Platform</span>
             <div class="segmented" id="platform-filter" role="group" aria-label="Platform filter"></div>
           </div>
           <div class="toolbar-control">
-            <span class="control-label">Sort</span>
+            <label class="control-label" for="package-sort">Sort</label>
             <select id="package-sort" class="form-select select-input">
               <option value="downloads">Downloads</option>
               <option value="name">Package name</option>
@@ -187,7 +187,7 @@
           </div>
         </section>
 
-        <section class="Box detail-box" id="package-detail" aria-live="polite">
+        <section class="Box detail-box" id="package-detail" aria-live="polite" aria-label="Package details" tabindex="-1">
           <div class="blankslate">Select a package to see its details.</div>
         </section>
 

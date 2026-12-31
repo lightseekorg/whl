@@ -259,7 +259,7 @@
         return `<button type="button" class="language-legend-item${active}" data-platform="${escapeHtml(platform)}" title="Filter by ${escapeHtml(platformLabel(platform))} · ${fmt(values.downloads)} downloads">
           <span class="legend-dot" data-platform="${escapeHtml(platform)}"></span>
           <span>${escapeHtml(platformLabel(platform))}</span>
-          <span>${pct(values.downloads, total)}</span>
+          <span>${fmt(values.downloads)} · ${pct(values.downloads, total)}</span>
         </button>`;
       })
       .join("");
