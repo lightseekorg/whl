@@ -1,0 +1,42 @@
+[
+  {
+    "date": "2026-12-31",
+    "captured_at": "2026-12-31T02:16:10Z",
+    "total": 108654,
+    "platforms": {
+      "cu134": 254,
+      "cu129": 52278,
+      "generic": 33735,
+      "rocm7.2": 9268,
+      "cu130": 13119
+    },
+    "packages": {
+      "futuretensor": 15,
+      "smg": 1217,
+      "smg-grpc-proto": 992,
+      "smg-grpc-servicer": 987,
+      "tokenspeed": 15999,
+      "tokenspeed-deepep": 5805,
+      "tokenspeed-deepgemm": 6160,
+      "tokenspeed-deepselect": 4839,
+      "tokenspeed-engine": 13220,
+      "tokenspeed-fa3": 5716,
+      "tokenspeed-fa4": 198,
+      "tokenspeed-fast-hadamard-transform": 5726,
+      "tokenspeed-flashkda": 5685,
+      "tokenspeed-flashmla": 5964,
+      "tokenspeed-flashmla-legacy": 9,
+      "tokenspeed-futuretensor": 15,
+      "tokenspeed-iris": 55,
+      "tokenspeed-kernel": 15733,
+      "tokenspeed-kernel-amd": 3968,
+      "tokenspeed-mooncake": 9381,
+      "tokenspeed-quack": 12,
+      "tokenspeed-scheduler": 941,
+      "tokenspeed-triton-kernels": 133,
+      "tokenspeed-tritonblas": 37,
+      "tokenspeed-trtllm-kernel": 5769,
+      "torch": 78
+    }
+  }
+]
