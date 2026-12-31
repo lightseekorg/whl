@@ -579,7 +579,7 @@ code {
 }
 .legend-item.active .legend-name { font-weight: 600; }
 .legend-item:hover .legend-name { color: var(--fgColor-accent); }
-.legend-swatch { width: 9px; height: 9px; border-radius: 3px; flex: 0 0 auto; }
+.legend-swatch { width: 9px; height: 9px; border-radius: 3px; flex: 0 0 auto; background: var(--platform-color, var(--fgColor-muted)); }
 .legend-name { flex: 1; color: var(--fgColor-default); }
 .legend-value { color: var(--fgColor-muted); font-variant-numeric: tabular-nums; }
 
@@ -625,11 +625,7 @@ code {
   background: var(--bgColor-accent-emphasis);
   opacity: 0.85;
   transition: height 240ms ease;
-  min-height: 3px;
 }
-.age-col:nth-child(2) .age-fill { opacity: 0.7; }
-.age-col:nth-child(3) .age-fill { opacity: 0.55; }
-.age-col:nth-child(4) .age-fill { opacity: 0.4; }
 .age-label { font-size: 10px; color: var(--fgColor-muted); text-align: center; line-height: 1.2; }
 
 .trend-wrap { height: 180px; }

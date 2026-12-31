@@ -245,7 +245,7 @@
       container.innerHTML = `<div class="empty-state"><svg><use href="#octicon-package"/></svg><div>No releases match this platform.</div></div>`;
       return;
     }
-    const max = list[0].downloads || 1;
+    const max = Math.max(...list.map((metric) => metric.downloads), 1);
     container.innerHTML = list
       .map((metric) => {
         const width = Math.max(1.5, (metric.downloads / max) * 100);
@@ -329,8 +329,9 @@
   function trendSnapshotValue(snapshot, selectedPackage, platform) {
     if (selectedPackage) {
       if (platform !== "all") {
-        const byPlatform = snapshot.package_platforms?.[selectedPackage];
-        if (byPlatform) return Number(byPlatform[platform] || 0);
+        // Older snapshots lack per-platform package totals.
+        if (!snapshot.package_platforms) return null;
+        return Number(snapshot.package_platforms[selectedPackage]?.[platform] || 0);
       }
       return Number(snapshot.packages?.[selectedPackage] || 0);
     }
@@ -339,24 +340,26 @@
   }
 
   function trendDailyRows(selectedPackage, platform) {
-    const history = state.history || [];
+    const history = (state.history || [])
+      .map((snapshot) => ({date: snapshot.date, total: trendSnapshotValue(snapshot, selectedPackage, platform)}))
+      .filter((snapshot) => snapshot.total !== null);
     const rows = [];
     for (let index = 1; index < history.length; index += 1) {
       const previous = history[index - 1];
       const current = history[index];
       const elapsedDays = Math.round((Date.parse(current.date) - Date.parse(previous.date)) / DAY_MS);
       if (elapsedDays <= 0) continue;
+      const increase = Math.max(0, current.total - previous.total);
       if (elapsedDays > 1) {
-        // A missing snapshot spans several days; leave gaps instead of charging them to one day.
-        for (let day = 1; day <= elapsedDays; day += 1) {
-          const date = new Date(Date.parse(previous.date) + day * DAY_MS).toISOString().slice(0, 10);
-          rows.push({date, value: null});
-        }
+        // Leave gaps in the daily view, but keep the known increase for longer periods.
+        const days = Array.from({length: elapsedDays}, (_, day) =>
+          new Date(Date.parse(previous.date) + (day + 1) * DAY_MS).toISOString().slice(0, 10)
+        );
+        const gap = {start: days[0], end: current.date, increase};
+        rows.push(...days.map((date) => ({date, value: null, gap})));
         continue;
       }
-      const before = trendSnapshotValue(previous, selectedPackage, platform);
-      const after = trendSnapshotValue(current, selectedPackage, platform);
-      rows.push({date: current.date, value: Math.max(0, after - before)});
+      rows.push({date: current.date, value: increase});
     }
     return rows;
   }
@@ -405,11 +408,15 @@
         bucket = {date: key, value: 0, hasValue: false, missing: false};
         buckets.set(key, bucket);
       }
-      if (row.value === null) {
-        bucket.missing = true;
-        continue;
+      if (row.gap) {
+        // An increase across a bucket boundary can't be split between the buckets.
+        if (periodKey(row.gap.start, period) !== periodKey(row.gap.end, period)) {
+          bucket.missing = true;
+          continue;
+        }
+        if (row.date !== row.gap.end) continue;
       }
-      bucket.value += row.value;
+      bucket.value += row.gap ? row.gap.increase : row.value;
       bucket.hasValue = true;
     }
     const rows = [...buckets.values()].map((bucket) => ({
@@ -437,7 +444,7 @@
 
   function emptyTrendHtml(period, subject) {
     const started = state.history?.[0]?.date || "today";
-    const need = period === "day" ? "snapshots from two consecutive days" : `snapshots spanning at least two ${period}s`;
+    const need = "snapshots from two consecutive days";
     const forSubject = subject ? ` for <strong>${escapeHtml(subject)}</strong>` : "";
     return `<div class="empty-state"><svg><use href="#octicon-calendar"/></svg><div>Download snapshots${forSubject} started on <strong>${escapeHtml(started)}</strong>. A ${escapeHtml(period)} trend needs ${need}.</div></div>`;
   }
@@ -514,11 +521,13 @@
     const section = $("trend-section");
     const subtitle = $("trend-subtitle");
     renderPeriodTabs($("trend-periods"));
-    const label = state.platform !== "all" ? platformLabel(state.platform) : state.selectedPackage || "All packages";
+    const label =
+      [state.selectedPackage, state.platform !== "all" && platformLabel(state.platform)].filter(Boolean).join(" · ") ||
+      "All packages";
     if (state.selectedPackage && state.platform !== "all") {
       const pkg = state.data.packages.find((item) => item.name === state.selectedPackage);
       if (pkg && metricsForPackage(pkg, state.platform).releasesCount === 0) {
-        subtitle.textContent = `${label} · no ${platformLabel(state.platform)} releases`;
+        subtitle.textContent = `${pkg.name} · no ${platformLabel(state.platform)} releases`;
         section.innerHTML = `<div class="empty-state"><svg><use href="#octicon-package"/></svg><div>No <strong>${escapeHtml(platformLabel(state.platform))}</strong> releases for <strong>${escapeHtml(pkg.name)}</strong>.</div></div>`;
         return;
       }
@@ -544,7 +553,7 @@
     }
     const subject = state.platform === "all" ? pkg.name : `${pkg.name} · ${platformLabel(state.platform)}`;
     const rows = aggregateTrendRows(trendDailyRows(pkg.name, state.platform), state.period);
-    content.innerHTML = trendChartHtml(rows, state.period, `${pkg.name} download trend by ${state.period}`, subject);
+    content.innerHTML = trendChartHtml(rows, state.period, `${subject} download trend by ${state.period}`, subject);
   }
 
   function renderTable() {
