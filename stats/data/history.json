@@ -2,10 +2,10 @@
   {
     "date": "2026-12-31",
     "captured_at": "2026-12-31T02:33:52Z",
-    "total": 108328,
+    "total": 104176,
     "platforms": {
       "cu129": 52280,
-      "universal": 33395,
+      "universal": 29243,
       "unknown": 6,
       "cu130": 13120,
       "rocm7.2": 9273,
@@ -13,9 +13,6 @@
     },
     "packages": {
       "futuretensor": 15,
-      "smg": 1217,
-      "smg-grpc-proto": 992,
-      "smg-grpc-servicer": 987,
       "tokenspeed": 16005,
       "tokenspeed-deepep": 5805,
       "tokenspeed-deepgemm": 6160,
@@ -26,12 +23,10 @@
       "tokenspeed-flashkda": 5685,
       "tokenspeed-flashmla": 5964,
       "tokenspeed-flashmla-legacy": 9,
-      "tokenspeed-futuretensor": 15,
       "tokenspeed-iris": 55,
       "tokenspeed-kernel": 15737,
       "tokenspeed-kernel-amd": 3970,
       "tokenspeed-mooncake": 9383,
-      "tokenspeed-scheduler": 941,
       "tokenspeed-tritonblas": 37,
       "tokenspeed-trtllm-kernel": 5769,
       "torch": 78
@@ -39,15 +34,6 @@
     "package_platforms": {
       "futuretensor": {
         "universal": 15
-      },
-      "smg": {
-        "universal": 1217
-      },
-      "smg-grpc-proto": {
-        "universal": 992
-      },
-      "smg-grpc-servicer": {
-        "universal": 987
       },
       "tokenspeed": {
         "universal": 16005
@@ -92,9 +78,6 @@
       "tokenspeed-flashmla-legacy": {
         "cu134": 9
       },
-      "tokenspeed-futuretensor": {
-        "universal": 15
-      },
       "tokenspeed-iris": {
         "rocm7.2": 55
       },
@@ -111,9 +94,6 @@
         "rocm7.2": 1286,
         "cu130": 354,
         "cu129": 7743
-      },
-      "tokenspeed-scheduler": {
-        "universal": 941
       },
       "tokenspeed-tritonblas": {
         "rocm7.2": 37

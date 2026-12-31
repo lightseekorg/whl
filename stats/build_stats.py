@@ -16,7 +16,16 @@ from collections import defaultdict
 
 REPO = "lightseekorg/whl"
 API_URL = f"https://api.github.com/repos/{REPO}/releases"
-EXCLUDED_PACKAGES = {"tokenspeed-fa4", "tokenspeed-quack", "tokenspeed-triton-kernels"}
+EXCLUDED_PACKAGES = {
+    "smg",
+    "smg-grpc-proto",
+    "smg-grpc-servicer",
+    "tokenspeed-fa4",
+    "tokenspeed-futuretensor",
+    "tokenspeed-quack",
+    "tokenspeed-scheduler",
+    "tokenspeed-triton-kernels",
+}
 PLATFORM_LABELS = {
     "cu129": "CUDA 12.9",
     "cu130": "CUDA 13.0",
