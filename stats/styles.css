@@ -33,7 +33,7 @@ button, select, input { font: inherit; }
 .wrap { width: min(1120px, 92%); margin: 0 auto; }
 
 header { background: var(--paper); border-bottom: 1px solid var(--line); }
-nav, nav a, .theme-switch, .periods, .toolbar, h2, .page-title, .distribution, footer {
+nav, nav a, .periods, .toolbar, h2, .page-title, .distribution, footer {
   display: flex;
   align-items: center;
 }
@@ -43,8 +43,8 @@ nav a:hover, .name a:hover { color: var(--blue); text-decoration: none; }
 .brand img { display: block; object-fit: contain; background: white; border-radius: 6px; padding: 3px 6px; }
 .repository { margin-left: auto; }
 .repository svg { width: 19px; height: 19px; }
-.theme-switch, .periods { padding: 3px; border-radius: 9px; background: var(--canvas); }
-.theme-switch button, .periods button {
+.periods { padding: 3px; border-radius: 9px; background: var(--canvas); }
+.periods button {
   display: grid;
   place-items: center;
   height: 28px;
@@ -245,7 +245,6 @@ footer span { margin-right: auto; }
 }
 @media (max-width: 420px) {
   nav { gap: 9px; }
-  .theme-switch button { min-width: 26px; padding: 0 4px; }
   .distribution { gap: 8px; }
   .ring { width: 31%; }
   #ring-label { font-size: 10px; }

@@ -1,35 +1,33 @@
 <!doctype html>
-<html lang="en" data-color-mode="auto" data-light-theme="light" data-dark-theme="dark">
+<html lang="en" data-color-mode="light" data-light-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
   <title>Package downloads · TokenSpeed</title>
   <meta name="description" content="Compare Python package downloads by platform and release using GitHub Releases data.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lightseek.org/whl/stats/">
   <meta property="og:title" content="Package downloads · TokenSpeed">
   <meta property="og:description" content="Compare Python package downloads by platform and release using GitHub Releases data.">
-  <meta property="og:image" content="https://lightseek.org/assets/brand/TS-logo.png">
+  <meta property="og:image" content="https://lightseek.org/whl/stats/ts-preview.png">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1666">
-  <meta property="og:image:height" content="1374">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="900">
   <meta property="og:image:alt" content="TokenSpeed TS monogram">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:image" content="https://lightseek.org/assets/brand/TS-logo.png">
+  <meta name="twitter:image" content="https://lightseek.org/whl/stats/ts-preview.png">
   <meta name="twitter:image:alt" content="TokenSpeed TS monogram">
   <link rel="icon" type="image/svg+xml" href="ts-logo.svg">
   <link rel="stylesheet" href="vendor/primer.css">
-  <link rel="stylesheet" href="styles.css?v=20261231-3">
-  <script src="app.js?v=20261231-5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261231-4">
+  <script src="app.js?v=20261231-6" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
     <symbol id="octicon-download" viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"/><path d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></symbol>
     <symbol id="octicon-graph" viewBox="0 0 16 16"><path d="M1.5 1.75V13.5h13.75a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1-.75-.75V1.75a.75.75 0 0 1 1.5 0Zm14.28 2.53-5.25 5.25a.75.75 0 0 1-1.06 0L7 7.06 4.28 9.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.25-3.25a.75.75 0 0 1 1.06 0L10 7.94l4.72-4.72a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042Z"/></symbol>
     <symbol id="octicon-search" viewBox="0 0 16 16"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></symbol>
-    <symbol id="octicon-sun" viewBox="0 0 16 16"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8Zm-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"/></symbol>
-    <symbol id="octicon-moon" viewBox="0 0 16 16"><path d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678Z"/></symbol>
-    <symbol id="octicon-devices" viewBox="0 0 16 16"><path d="M0 2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75V5a.75.75 0 0 1-1.5 0V2.75a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25H7A.75.75 0 0 1 7 12h-.268a5.712 5.712 0 0 1-.765 2.5H7A.75.75 0 0 1 7 16H4.5a.75.75 0 0 1-.565-1.243c.772-.885 1.193-1.716 1.292-2.757H1.75A1.75 1.75 0 0 1 0 10.25v-7.5Z"/><path d="M10.75 7h3.5c.967 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 14.25 16h-3.5A1.75 1.75 0 0 1 9 14.25v-5.5C9 7.784 9.783 7 10.75 7Zm-.25 1.75v5.5c0 .138.112.25.25.25h3.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25h-3.5a.25.25 0 0 0-.25.25Z"/></symbol>
     <symbol id="octicon-mark-github" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></symbol>
     <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="filter" viewBox="0 0 16 16"><path d="M1 5h4m4 0h6M1 11h7m4 0h3M9 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm3 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
@@ -47,11 +45,6 @@
       <a class="repository" href="https://github.com/lightseekorg/whl" aria-label="GitHub repository">
         <svg><use href="#octicon-mark-github"/></svg><span>GitHub</span>
       </a>
-      <div class="theme-switch" role="group" aria-label="Color mode">
-        <button type="button" data-theme-mode="auto" title="System theme" aria-label="System theme" aria-pressed="true"><svg><use href="#octicon-devices"/></svg></button>
-        <button type="button" data-theme-mode="light" title="Light theme" aria-label="Light theme" aria-pressed="false"><svg><use href="#octicon-sun"/></svg></button>
-        <button type="button" data-theme-mode="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false"><svg><use href="#octicon-moon"/></svg></button>
-      </div>
     </nav>
   </header>
 

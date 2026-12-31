@@ -47,30 +47,6 @@
     return index === -1 ? PRIORITY_PACKAGES.length : index;
   };
 
-  function initTheme() {
-    // Storage access throws when the browser blocks site data.
-    let saved = "auto";
-    try {
-      saved = localStorage.getItem("whl-stats-theme") || "auto";
-    } catch {}
-    const apply = (mode) => {
-      document.documentElement.dataset.colorMode = mode;
-      document.querySelectorAll("[data-theme-mode]").forEach((button) => {
-        button.setAttribute("aria-pressed", String(button.dataset.themeMode === mode));
-      });
-    };
-    apply(saved);
-    document.querySelectorAll("[data-theme-mode]").forEach((button) => {
-      button.addEventListener("click", () => {
-        const mode = button.dataset.themeMode;
-        apply(mode);
-        try {
-          localStorage.setItem("whl-stats-theme", mode);
-        } catch {}
-      });
-    });
-  }
-
   const icon = (id) => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
   const pct = (value, total) => {
     if (!total) return "—";
@@ -529,7 +505,6 @@
       }
       return;
     }
-    initTheme();
     try {
       const history = fetchJson("history").catch(() => []);
       state.data = await fetchJson("latest");
