@@ -28,6 +28,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python stats/build_stats.py
 
+      - name: Collect daily PyPI downloads
+        continue-on-error: true
+        run: python stats/build_pypi_stats.py
+
       - name: Commit and publish updated statistics
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -38,7 +42,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stats/data/latest.json stats/data/history.json
+          git add stats/data/latest.json stats/data/history.json stats/data/pypi.json
           git commit -m "Update wheel download stats"
           if ! git push; then
             git pull --rebase origin "$(git branch --show-current)"
