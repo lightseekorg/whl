@@ -9,6 +9,8 @@
     ["181+", "Published over 180 days ago", ">180 days"],
   ];
 
+  const DAY_MS = 24 * 60 * 60 * 1000;
+
   const state = {
     data: null,
     history: [],
@@ -58,7 +60,11 @@
   }
 
   function initTheme() {
-    const saved = localStorage.getItem("whl-stats-theme") || "auto";
+    // Storage access throws when the browser blocks site data.
+    let saved = "auto";
+    try {
+      saved = localStorage.getItem("whl-stats-theme") || "auto";
+    } catch {}
     const apply = (mode) => {
       document.documentElement.dataset.colorMode = mode;
       document.querySelectorAll("[data-theme-mode]").forEach((button) => {
@@ -69,8 +75,10 @@
     document.querySelectorAll("[data-theme-mode]").forEach((button) => {
       button.addEventListener("click", () => {
         const mode = button.dataset.themeMode;
-        localStorage.setItem("whl-stats-theme", mode);
         apply(mode);
+        try {
+          localStorage.setItem("whl-stats-theme", mode);
+        } catch {}
       });
     });
   }
@@ -127,13 +135,24 @@
     return { downloads, assets, releases: tags.size, packages };
   }
 
-  function renderPlatformFilter() {
+  // Re-rendering replaces the focused control, so move focus to its new counterpart.
+  function keepFocus(render) {
+    const active = document.activeElement;
+    const container = active?.closest("#top-packages, #platform-legend, #package-rows, #package-detail");
+    const attribute = ["data-package", "data-platform", "data-detail-platform"].find((name) => active?.hasAttribute(name));
+    render();
+    if (!container || !attribute || active.isConnected) return;
+    const value = CSS.escape(active.getAttribute(attribute));
+    container.querySelector(`${active.tagName}[${attribute}="${value}"]`)?.focus({ preventScroll: true });
+  }
+
+  function buildPlatformFilter() {
     const container = $("platform-filter");
     const platforms = platformOrder(Object.keys(state.data.platforms));
-    const buttons = [`<button type="button" data-platform="all" aria-pressed="${state.platform === "all"}">All platforms</button>`];
+    const buttons = [`<button type="button" data-platform="all" aria-pressed="true">All platforms</button>`];
     for (const platform of platforms) {
       buttons.push(
-        `<button type="button" data-platform="${escapeHtml(platform)}" aria-pressed="${state.platform === platform}"><span class="swatch platform-dot" data-platform="${escapeHtml(platform)}"></span>${escapeHtml(platformLabel(platform))}</button>`
+        `<button type="button" data-platform="${escapeHtml(platform)}" aria-pressed="false"><span class="swatch platform-dot" data-platform="${escapeHtml(platform)}"></span>${escapeHtml(platformLabel(platform))}</button>`
       );
     }
     container.innerHTML = buttons.join("");
@@ -142,9 +161,15 @@
     });
   }
 
+  function renderPlatformFilter() {
+    $("platform-filter").querySelectorAll("button").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.platform === state.platform));
+    });
+  }
+
   function setPlatform(platform) {
     state.platform = platform;
-    renderAll();
+    keepFocus(renderAll);
   }
 
   function renderSummary() {
@@ -267,14 +292,23 @@
     for (let index = 1; index < history.length; index += 1) {
       const previous = history[index - 1];
       const current = history[index];
+      const elapsedDays = Math.round((Date.parse(current.date) - Date.parse(previous.date)) / DAY_MS);
+      if (elapsedDays !== 1) {
+        // The increase spans several days, so leave a gap instead of charging it to one day.
+        for (let day = 1; day <= elapsedDays; day += 1) {
+          const date = new Date(Date.parse(previous.date) + day * DAY_MS).toISOString().slice(0, 10);
+          rows.push({ date, value: null });
+        }
+        continue;
+      }
       let before = 0;
       let after = 0;
-      if (selected) {
-        before = Number(previous.packages?.[selected] || 0);
-        after = Number(current.packages?.[selected] || 0);
-      } else if (state.platform !== "all") {
+      if (state.platform !== "all") {
         before = Number(previous.platforms?.[state.platform] || 0);
         after = Number(current.platforms?.[state.platform] || 0);
+      } else if (selected) {
+        before = Number(previous.packages?.[selected] || 0);
+        after = Number(current.packages?.[selected] || 0);
       } else {
         before = Number(previous.total || 0);
         after = Number(current.total || 0);
@@ -287,16 +321,13 @@
   function renderTrend() {
     const section = $("trend-section");
     const subtitle = $("trend-subtitle");
-    const label = state.selectedPackage
-      ? state.selectedPackage
-      : state.platform === "all"
-        ? "All packages"
-        : platformLabel(state.platform);
-    subtitle.textContent = `${label} · day-over-day delta from stored snapshots`;
+    const label = state.platform !== "all" ? platformLabel(state.platform) : state.selectedPackage || "All packages";
     const rows = trendSeries();
-    if (!rows.length) {
+    const gapNote = rows.some((row) => row.value === null) ? " · gaps mark missing snapshots" : "";
+    subtitle.textContent = `${label} · day-over-day delta from stored snapshots${gapNote}`;
+    if (!rows.some((row) => row.value !== null)) {
       const started = state.history?.[0]?.date || "today";
-      section.innerHTML = `<div class="empty-state"><svg><use href="#octicon-calendar"/></svg><div>Daily snapshots started on <strong>${escapeHtml(started)}</strong>. The next scheduled snapshot will populate the day-over-day chart.</div></div>`;
+      section.innerHTML = `<div class="empty-state"><svg><use href="#octicon-calendar"/></svg><div>Daily snapshots started on <strong>${escapeHtml(started)}</strong>. The day-over-day chart needs snapshots from two consecutive days.</div></div>`;
       return;
     }
     const width = 640;
@@ -310,8 +341,19 @@
       padding.left + (rows.length === 1 ? plotW / 2 : (index / (rows.length - 1)) * plotW);
     const y = (value) => padding.top + plotH - (value / niceMax) * plotH;
     const points = rows.map((row, index) => ({ ...row, x: x(index), y: y(row.value) }));
-    const linePath = points.map((point, index) => `${index ? "L" : "M"}${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(" ");
-    const areaPath = `${linePath} L${points[points.length - 1].x.toFixed(1)},${(padding.top + plotH).toFixed(1)} L${points[0].x.toFixed(1)},${(padding.top + plotH).toFixed(1)} Z`;
+    const segments = [];
+    points.forEach((point, index) => {
+      if (point.value === null) return;
+      if (!index || points[index - 1].value === null) segments.push([]);
+      segments[segments.length - 1].push(point);
+    });
+    const segmentPath = (segment) =>
+      segment.map((point, index) => `${index ? "L" : "M"}${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(" ");
+    const baseline = (padding.top + plotH).toFixed(1);
+    const linePath = segments.map(segmentPath).join(" ");
+    const areaPath = segments
+      .map((segment) => `${segmentPath(segment)} L${segment[segment.length - 1].x.toFixed(1)},${baseline} L${segment[0].x.toFixed(1)},${baseline} Z`)
+      .join(" ");
 
     const gridLines = [];
     for (let step = 0; step <= 4; step += 1) {
@@ -328,14 +370,15 @@
       const anchor = index === 0 ? "start" : index === rows.length - 1 ? "end" : "middle";
       return `<text class="trend-label" x="${point.x.toFixed(1)}" y="${height - 6}" text-anchor="${anchor}">${escapeHtml(point.date.slice(5))}</text>`;
     });
-    const dots = points.length <= 60
-      ? points
-          .map(
-            (point) =>
-              `<circle class="trend-point" cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="3"><title>${escapeHtml(point.date)}: +${fmt(point.value)} downloads</title></circle>`
-          )
-          .join("")
-      : "";
+    // A single-day segment has no line, so it always needs a dot.
+    const dots = segments
+      .filter((segment) => points.length <= 60 || segment.length === 1)
+      .flat()
+      .map(
+        (point) =>
+          `<circle class="trend-point" cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="3"><title>${escapeHtml(point.date)}: +${fmt(point.value)} downloads</title></circle>`
+      )
+      .join("");
     section.innerHTML = `<div class="trend-wrap">
       <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Daily wheel download trend">
         <defs>
@@ -385,7 +428,7 @@
         const indexed = pkg.indexed_in && pkg.indexed_in.length > 0;
         const selected = state.selectedPackage === metric.name ? " selected" : "";
         return `<tr data-package="${escapeHtml(metric.name)}" class="package-row${selected}">
-          <td><div class="pkg-cell"><span class="pkg-rank">${index + 1}</span><a class="pkg-link pkg-name" href="#${encodeURIComponent(metric.name)}">${escapeHtml(metric.name)}</a></div></td>
+          <td><div class="pkg-cell"><span class="pkg-rank">${index + 1}</span><a class="pkg-link pkg-name" data-package="${escapeHtml(metric.name)}" href="#${encodeURIComponent(metric.name)}">${escapeHtml(metric.name)}</a></div></td>
           <td class="num">${fmt(metric.downloads)}</td>
           <td class="num">${pct(metric.downloads, allTotals.downloads)}</td>
           <td>${escapeHtml(metric.latestDate || "—")}</td>
@@ -396,12 +439,18 @@
       .join("");
   }
 
-  function indexUrlFor(pkg) {
-    const paths = pkg.indexed_in || [];
-    if (!paths.length) return "";
-    const first = paths[0];
-    if (first === "tokenspeed-engine") return "https://lightseek.org/whl/tokenspeed-engine/";
-    return `https://lightseek.org/whl/${first}/${pkg.name}/`;
+  function indexLinksFor(pkg) {
+    const roots = pkg.indexed_in || [];
+    const link = (root, label) => ({
+      label,
+      url: root === "tokenspeed-engine" ? "https://lightseek.org/whl/tokenspeed-engine/" : `https://lightseek.org/whl/${root}/${pkg.name}/`,
+    });
+    const match =
+      state.platform === "all"
+        ? roots[0]
+        : roots.find((root) => root === state.platform) || roots.find((root) => root.endsWith(`/${state.platform}`));
+    // Without an index for this platform, name each alternative instead of implying a match.
+    return match ? [link(match, "View index")] : roots.map((root) => link(root, `View ${root} index`));
   }
 
   function renderDetail() {
@@ -414,7 +463,6 @@
     const full = metricsForPackage(pkg, "all");
     const metric = metricsForPackage(pkg, state.platform);
     const indexed = pkg.indexed_in && pkg.indexed_in.length > 0;
-    const indexUrl = indexUrlFor(pkg);
     const platformEntries = platformOrder(Object.keys(full.platforms))
       .map((platform) => [platform, full.platforms[platform]])
       .sort((a, b) => b[1].downloads - a[1].downloads);
@@ -430,9 +478,9 @@
       })
       .join("");
 
-    const maxAge = Math.max(...Object.values(full.age), 1);
+    const maxAge = Math.max(...Object.values(metric.age), 1);
     const ageBars = AGE_LABELS.map(([key, title, shortLabel]) => {
-      const value = full.age[key];
+      const value = metric.age[key];
       const width = value > 0 ? Math.max(2, (value / maxAge) * 100) : 0;
       return `<div class="mini-bar-row" title="${escapeHtml(title)}: ${fmt(value)} downloads">
         <span>${escapeHtml(shortLabel)}</span>
@@ -470,7 +518,10 @@
           </div>
         </div>
         <div class="detail-actions">
-          ${indexUrl ? `<a class="btn-ghost" href="${escapeHtml(indexUrl)}" target="_blank" rel="noopener"><svg><use href="#octicon-package"/></svg>View index</a>` : ""}
+          <button type="button" class="btn-ghost" data-clear-selection>Clear selection</button>
+          ${indexLinksFor(pkg)
+            .map((link) => `<a class="btn-ghost" href="${escapeHtml(link.url)}" target="_blank" rel="noopener"><svg><use href="#octicon-package"/></svg>${escapeHtml(link.label)}</a>`)
+            .join("")}
           <a class="btn-ghost" href="https://github.com/lightseekorg/whl/releases" target="_blank" rel="noopener"><svg><use href="#octicon-mark-github"/></svg>All releases</a>
         </div>
       </div>
@@ -503,6 +554,7 @@
     container.querySelectorAll("[data-detail-platform]").forEach((button) => {
       button.addEventListener("click", () => setPlatform(button.dataset.detailPlatform));
     });
+    container.querySelector("[data-clear-selection]").addEventListener("click", clearSelection);
   }
 
   function renderAll() {
@@ -522,11 +574,28 @@
     if (updateHash && location.hash !== `#${encodeURIComponent(name)}`) {
       history.replaceState(null, "", `#${encodeURIComponent(name)}`);
     }
-    renderTopPackages();
-    renderTable();
-    renderDetail();
-    renderTrend();
-    if (scroll) $("package-detail").scrollIntoView({ behavior: "smooth", block: "start" });
+    renderSelection();
+    if (scroll) scrollToDetail();
+  }
+
+  function renderSelection() {
+    keepFocus(() => {
+      renderTopPackages();
+      renderTable();
+      renderDetail();
+      renderTrend();
+    });
+  }
+
+  function clearSelection() {
+    state.selectedPackage = null;
+    history.replaceState(null, "", location.pathname + location.search);
+    renderSelection();
+    $("package-detail").focus({ preventScroll: true });
+  }
+
+  function scrollToDetail() {
+    $("package-detail").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function bindStaticEvents() {
@@ -540,13 +609,18 @@
     });
     $("package-rows").addEventListener("click", (event) => {
       const row = event.target.closest("tr[data-package]");
-      if (!row || event.target.closest("a")) return;
+      if (!row) return;
+      if (event.target.closest("a")) {
+        // Let modified clicks open a new tab; handle the rest here because re-selecting the same hash fires no event.
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+      }
       selectPackage(row.dataset.package, { scroll: true });
     });
     window.addEventListener("hashchange", () => {
       const name = decodeURIComponent(location.hash.slice(1));
       if (name && state.data?.packages.some((pkg) => pkg.name === name)) {
-        selectPackage(name, { updateHash: false });
+        selectPackage(name, { scroll: true, updateHash: false });
       }
     });
   }
@@ -562,13 +636,11 @@
       state.history = historyResponse.ok ? await historyResponse.json() : [];
       if (!Array.isArray(state.history)) state.history = [];
       const hashName = decodeURIComponent(location.hash.slice(1));
-      const initial =
-        state.data.packages.find((pkg) => pkg.name === hashName)?.name ||
-        state.data.packages[0]?.name ||
-        null;
-      state.selectedPackage = initial;
+      state.selectedPackage = state.data.packages.find((pkg) => pkg.name === hashName)?.name || null;
       bindStaticEvents();
+      buildPlatformFilter();
       renderAll();
+      if (state.selectedPackage) scrollToDetail();
     } catch (error) {
       const box = $("load-error");
       box.hidden = false;

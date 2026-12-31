@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T02:16:10Z",
+  "generated_at": "2026-12-31T02:33:52Z",
   "repo": "lightseekorg/whl",
   "platform_labels": {
     "cu129": "CUDA 12.9",
@@ -16,7 +16,7 @@
     "181+"
   ],
   "totals": {
-    "downloads": 108654,
+    "downloads": 108671,
     "assets": 3670,
     "releases": 749,
     "packages": 26,
@@ -24,22 +24,22 @@
   },
   "platforms": {
     "cu129": {
-      "downloads": 52278,
+      "downloads": 52280,
       "assets": 468,
       "releases": 63
     },
     "generic": {
-      "downloads": 33735,
+      "downloads": 33744,
       "assets": 1370,
       "releases": 318
     },
     "cu130": {
-      "downloads": 13119,
+      "downloads": 13120,
       "assets": 1129,
       "releases": 154
     },
     "rocm7.2": {
-      "downloads": 9268,
+      "downloads": 9273,
       "assets": 591,
       "releases": 199
     },
@@ -50,29 +50,29 @@
     }
   },
   "age_buckets_totals": {
-    "0-30": 18033,
-    "31-90": 36989,
-    "91-180": 50632,
-    "181+": 3000
+    "0-30": 17618,
+    "31-90": 37429,
+    "91-180": 50640,
+    "181+": 2984
   },
   "packages": [
     {
       "name": "tokenspeed",
-      "downloads": 15999,
+      "downloads": 16005,
       "assets": 198,
       "releases": 100,
       "latest_date": "2026-12-31",
       "latest_tag": "tokenspeed-nightly-v0.1.1.post20261231",
       "platforms": {
         "generic": {
-          "downloads": 15999,
+          "downloads": 16005,
           "assets": 198,
           "releases": 100
         }
       },
       "age_buckets": {
-        "0-30": 4846,
-        "31-90": 11025,
+        "0-30": 4420,
+        "31-90": 11457,
         "91-180": 128,
         "181+": 0
       },
@@ -89,7 +89,7 @@
           "date": "2026-12-31",
           "platform": "generic",
           "age": "0-30",
-          "downloads": 0,
+          "downloads": 4,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-nightly-v0.1.1.post20261231"
         },
@@ -112,6 +112,15 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-nightly-v0.1.1.post20261230"
         },
         {
+          "tag": "inferencex-glm-5.4-mi355x-34850fb0",
+          "date": "2026-12-30",
+          "platform": "generic",
+          "age": "0-30",
+          "downloads": 4,
+          "assets": 1,
+          "url": "https://github.com/lightseekorg/whl/releases/tag/inferencex-glm-5.4-mi355x-34850fb0"
+        },
+        {
           "tag": "tokenspeed-nightly-v0.1.1.post20261229",
           "date": "2026-12-29",
           "platform": "generic",
@@ -119,15 +128,6 @@
           "downloads": 49,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-nightly-v0.1.1.post20261229"
-        },
-        {
-          "tag": "inferencex-glm-5.4-mi355x-34850fb0",
-          "date": "2026-12-29",
-          "platform": "generic",
-          "age": "0-30",
-          "downloads": 4,
-          "assets": 1,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/inferencex-glm-5.4-mi355x-34850fb0"
         },
         {
           "tag": "tokenspeed-nightly-v0.1.1.post20261228",
@@ -152,7 +152,7 @@
           "date": "2026-12-26",
           "platform": "generic",
           "age": "0-30",
-          "downloads": 327,
+          "downloads": 329,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-nightly-v0.1.1.post20261226"
         },
@@ -421,7 +421,7 @@
           "tag": "tokenspeed-nightly-v0.1.1.post20261130",
           "date": "2026-11-30",
           "platform": "generic",
-          "age": "0-30",
+          "age": "31-90",
           "downloads": 432,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-nightly-v0.1.1.post20261130"
@@ -989,19 +989,19 @@
     },
     {
       "name": "tokenspeed-kernel",
-      "downloads": 15733,
+      "downloads": 15737,
       "assets": 1149,
       "releases": 199,
       "latest_date": "2026-12-31",
       "latest_tag": "tokenspeed-kernel-nightly-v0.1.5.post20261231-rocm72",
       "platforms": {
         "rocm7.2": {
-          "downloads": 3922,
+          "downloads": 3925,
           "assets": 383,
           "releases": 93
         },
         "cu130": {
-          "downloads": 11757,
+          "downloads": 11758,
           "assets": 746,
           "releases": 102
         },
@@ -1017,9 +1017,9 @@
         }
       },
       "age_buckets": {
-        "0-30": 4452,
-        "31-90": 11010,
-        "91-180": 271,
+        "0-30": 4456,
+        "31-90": 11018,
+        "91-180": 263,
         "181+": 0
       },
       "indexed_in": [
@@ -1035,7 +1035,7 @@
           "date": "2026-12-31",
           "platform": "rocm7.2",
           "age": "0-30",
-          "downloads": 4,
+          "downloads": 6,
           "assets": 4,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20261231-rocm72"
         },
@@ -1044,7 +1044,7 @@
           "date": "2026-12-31",
           "platform": "cu130",
           "age": "0-30",
-          "downloads": 8,
+          "downloads": 9,
           "assets": 7,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20261231-cu130"
         },
@@ -1076,6 +1076,15 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20261230-cu130"
         },
         {
+          "tag": "inferencex-glm-5.4-mi355x-34850fb0",
+          "date": "2026-12-30",
+          "platform": "generic",
+          "age": "0-30",
+          "downloads": 4,
+          "assets": 1,
+          "url": "https://github.com/lightseekorg/whl/releases/tag/inferencex-glm-5.4-mi355x-34850fb0"
+        },
+        {
           "tag": "tokenspeed-kernel-nightly-v0.1.5.post20261229-rocm72",
           "date": "2026-12-29",
           "platform": "rocm7.2",
@@ -1092,15 +1101,6 @@
           "downloads": 30,
           "assets": 7,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20261229-cu130"
-        },
-        {
-          "tag": "inferencex-glm-5.4-mi355x-34850fb0",
-          "date": "2026-12-29",
-          "platform": "generic",
-          "age": "0-30",
-          "downloads": 4,
-          "assets": 1,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/inferencex-glm-5.4-mi355x-34850fb0"
         },
         {
           "tag": "tokenspeed-kernel-nightly-v0.1.5.post20261228-rocm72",
@@ -1143,7 +1143,7 @@
           "date": "2026-12-26",
           "platform": "rocm7.2",
           "age": "0-30",
-          "downloads": 310,
+          "downloads": 311,
           "assets": 4,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20261226-rocm72"
         },
@@ -2744,7 +2744,7 @@
           "tag": "tokenspeed-kernel-nightly-v0.1.3.post20261001-rocm72",
           "date": "2026-10-01",
           "platform": "rocm7.2",
-          "age": "91-180",
+          "age": "31-90",
           "downloads": 8,
           "assets": 5,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.3.post20261001-rocm72"
@@ -2769,7 +2769,7 @@
         },
         {
           "tag": "tokenspeed-kernel-nightly-v0.1.3.post20260930-cu130",
-          "date": "2026-09-29",
+          "date": "2026-09-30",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 197,
@@ -2778,7 +2778,7 @@
         },
         {
           "tag": "tokenspeed-kernel-v0.1.3.dev20260723+git6da4cf59-cu130",
-          "date": "2026-07-12",
+          "date": "2026-07-23",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 11,
@@ -2787,7 +2787,7 @@
         },
         {
           "tag": "tokenspeed-kernel-v0.1.3.dev20260723+git17728e0b-cu130",
-          "date": "2026-07-12",
+          "date": "2026-07-23",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 11,
@@ -2796,7 +2796,7 @@
         },
         {
           "tag": "tokenspeed-kernel-v0.1.3.dev20260722+gitd2eb9009-cu130",
-          "date": "2026-07-12",
+          "date": "2026-07-23",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 11,
@@ -2805,7 +2805,7 @@
         },
         {
           "tag": "tokenspeed-kernel-v0.1.3-cu130",
-          "date": "2026-07-12",
+          "date": "2026-07-23",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 12,
@@ -2814,7 +2814,7 @@
         },
         {
           "tag": "tokenspeed-kernel-v0.1.3-cu129",
-          "date": "2026-07-12",
+          "date": "2026-07-23",
           "platform": "cu129",
           "age": "91-180",
           "downloads": 12,
@@ -2826,20 +2826,20 @@
     },
     {
       "name": "tokenspeed-engine",
-      "downloads": 13220,
+      "downloads": 13223,
       "assets": 282,
       "releases": 65,
       "latest_date": "2026-12-31",
       "latest_tag": "tokenspeed-engine-v0.1.1.post20261231",
       "platforms": {
         "generic": {
-          "downloads": 13220,
+          "downloads": 13223,
           "assets": 282,
           "releases": 65
         }
       },
       "age_buckets": {
-        "0-30": 4007,
+        "0-30": 4010,
         "31-90": 9213,
         "91-180": 0,
         "181+": 0
@@ -2854,7 +2854,7 @@
           "date": "2026-12-31",
           "platform": "generic",
           "age": "0-30",
-          "downloads": 0,
+          "downloads": 2,
           "assets": 4,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-engine-v0.1.1.post20261231"
         },
@@ -2877,6 +2877,15 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-engine-v0.1.1.post20261230"
         },
         {
+          "tag": "inferencex-glm-5.4-mi355x-34850fb0",
+          "date": "2026-12-30",
+          "platform": "generic",
+          "age": "0-30",
+          "downloads": 4,
+          "assets": 1,
+          "url": "https://github.com/lightseekorg/whl/releases/tag/inferencex-glm-5.4-mi355x-34850fb0"
+        },
+        {
           "tag": "tokenspeed-engine-v0.1.1.post20261229",
           "date": "2026-12-29",
           "platform": "generic",
@@ -2884,15 +2893,6 @@
           "downloads": 44,
           "assets": 4,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-engine-v0.1.1.post20261229"
-        },
-        {
-          "tag": "inferencex-glm-5.4-mi355x-34850fb0",
-          "date": "2026-12-29",
-          "platform": "generic",
-          "age": "0-30",
-          "downloads": 4,
-          "assets": 1,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/inferencex-glm-5.4-mi355x-34850fb0"
         },
         {
           "tag": "tokenspeed-engine-v0.1.1.post20261228",
@@ -2917,7 +2917,7 @@
           "date": "2026-12-26",
           "platform": "generic",
           "age": "0-30",
-          "downloads": 232,
+          "downloads": 233,
           "assets": 4,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-engine-v0.1.1.post20261226"
         },
@@ -3310,7 +3310,7 @@
         },
         {
           "tag": "tokenspeed-engine-v0.1.1",
-          "date": "2026-11-16",
+          "date": "2026-11-17",
           "platform": "generic",
           "age": "31-90",
           "downloads": 9,
@@ -3355,7 +3355,7 @@
         },
         {
           "tag": "tokenspeed-engine-v0.1.0.post20261115",
-          "date": "2026-11-14",
+          "date": "2026-11-15",
           "platform": "generic",
           "age": "31-90",
           "downloads": 15,
@@ -3439,7 +3439,7 @@
     },
     {
       "name": "tokenspeed-mooncake",
-      "downloads": 9381,
+      "downloads": 9383,
       "assets": 211,
       "releases": 28,
       "latest_date": "2026-12-15",
@@ -3456,13 +3456,13 @@
           "releases": 13
         },
         "cu129": {
-          "downloads": 7741,
+          "downloads": 7743,
           "assets": 102,
           "releases": 13
         }
       },
       "age_buckets": {
-        "0-30": 1731,
+        "0-30": 1733,
         "31-90": 2414,
         "91-180": 5207,
         "181+": 29
@@ -3496,13 +3496,13 @@
           "date": "2026-12-15",
           "platform": "cu129",
           "age": "0-30",
-          "downloads": 426,
+          "downloads": 428,
           "assets": 8,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-mooncake-v0.3.14.post20261215-cu129"
         },
         {
           "tag": "tokenspeed-mooncake-v0.3.13.post20261119-rocm7.2",
-          "date": "2026-12-02",
+          "date": "2026-12-03",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 1280,
@@ -3619,7 +3619,7 @@
         },
         {
           "tag": "tokenspeed-mooncake-v0.3.13.post20260929-cu130",
-          "date": "2026-09-26",
+          "date": "2026-09-29",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 42,
@@ -3628,7 +3628,7 @@
         },
         {
           "tag": "tokenspeed-mooncake-v0.3.13.post20260929-cu129",
-          "date": "2026-09-26",
+          "date": "2026-09-29",
           "platform": "cu129",
           "age": "91-180",
           "downloads": 243,
@@ -3637,7 +3637,7 @@
         },
         {
           "tag": "tokenspeed-mooncake-v0.3.13.post20260825-cu130",
-          "date": "2026-08-17",
+          "date": "2026-08-25",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 11,
@@ -3646,7 +3646,7 @@
         },
         {
           "tag": "tokenspeed-mooncake-v0.3.13.post20260825-cu129",
-          "date": "2026-08-17",
+          "date": "2026-08-25",
           "platform": "cu129",
           "age": "91-180",
           "downloads": 4719,
@@ -3673,7 +3673,7 @@
         },
         {
           "tag": "tokenspeed-mooncake-v0.3.12.post20260803-cu130",
-          "date": "2026-08-03",
+          "date": "2026-08-04",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 11,
@@ -3682,7 +3682,7 @@
         },
         {
           "tag": "tokenspeed-mooncake-v0.3.12.post20260803-cu129",
-          "date": "2026-08-03",
+          "date": "2026-08-04",
           "platform": "cu129",
           "age": "91-180",
           "downloads": 41,
@@ -3691,7 +3691,7 @@
         },
         {
           "tag": "tokenspeed-mooncake-v0.3.12.post20260725-cu130",
-          "date": "2026-07-24",
+          "date": "2026-07-25",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 12,
@@ -3700,7 +3700,7 @@
         },
         {
           "tag": "tokenspeed-mooncake-v0.3.12.post20260725-cu129",
-          "date": "2026-07-24",
+          "date": "2026-07-25",
           "platform": "cu129",
           "age": "91-180",
           "downloads": 9,
@@ -3709,7 +3709,7 @@
         },
         {
           "tag": "tokenspeed-mooncake-v0.3.11.post20260527-cu130",
-          "date": "2026-05-13",
+          "date": "2026-05-29",
           "platform": "cu130",
           "age": "181+",
           "downloads": 20,
@@ -3718,7 +3718,7 @@
         },
         {
           "tag": "tokenspeed-mooncake-v0.3.11.post20260527-cu129",
-          "date": "2026-05-13",
+          "date": "2026-05-29",
           "platform": "cu129",
           "age": "181+",
           "downloads": 9,
@@ -3838,7 +3838,7 @@
         },
         {
           "tag": "tokenspeed-deepgemm-v2.8.0.post20260924-cu134",
-          "date": "2026-09-23",
+          "date": "2026-09-24",
           "platform": "cu134",
           "age": "91-180",
           "downloads": 24,
@@ -3847,12 +3847,21 @@
         },
         {
           "tag": "tokenspeed-deepgemm-v2.8.0.post20260924-cu129",
-          "date": "2026-09-23",
+          "date": "2026-09-24",
           "platform": "cu129",
           "age": "91-180",
           "downloads": 426,
           "assets": 8,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-deepgemm-v2.8.0.post20260924-cu129"
+        },
+        {
+          "tag": "tokenspeed-deepgemm-v2.8.0.post20260923-cu134",
+          "date": "2026-09-23",
+          "platform": "cu134",
+          "age": "91-180",
+          "downloads": 17,
+          "assets": 8,
+          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-deepgemm-v2.8.0.post20260923-cu134"
         },
         {
           "tag": "tokenspeed-deepgemm-v2.8.0.post20260923-cu129",
@@ -3862,15 +3871,6 @@
           "downloads": 26,
           "assets": 8,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-deepgemm-v2.8.0.post20260923-cu129"
-        },
-        {
-          "tag": "tokenspeed-deepgemm-v2.8.0.post20260923-cu134",
-          "date": "2026-09-21",
-          "platform": "cu134",
-          "age": "91-180",
-          "downloads": 17,
-          "assets": 8,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-deepgemm-v2.8.0.post20260923-cu134"
         },
         {
           "tag": "tokenspeed-deepgemm-v2.8.0.post20260920-cu130",
@@ -3892,7 +3892,7 @@
         },
         {
           "tag": "tokenspeed-deepgemm-v2.8.0.post20260911-cu130",
-          "date": "2026-09-10",
+          "date": "2026-09-11",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 26,
@@ -3901,7 +3901,7 @@
         },
         {
           "tag": "tokenspeed-deepgemm-v2.8.0.post20260911-cu129",
-          "date": "2026-09-10",
+          "date": "2026-09-11",
           "platform": "cu129",
           "age": "91-180",
           "downloads": 4880,
@@ -3910,7 +3910,7 @@
         },
         {
           "tag": "tokenspeed-deepgemm-v2.8.0.post20260910-cu130",
-          "date": "2026-08-30",
+          "date": "2026-09-10",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 8,
@@ -3919,7 +3919,7 @@
         },
         {
           "tag": "tokenspeed-deepgemm-v2.8.0.post20260910-cu129",
-          "date": "2026-08-30",
+          "date": "2026-09-10",
           "platform": "cu129",
           "age": "91-180",
           "downloads": 20,
@@ -3928,7 +3928,7 @@
         },
         {
           "tag": "tokenspeed-deepgemm-v2.6.1.post20260827-cu130",
-          "date": "2026-08-29",
+          "date": "2026-08-30",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 10,
@@ -3937,7 +3937,7 @@
         },
         {
           "tag": "tokenspeed-deepgemm-v2.6.1.post20260827-cu129",
-          "date": "2026-08-29",
+          "date": "2026-08-30",
           "platform": "cu129",
           "age": "91-180",
           "downloads": 66,
@@ -3982,7 +3982,7 @@
         },
         {
           "tag": "tokenspeed-deepgemm-v2.5.0.post20260604-cu130",
-          "date": "2026-05-29",
+          "date": "2026-06-10",
           "platform": "cu130",
           "age": "181+",
           "downloads": 9,
@@ -3991,7 +3991,7 @@
         },
         {
           "tag": "tokenspeed-deepgemm-v2.5.0.post20260604-cu129",
-          "date": "2026-05-29",
+          "date": "2026-06-10",
           "platform": "cu129",
           "age": "181+",
           "downloads": 19,
@@ -4000,7 +4000,7 @@
         },
         {
           "tag": "tokenspeed-deepgemm-v2.5.0.post20260424-cu130",
-          "date": "2026-04-08",
+          "date": "2026-05-04",
           "platform": "cu130",
           "age": "181+",
           "downloads": 11,
@@ -4009,7 +4009,7 @@
         },
         {
           "tag": "tokenspeed-deepgemm-v2.5.0.post20260424-cu129",
-          "date": "2026-04-08",
+          "date": "2026-05-04",
           "platform": "cu129",
           "age": "181+",
           "downloads": 18,
@@ -4024,7 +4024,7 @@
       "downloads": 5964,
       "assets": 122,
       "releases": 19,
-      "latest_date": "2026-12-30",
+      "latest_date": "2026-12-31",
       "latest_tag": "tokenspeed-flashmla-v1.0.0.post20261230-cu134",
       "platforms": {
         "cu134": {
@@ -4057,7 +4057,7 @@
       "release_list": [
         {
           "tag": "tokenspeed-flashmla-v1.0.0.post20261230-cu134",
-          "date": "2026-12-30",
+          "date": "2026-12-31",
           "platform": "cu134",
           "age": "0-30",
           "downloads": 2,
@@ -4066,7 +4066,7 @@
         },
         {
           "tag": "tokenspeed-flashmla-v1.0.0.post20261230-cu129",
-          "date": "2026-12-30",
+          "date": "2026-12-31",
           "platform": "cu129",
           "age": "0-30",
           "downloads": 2,
@@ -4119,6 +4119,15 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-flashmla-v1.0.0.post20260924-cu129"
         },
         {
+          "tag": "tokenspeed-flashmla-v1.0.0.post20260923-cu134",
+          "date": "2026-09-23",
+          "platform": "cu134",
+          "age": "91-180",
+          "downloads": 51,
+          "assets": 8,
+          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-flashmla-v1.0.0.post20260923-cu134"
+        },
+        {
           "tag": "tokenspeed-flashmla-v1.0.0.post20260923-cu129",
           "date": "2026-09-23",
           "platform": "cu129",
@@ -4126,15 +4135,6 @@
           "downloads": 21,
           "assets": 8,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-flashmla-v1.0.0.post20260923-cu129"
-        },
-        {
-          "tag": "tokenspeed-flashmla-v1.0.0.post20260923-cu134",
-          "date": "2026-09-21",
-          "platform": "cu134",
-          "age": "91-180",
-          "downloads": 51,
-          "assets": 8,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-flashmla-v1.0.0.post20260923-cu134"
         },
         {
           "tag": "tokenspeed-flashmla-v1.0.0.post20260920-cu130",
@@ -4192,7 +4192,7 @@
         },
         {
           "tag": "tokenspeed-flashmla-v1.0.0.post20260615-cu130",
-          "date": "2026-06-10",
+          "date": "2026-06-15",
           "platform": "cu130",
           "age": "181+",
           "downloads": 8,
@@ -4201,7 +4201,7 @@
         },
         {
           "tag": "tokenspeed-flashmla-v1.0.0.post20260615-cu129",
-          "date": "2026-06-10",
+          "date": "2026-06-15",
           "platform": "cu129",
           "age": "181+",
           "downloads": 131,
@@ -4312,7 +4312,7 @@
         },
         {
           "tag": "tokenspeed-deepep-v2.1.0.post20260801-cu130",
-          "date": "2026-07-31",
+          "date": "2026-08-01",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 13,
@@ -4321,7 +4321,7 @@
         },
         {
           "tag": "tokenspeed-deepep-v2.1.0.post20260801-cu129",
-          "date": "2026-07-31",
+          "date": "2026-08-01",
           "platform": "cu129",
           "age": "91-180",
           "downloads": 33,
@@ -4371,8 +4371,8 @@
       "age_buckets": {
         "0-30": 0,
         "31-90": 0,
-        "91-180": 5582,
-        "181+": 187
+        "91-180": 5598,
+        "181+": 171
       },
       "indexed_in": [],
       "release_list": [
@@ -4395,6 +4395,15 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-trtllm-kernel-v1.3.0.post20260924-cu129"
         },
         {
+          "tag": "tokenspeed-trtllm-kernel-v1.3.0.post20260919-cu130",
+          "date": "2026-09-20",
+          "platform": "cu130",
+          "age": "91-180",
+          "downloads": 18,
+          "assets": 8,
+          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-trtllm-kernel-v1.3.0.post20260919-cu130"
+        },
+        {
           "tag": "tokenspeed-trtllm-kernel-v1.3.0.post20260919-cu129",
           "date": "2026-09-20",
           "platform": "cu129",
@@ -4404,17 +4413,8 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-trtllm-kernel-v1.3.0.post20260919-cu129"
         },
         {
-          "tag": "tokenspeed-trtllm-kernel-v1.3.0.post20260919-cu130",
-          "date": "2026-09-11",
-          "platform": "cu130",
-          "age": "91-180",
-          "downloads": 18,
-          "assets": 8,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-trtllm-kernel-v1.3.0.post20260919-cu130"
-        },
-        {
           "tag": "tokenspeed-trtllm-kernel-v1.3.0.post20260817-cu130",
-          "date": "2026-08-11",
+          "date": "2026-08-17",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 20,
@@ -4423,7 +4423,7 @@
         },
         {
           "tag": "tokenspeed-trtllm-kernel-v1.3.0.post20260817-cu129",
-          "date": "2026-08-11",
+          "date": "2026-08-17",
           "platform": "cu129",
           "age": "91-180",
           "downloads": 4905,
@@ -4441,7 +4441,7 @@
         },
         {
           "tag": "tokenspeed-trtllm-kernel-v1.3.0.post20260803-cu130",
-          "date": "2026-08-01",
+          "date": "2026-08-03",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 26,
@@ -4450,7 +4450,7 @@
         },
         {
           "tag": "tokenspeed-trtllm-kernel-v1.3.0rc22.post20260731-cu130",
-          "date": "2026-07-30",
+          "date": "2026-07-31",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 41,
@@ -4459,7 +4459,7 @@
         },
         {
           "tag": "tokenspeed-trtllm-kernel-v1.3.0rc22.post20260723-cu130",
-          "date": "2026-07-26",
+          "date": "2026-07-27",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 6,
@@ -4468,9 +4468,9 @@
         },
         {
           "tag": "tokenspeed-trtllm-kernel-v1.3.0rc20.post20260707-cu130",
-          "date": "2026-06-18",
+          "date": "2026-07-07",
           "platform": "cu130",
-          "age": "181+",
+          "age": "91-180",
           "downloads": 16,
           "assets": 8,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-trtllm-kernel-v1.3.0rc20.post20260707-cu130"
@@ -4588,7 +4588,7 @@
         },
         {
           "tag": "tokenspeed-fast-hadamard-transform-v1.1.0.post20260810-cu130",
-          "date": "2026-08-04",
+          "date": "2026-08-11",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 13,
@@ -4597,7 +4597,7 @@
         },
         {
           "tag": "tokenspeed-fast-hadamard-transform-v1.1.0.post20260810-cu129",
-          "date": "2026-08-04",
+          "date": "2026-08-11",
           "platform": "cu129",
           "age": "91-180",
           "downloads": 4998,
@@ -4606,7 +4606,7 @@
         },
         {
           "tag": "tokenspeed-fast-hadamard-transform-v1.1.0.post20260310-cu130",
-          "date": "2026-07-12",
+          "date": "2026-07-24",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 12,
@@ -4615,7 +4615,7 @@
         },
         {
           "tag": "tokenspeed-fast-hadamard-transform-v1.1.0.post20260310-cu129",
-          "date": "2026-07-12",
+          "date": "2026-07-24",
           "platform": "cu129",
           "age": "91-180",
           "downloads": 36,
@@ -4672,7 +4672,7 @@
         },
         {
           "tag": "tokenspeed-fa3-v3.0.0.post20260408-cu130",
-          "date": "2026-03-29",
+          "date": "2026-04-08",
           "platform": "cu130",
           "age": "181+",
           "downloads": 4,
@@ -4681,7 +4681,7 @@
         },
         {
           "tag": "tokenspeed-fa3-v3.0.0.post20260408-cu129",
-          "date": "2026-03-29",
+          "date": "2026-04-08",
           "platform": "cu129",
           "age": "181+",
           "downloads": 125,
@@ -4696,7 +4696,7 @@
       "downloads": 5685,
       "assets": 80,
       "releases": 10,
-      "latest_date": "2026-09-24",
+      "latest_date": "2026-09-26",
       "latest_tag": "tokenspeed-flashkda-v0.0.1.post20260901-cu134",
       "platforms": {
         "cu134": {
@@ -4725,7 +4725,7 @@
       "release_list": [
         {
           "tag": "tokenspeed-flashkda-v0.0.1.post20260901-cu134",
-          "date": "2026-09-24",
+          "date": "2026-09-26",
           "platform": "cu134",
           "age": "91-180",
           "downloads": 8,
@@ -4734,7 +4734,7 @@
         },
         {
           "tag": "tokenspeed-flashkda-v0.0.1.post20260901-cu129",
-          "date": "2026-09-24",
+          "date": "2026-09-26",
           "platform": "cu129",
           "age": "91-180",
           "downloads": 761,
@@ -4761,7 +4761,7 @@
         },
         {
           "tag": "tokenspeed-flashkda-v0.0.1.post20260729-cu130",
-          "date": "2026-07-28",
+          "date": "2026-07-30",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 10,
@@ -4770,7 +4770,7 @@
         },
         {
           "tag": "tokenspeed-flashkda-v0.0.1.post20260729-cu129",
-          "date": "2026-07-28",
+          "date": "2026-07-30",
           "platform": "cu129",
           "age": "91-180",
           "downloads": 112,
@@ -4779,7 +4779,7 @@
         },
         {
           "tag": "tokenspeed-flashkda-v0.0.1.post20260728-cu130",
-          "date": "2026-07-27",
+          "date": "2026-07-28",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 8,
@@ -4788,7 +4788,7 @@
         },
         {
           "tag": "tokenspeed-flashkda-v0.0.1.post20260728-cu129",
-          "date": "2026-07-27",
+          "date": "2026-07-28",
           "platform": "cu129",
           "age": "91-180",
           "downloads": 9,
@@ -4797,7 +4797,7 @@
         },
         {
           "tag": "tokenspeed-flashkda-v0.0.1.post20260526-cu130",
-          "date": "2026-07-25",
+          "date": "2026-07-26",
           "platform": "cu130",
           "age": "91-180",
           "downloads": 11,
@@ -4806,7 +4806,7 @@
         },
         {
           "tag": "tokenspeed-flashkda-v0.0.1.post20260526-cu129",
-          "date": "2026-07-25",
+          "date": "2026-07-26",
           "platform": "cu129",
           "age": "91-180",
           "downloads": 9,
@@ -4929,20 +4929,20 @@
     },
     {
       "name": "tokenspeed-kernel-amd",
-      "downloads": 3968,
+      "downloads": 3970,
       "assets": 196,
       "releases": 99,
       "latest_date": "2026-12-31",
       "latest_tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261231",
       "platforms": {
         "rocm7.2": {
-          "downloads": 3968,
+          "downloads": 3970,
           "assets": 196,
           "releases": 99
         }
       },
       "age_buckets": {
-        "0-30": 2258,
+        "0-30": 2260,
         "31-90": 1680,
         "91-180": 19,
         "181+": 11
@@ -4957,7 +4957,7 @@
           "date": "2026-12-31",
           "platform": "rocm7.2",
           "age": "0-30",
-          "downloads": 3,
+          "downloads": 4,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-amd-nightly-v0.1.4.post20261231"
         },
@@ -4972,7 +4972,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261230",
-          "date": "2026-12-29",
+          "date": "2026-12-30",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 26,
@@ -4981,7 +4981,7 @@
         },
         {
           "tag": "inferencex-glm-5.4-mi355x-34850fb0",
-          "date": "2026-12-29",
+          "date": "2026-12-30",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 4,
@@ -4990,7 +4990,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261229",
-          "date": "2026-12-28",
+          "date": "2026-12-29",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 20,
@@ -4999,7 +4999,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261228",
-          "date": "2026-12-27",
+          "date": "2026-12-28",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 19,
@@ -5008,7 +5008,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261227",
-          "date": "2026-12-26",
+          "date": "2026-12-27",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 49,
@@ -5017,16 +5017,16 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261226",
-          "date": "2026-12-25",
+          "date": "2026-12-26",
           "platform": "rocm7.2",
           "age": "0-30",
-          "downloads": 313,
+          "downloads": 314,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-amd-nightly-v0.1.4.post20261226"
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261225",
-          "date": "2026-12-24",
+          "date": "2026-12-25",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 12,
@@ -5035,7 +5035,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261224",
-          "date": "2026-12-23",
+          "date": "2026-12-24",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 118,
@@ -5044,7 +5044,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261223",
-          "date": "2026-12-22",
+          "date": "2026-12-23",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 15,
@@ -5053,7 +5053,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261222",
-          "date": "2026-12-21",
+          "date": "2026-12-22",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 171,
@@ -5062,7 +5062,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261221",
-          "date": "2026-12-20",
+          "date": "2026-12-21",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 17,
@@ -5071,7 +5071,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261220",
-          "date": "2026-12-19",
+          "date": "2026-12-20",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 66,
@@ -5080,7 +5080,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261219",
-          "date": "2026-12-18",
+          "date": "2026-12-19",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 20,
@@ -5089,7 +5089,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261218",
-          "date": "2026-12-17",
+          "date": "2026-12-18",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 252,
@@ -5098,7 +5098,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261217",
-          "date": "2026-12-16",
+          "date": "2026-12-17",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 46,
@@ -5107,7 +5107,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261216",
-          "date": "2026-12-15",
+          "date": "2026-12-16",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 14,
@@ -5116,7 +5116,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261215",
-          "date": "2026-12-14",
+          "date": "2026-12-15",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 68,
@@ -5125,7 +5125,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261214",
-          "date": "2026-12-13",
+          "date": "2026-12-14",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 236,
@@ -5134,7 +5134,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261213",
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 83,
@@ -5143,7 +5143,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261212",
-          "date": "2026-12-11",
+          "date": "2026-12-12",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 19,
@@ -5152,7 +5152,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261211",
-          "date": "2026-12-10",
+          "date": "2026-12-11",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 14,
@@ -5161,7 +5161,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261210",
-          "date": "2026-12-09",
+          "date": "2026-12-10",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 100,
@@ -5170,7 +5170,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261209",
-          "date": "2026-12-08",
+          "date": "2026-12-09",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 150,
@@ -5179,7 +5179,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261208",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 46,
@@ -5188,7 +5188,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261207",
-          "date": "2026-12-06",
+          "date": "2026-12-07",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 25,
@@ -5197,7 +5197,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261206",
-          "date": "2026-12-05",
+          "date": "2026-12-06",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 12,
@@ -5215,7 +5215,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261204",
-          "date": "2026-12-03",
+          "date": "2026-12-04",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 6,
@@ -5233,7 +5233,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261202",
-          "date": "2026-12-01",
+          "date": "2026-12-02",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 65,
@@ -5242,7 +5242,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261201",
-          "date": "2026-11-30",
+          "date": "2026-12-01",
           "platform": "rocm7.2",
           "age": "0-30",
           "downloads": 12,
@@ -5251,7 +5251,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261130",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 150,
@@ -5260,7 +5260,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261129",
-          "date": "2026-11-28",
+          "date": "2026-11-29",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 89,
@@ -5269,7 +5269,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261128",
-          "date": "2026-11-27",
+          "date": "2026-11-28",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 40,
@@ -5278,7 +5278,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261127",
-          "date": "2026-11-26",
+          "date": "2026-11-27",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 12,
@@ -5287,7 +5287,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261126",
-          "date": "2026-11-25",
+          "date": "2026-11-26",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 218,
@@ -5305,7 +5305,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261124",
-          "date": "2026-11-23",
+          "date": "2026-11-24",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 255,
@@ -5314,7 +5314,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261123",
-          "date": "2026-11-22",
+          "date": "2026-11-23",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 28,
@@ -5323,7 +5323,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261122",
-          "date": "2026-11-21",
+          "date": "2026-11-22",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 34,
@@ -5332,7 +5332,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261121",
-          "date": "2026-11-20",
+          "date": "2026-11-21",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 16,
@@ -5341,7 +5341,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261120",
-          "date": "2026-11-19",
+          "date": "2026-11-20",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 12,
@@ -5377,7 +5377,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261116",
-          "date": "2026-11-15",
+          "date": "2026-11-16",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 32,
@@ -5395,7 +5395,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261114",
-          "date": "2026-11-13",
+          "date": "2026-11-14",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 11,
@@ -5404,7 +5404,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261113",
-          "date": "2026-11-12",
+          "date": "2026-11-13",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 12,
@@ -5413,7 +5413,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261112",
-          "date": "2026-11-11",
+          "date": "2026-11-12",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 14,
@@ -5422,7 +5422,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261111",
-          "date": "2026-11-10",
+          "date": "2026-11-11",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 14,
@@ -5431,7 +5431,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261110",
-          "date": "2026-11-09",
+          "date": "2026-11-10",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 23,
@@ -5440,7 +5440,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261109",
-          "date": "2026-11-08",
+          "date": "2026-11-09",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 16,
@@ -5449,7 +5449,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261108",
-          "date": "2026-11-07",
+          "date": "2026-11-08",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 12,
@@ -5458,7 +5458,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261107",
-          "date": "2026-11-06",
+          "date": "2026-11-07",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 13,
@@ -5467,7 +5467,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261106",
-          "date": "2026-11-05",
+          "date": "2026-11-06",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 9,
@@ -5476,7 +5476,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261105",
-          "date": "2026-11-04",
+          "date": "2026-11-05",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 9,
@@ -5485,7 +5485,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261104",
-          "date": "2026-11-03",
+          "date": "2026-11-04",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 12,
@@ -5494,7 +5494,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261103",
-          "date": "2026-11-02",
+          "date": "2026-11-03",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 11,
@@ -5503,7 +5503,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261102",
-          "date": "2026-11-01",
+          "date": "2026-11-02",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 10,
@@ -5521,7 +5521,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261031",
-          "date": "2026-10-30",
+          "date": "2026-10-31",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 11,
@@ -5530,7 +5530,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261030",
-          "date": "2026-10-29",
+          "date": "2026-10-30",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 8,
@@ -5539,7 +5539,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261029",
-          "date": "2026-10-28",
+          "date": "2026-10-29",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 10,
@@ -5548,7 +5548,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261028",
-          "date": "2026-10-27",
+          "date": "2026-10-28",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 13,
@@ -5557,7 +5557,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261027",
-          "date": "2026-10-26",
+          "date": "2026-10-27",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 12,
@@ -5566,7 +5566,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261026",
-          "date": "2026-10-25",
+          "date": "2026-10-26",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 11,
@@ -5575,7 +5575,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261025",
-          "date": "2026-10-24",
+          "date": "2026-10-25",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 13,
@@ -5584,7 +5584,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261024",
-          "date": "2026-10-23",
+          "date": "2026-10-24",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 10,
@@ -5593,7 +5593,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261023",
-          "date": "2026-10-22",
+          "date": "2026-10-23",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 12,
@@ -5602,7 +5602,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261022",
-          "date": "2026-10-21",
+          "date": "2026-10-22",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 7,
@@ -5611,7 +5611,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261021",
-          "date": "2026-10-20",
+          "date": "2026-10-21",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 20,
@@ -5620,7 +5620,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261020",
-          "date": "2026-10-19",
+          "date": "2026-10-20",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 9,
@@ -5629,7 +5629,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261019",
-          "date": "2026-10-18",
+          "date": "2026-10-19",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 7,
@@ -5638,7 +5638,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261018",
-          "date": "2026-10-17",
+          "date": "2026-10-18",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 10,
@@ -5656,7 +5656,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261016",
-          "date": "2026-10-15",
+          "date": "2026-10-16",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 9,
@@ -5665,7 +5665,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261015",
-          "date": "2026-10-14",
+          "date": "2026-10-15",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 8,
@@ -5674,7 +5674,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261014",
-          "date": "2026-10-13",
+          "date": "2026-10-14",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 4,
@@ -5683,7 +5683,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261013",
-          "date": "2026-10-12",
+          "date": "2026-10-13",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 7,
@@ -5692,7 +5692,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261012",
-          "date": "2026-10-11",
+          "date": "2026-10-12",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 6,
@@ -5701,7 +5701,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261011",
-          "date": "2026-10-10",
+          "date": "2026-10-11",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 7,
@@ -5710,7 +5710,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261010",
-          "date": "2026-10-09",
+          "date": "2026-10-10",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 6,
@@ -5719,7 +5719,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261009",
-          "date": "2026-10-08",
+          "date": "2026-10-09",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 8,
@@ -5736,6 +5736,15 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-amd-nightly-v0.1.4.post20261008"
         },
         {
+          "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261007",
+          "date": "2026-10-07",
+          "platform": "rocm7.2",
+          "age": "31-90",
+          "downloads": 6,
+          "assets": 2,
+          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-amd-nightly-v0.1.4.post20261007"
+        },
+        {
           "tag": "tokenspeed-kernel-amd-v0.1.4",
           "date": "2026-10-06",
           "platform": "rocm7.2",
@@ -5745,17 +5754,8 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-amd-v0.1.4"
         },
         {
-          "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261007",
-          "date": "2026-10-06",
-          "platform": "rocm7.2",
-          "age": "31-90",
-          "downloads": 6,
-          "assets": 2,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-amd-nightly-v0.1.4.post20261007"
-        },
-        {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.3.post20261006",
-          "date": "2026-10-05",
+          "date": "2026-10-06",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 7,
@@ -5764,7 +5764,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.3.post20261005",
-          "date": "2026-10-04",
+          "date": "2026-10-05",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 6,
@@ -5773,7 +5773,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.3.post20261004",
-          "date": "2026-10-03",
+          "date": "2026-10-04",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 6,
@@ -5782,7 +5782,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.3.post20261003",
-          "date": "2026-10-02",
+          "date": "2026-10-03",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 5,
@@ -5791,7 +5791,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.3.post20261002",
-          "date": "2026-10-01",
+          "date": "2026-10-02",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 5,
@@ -5800,7 +5800,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.3.post20261001",
-          "date": "2026-09-30",
+          "date": "2026-10-01",
           "platform": "rocm7.2",
           "age": "91-180",
           "downloads": 6,
@@ -5818,7 +5818,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-v0.1.2",
-          "date": "2026-07-12",
+          "date": "2026-07-19",
           "platform": "rocm7.2",
           "age": "91-180",
           "downloads": 4,
@@ -5827,7 +5827,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-v0.1.1",
-          "date": "2026-06-18",
+          "date": "2026-06-25",
           "platform": "rocm7.2",
           "age": "181+",
           "downloads": 5,
@@ -5836,7 +5836,7 @@
         },
         {
           "tag": "tokenspeed-kernel-amd-v0.1.0",
-          "date": "2026-06-18",
+          "date": "2026-06-24",
           "platform": "rocm7.2",
           "age": "181+",
           "downloads": 6,
@@ -6133,7 +6133,7 @@
         },
         {
           "tag": "smg-post20261125",
-          "date": "2026-11-24",
+          "date": "2026-11-25",
           "platform": "generic",
           "age": "31-90",
           "downloads": 2,
@@ -6457,7 +6457,7 @@
         },
         {
           "tag": "smg-post20261017",
-          "date": "2026-10-16",
+          "date": "2026-10-17",
           "platform": "generic",
           "age": "31-90",
           "downloads": 8,
@@ -6556,7 +6556,7 @@
         },
         {
           "tag": "smg-post20261009",
-          "date": "2026-10-07",
+          "date": "2026-10-08",
           "platform": "generic",
           "age": "31-90",
           "downloads": 6,
@@ -6628,7 +6628,7 @@
         },
         {
           "tag": "smg-dev-19",
-          "date": "2026-05-12",
+          "date": "2026-05-13",
           "platform": "generic",
           "age": "181+",
           "downloads": 9,
@@ -6943,7 +6943,7 @@
         },
         {
           "tag": "smg-post20261125",
-          "date": "2026-11-24",
+          "date": "2026-11-25",
           "platform": "generic",
           "age": "31-90",
           "downloads": 2,
@@ -7267,7 +7267,7 @@
         },
         {
           "tag": "smg-post20261017",
-          "date": "2026-10-16",
+          "date": "2026-10-17",
           "platform": "generic",
           "age": "31-90",
           "downloads": 2,
@@ -7366,7 +7366,7 @@
         },
         {
           "tag": "smg-post20261009",
-          "date": "2026-10-07",
+          "date": "2026-10-08",
           "platform": "generic",
           "age": "31-90",
           "downloads": 4,
@@ -7438,7 +7438,7 @@
         },
         {
           "tag": "smg-dev-19",
-          "date": "2026-05-12",
+          "date": "2026-05-13",
           "platform": "generic",
           "age": "181+",
           "downloads": 7,
@@ -7753,7 +7753,7 @@
         },
         {
           "tag": "smg-post20261125",
-          "date": "2026-11-24",
+          "date": "2026-11-25",
           "platform": "generic",
           "age": "31-90",
           "downloads": 2,
@@ -8077,7 +8077,7 @@
         },
         {
           "tag": "smg-post20261017",
-          "date": "2026-10-16",
+          "date": "2026-10-17",
           "platform": "generic",
           "age": "31-90",
           "downloads": 3,
@@ -8176,7 +8176,7 @@
         },
         {
           "tag": "smg-post20261009",
-          "date": "2026-10-07",
+          "date": "2026-10-08",
           "platform": "generic",
           "age": "31-90",
           "downloads": 4,
@@ -8248,7 +8248,7 @@
         },
         {
           "tag": "smg-dev-19",
-          "date": "2026-05-12",
+          "date": "2026-05-13",
           "platform": "generic",
           "age": "181+",
           "downloads": 8,
@@ -8498,7 +8498,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.36",
-          "date": "2026-10-13",
+          "date": "2026-10-14",
           "platform": "generic",
           "age": "31-90",
           "downloads": 26,
@@ -8624,7 +8624,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.22",
-          "date": "2026-09-24",
+          "date": "2026-09-25",
           "platform": "generic",
           "age": "91-180",
           "downloads": 10,
@@ -8642,7 +8642,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.20",
-          "date": "2026-09-11",
+          "date": "2026-09-19",
           "platform": "generic",
           "age": "91-180",
           "downloads": 11,
@@ -8651,7 +8651,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.19",
-          "date": "2026-09-11",
+          "date": "2026-09-19",
           "platform": "generic",
           "age": "91-180",
           "downloads": 10,
@@ -8660,7 +8660,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.17",
-          "date": "2026-09-11",
+          "date": "2026-09-17",
           "platform": "generic",
           "age": "91-180",
           "downloads": 11,
@@ -8669,7 +8669,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.14",
-          "date": "2026-09-11",
+          "date": "2026-09-12",
           "platform": "generic",
           "age": "91-180",
           "downloads": 12,
@@ -8678,7 +8678,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.13",
-          "date": "2026-08-30",
+          "date": "2026-09-10",
           "platform": "generic",
           "age": "91-180",
           "downloads": 10,
@@ -8687,7 +8687,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.12",
-          "date": "2026-08-30",
+          "date": "2026-09-09",
           "platform": "generic",
           "age": "91-180",
           "downloads": 10,
@@ -8696,7 +8696,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.11",
-          "date": "2026-08-30",
+          "date": "2026-08-31",
           "platform": "generic",
           "age": "91-180",
           "downloads": 10,
@@ -8714,7 +8714,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.9",
-          "date": "2026-08-17",
+          "date": "2026-08-22",
           "platform": "generic",
           "age": "91-180",
           "downloads": 11,
@@ -8723,7 +8723,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.8",
-          "date": "2026-08-17",
+          "date": "2026-08-20",
           "platform": "generic",
           "age": "91-180",
           "downloads": 10,
@@ -8732,7 +8732,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.7",
-          "date": "2026-08-11",
+          "date": "2026-08-14",
           "platform": "generic",
           "age": "91-180",
           "downloads": 10,
@@ -8741,7 +8741,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.6",
-          "date": "2026-08-11",
+          "date": "2026-08-12",
           "platform": "generic",
           "age": "91-180",
           "downloads": 10,
@@ -8750,7 +8750,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.5",
-          "date": "2026-08-04",
+          "date": "2026-08-10",
           "platform": "generic",
           "age": "91-180",
           "downloads": 10,
@@ -8759,7 +8759,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.4",
-          "date": "2026-08-01",
+          "date": "2026-08-03",
           "platform": "generic",
           "age": "91-180",
           "downloads": 10,
@@ -8768,7 +8768,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.3",
-          "date": "2026-07-12",
+          "date": "2026-07-22",
           "platform": "generic",
           "age": "91-180",
           "downloads": 11,
@@ -8777,7 +8777,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.2",
-          "date": "2026-07-12",
+          "date": "2026-07-14",
           "platform": "generic",
           "age": "91-180",
           "downloads": 10,
@@ -8786,7 +8786,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.1",
-          "date": "2026-07-12",
+          "date": "2026-07-14",
           "platform": "generic",
           "age": "91-180",
           "downloads": 10,
@@ -8795,7 +8795,7 @@
         },
         {
           "tag": "tokenspeed-scheduler-v0.1.0",
-          "date": "2026-07-07",
+          "date": "2026-07-09",
           "platform": "generic",
           "age": "91-180",
           "downloads": 10,
@@ -8810,7 +8810,7 @@
       "downloads": 198,
       "assets": 7,
       "releases": 7,
-      "latest_date": "2026-09-21",
+      "latest_date": "2026-09-23",
       "latest_tag": "tokenspeed-fa4-v4.0.0.post20260923",
       "platforms": {
         "generic": {
@@ -8829,7 +8829,7 @@
       "release_list": [
         {
           "tag": "tokenspeed-fa4-v4.0.0.post20260923",
-          "date": "2026-09-21",
+          "date": "2026-09-23",
           "platform": "generic",
           "age": "91-180",
           "downloads": 18,
@@ -8838,7 +8838,7 @@
         },
         {
           "tag": "tokenspeed-fa4-v4.0.0.post20260829",
-          "date": "2026-08-27",
+          "date": "2026-08-29",
           "platform": "generic",
           "age": "91-180",
           "downloads": 14,
@@ -8847,7 +8847,7 @@
         },
         {
           "tag": "tokenspeed-fa4-v4.0.0.post20260815",
-          "date": "2026-08-25",
+          "date": "2026-08-27",
           "platform": "generic",
           "age": "91-180",
           "downloads": 4,
@@ -8856,7 +8856,7 @@
         },
         {
           "tag": "tokenspeed-fa4-v4.0.0.post20260710",
-          "date": "2026-07-10",
+          "date": "2026-07-11",
           "platform": "generic",
           "age": "91-180",
           "downloads": 144,
@@ -8865,7 +8865,7 @@
         },
         {
           "tag": "tokenspeed-fa4-v4.0.0.post20260706",
-          "date": "2026-07-07",
+          "date": "2026-07-10",
           "platform": "generic",
           "age": "91-180",
           "downloads": 7,
@@ -8874,7 +8874,7 @@
         },
         {
           "tag": "tokenspeed-fa4-v4.0.0.post20260524",
-          "date": "2026-06-15",
+          "date": "2026-06-18",
           "platform": "generic",
           "age": "181+",
           "downloads": 5,
@@ -8883,7 +8883,7 @@
         },
         {
           "tag": "tokenspeed-fa4-v4.0.0.post20260510",
-          "date": "2026-05-04",
+          "date": "2026-05-10",
           "platform": "generic",
           "age": "181+",
           "downloads": 6,
@@ -8977,7 +8977,7 @@
       "downloads": 55,
       "assets": 4,
       "releases": 4,
-      "latest_date": "2026-10-31",
+      "latest_date": "2026-11-01",
       "latest_tag": "tokenspeed-iris-v0.0.0.post20261031",
       "platforms": {
         "rocm7.2": {
@@ -8996,7 +8996,7 @@
       "release_list": [
         {
           "tag": "tokenspeed-iris-v0.0.0.post20261031",
-          "date": "2026-10-31",
+          "date": "2026-11-01",
           "platform": "rocm7.2",
           "age": "31-90",
           "downloads": 4,
@@ -9176,7 +9176,7 @@
       "downloads": 12,
       "assets": 1,
       "releases": 1,
-      "latest_date": "2026-09-21",
+      "latest_date": "2026-09-23",
       "latest_tag": "tokenspeed-quack-v0.6.4.post20260923",
       "platforms": {
         "generic": {
@@ -9195,7 +9195,7 @@
       "release_list": [
         {
           "tag": "tokenspeed-quack-v0.6.4.post20260923",
-          "date": "2026-09-21",
+          "date": "2026-09-23",
           "platform": "generic",
           "age": "91-180",
           "downloads": 12,

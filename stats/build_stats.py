@@ -85,8 +85,8 @@ def platform_for(tag: str, package: str) -> str:
     return "generic"
 
 
-def age_bucket(created: dt.datetime, now: dt.datetime) -> str:
-    days = max(0, (now - created).days)
+def age_bucket(published: dt.datetime, now: dt.datetime) -> str:
+    days = max(0, (now - published).days)
     if days <= 30:
         return "0-30"
     if days <= 90:
@@ -141,6 +141,9 @@ def build(repo_root: pathlib.Path, token: str | None) -> tuple[dict, list[dict]]
     release_count = 0
 
     for release in releases_raw:
+        # A write-scoped token also lists drafts, which must not reach the public snapshot.
+        if release.get("draft") or not release.get("published_at"):
+            continue
         by_package: dict[str, list[dict]] = defaultdict(list)
         for asset in release.get("assets", []):
             if not asset.get("name", "").endswith((".whl", ".tar.gz")):
@@ -152,9 +155,9 @@ def build(repo_root: pathlib.Path, token: str | None) -> tuple[dict, list[dict]]
             continue
 
         release_count += 1
-        created = dt.datetime.fromisoformat(release["created_at"].replace("Z", "+00:00"))
-        date = created.date().isoformat()
-        bucket = age_bucket(created, now)
+        published = dt.datetime.fromisoformat(release["published_at"].replace("Z", "+00:00"))
+        date = published.date().isoformat()
+        bucket = age_bucket(published, now)
 
         for package, assets in by_package.items():
             downloads = sum(int(asset.get("download_count", 0)) for asset in assets)

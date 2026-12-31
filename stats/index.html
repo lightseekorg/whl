@@ -86,14 +86,14 @@
     <section class="card controls" aria-label="Filters">
       <div class="search-wrap">
         <svg><use href="#octicon-search"/></svg>
-        <input id="package-search" class="search-input" type="search" placeholder="Filter packages…" autocomplete="off">
+        <input id="package-search" class="search-input" type="search" aria-label="Filter packages" placeholder="Filter packages…" autocomplete="off">
       </div>
       <div class="control-group">
         <span class="control-label">Platform</span>
         <div class="segmented" id="platform-filter" role="group" aria-label="Platform filter"></div>
       </div>
       <div class="control-group">
-        <span class="control-label">Sort</span>
+        <label class="control-label" for="package-sort">Sort</label>
         <select id="package-sort" class="select-input">
           <option value="downloads">Downloads</option>
           <option value="name">Package name</option>
@@ -176,7 +176,7 @@
       </div>
     </section>
 
-    <section class="card detail-card" id="package-detail" aria-live="polite">
+    <section class="card detail-card" id="package-detail" aria-live="polite" aria-label="Package details" tabindex="-1">
       <div class="empty-detail">Select a package to see its details.</div>
     </section>
 

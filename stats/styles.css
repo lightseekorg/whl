@@ -135,7 +135,7 @@ a:hover { text-decoration: underline; }
 .theme-switch svg { width: 14px; height: 14px; }
 
 /* Hero */
-.page-main { padding: 36px 0 56px; }
+.page-main { padding-top: 36px; padding-bottom: 56px; }
 .hero {
   display: flex;
   align-items: flex-end;
@@ -312,6 +312,7 @@ a:hover { text-decoration: underline; }
 }
 .control-label {
   font-size: 12px;
+  font-weight: 400;
   color: var(--fgColor-muted);
   white-space: nowrap;
 }
@@ -408,6 +409,7 @@ a:hover { text-decoration: underline; }
   overflow: hidden;
 }
 .bar-fill {
+  display: block;
   height: 100%;
   min-width: 2px;
   border-radius: 99px;
@@ -608,7 +610,7 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .updated-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--bgColor-success-emphasis); margin-right: 6px; vertical-align: middle; }
 
 /* Package detail */
-.detail-card { margin-bottom: 18px; }
+.detail-card { margin-bottom: 18px; scroll-margin-top: 88px; }
 .detail-head {
   display: flex;
   align-items: flex-start;
@@ -682,7 +684,7 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .mini-bar-row.static { cursor: default; }
 button.mini-bar-row:hover span:first-child { color: var(--fgColor-accent); }
 .mini-bar-track { height: 7px; border-radius: 99px; background: var(--bgColor-muted); overflow: hidden; }
-.mini-bar-fill { height: 100%; border-radius: 99px; background: var(--platform-color, var(--bgColor-accent-emphasis)); }
+.mini-bar-fill { display: block; height: 100%; border-radius: 99px; background: var(--platform-color, var(--bgColor-accent-emphasis)); }
 .mini-bar-value { text-align: right; color: var(--fgColor-muted); font-variant-numeric: tabular-nums; }
 .detail-note { padding: 0 18px 18px; color: var(--fgColor-muted); font-size: 12px; }
 .detail-note a { color: var(--fgColor-accent); }
@@ -714,6 +716,7 @@ button.mini-bar-row:hover span:first-child { color: var(--fgColor-accent); }
 }
 @media (max-width: 640px) {
   .page-main { padding-top: 24px; }
+  .detail-card { scroll-margin-top: 124px; }
   .hero { align-items: flex-start; }
   .hero-meta { align-items: flex-start; text-align: left; }
   .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
