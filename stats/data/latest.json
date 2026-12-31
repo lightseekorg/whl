@@ -4380,7 +4380,10 @@
         "91-180": 5598,
         "181+": 171
       },
-      "indexed_in": [],
+      "indexed_in": [
+        "cu129",
+        "archive/cu130"
+      ],
       "release_list": [
         {
           "tag": "tokenspeed-trtllm-kernel-v1.3.0.post20260924-cu130",
@@ -4500,7 +4503,7 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-trtllm-kernel-v1.2.1.post20260427-cu130"
         }
       ],
-      "indexed": false
+      "indexed": true
     },
     {
       "name": "tokenspeed-fast-hadamard-transform",
@@ -4656,7 +4659,10 @@
         "91-180": 5587,
         "181+": 129
       },
-      "indexed_in": [],
+      "indexed_in": [
+        "cu129",
+        "archive/cu130"
+      ],
       "release_list": [
         {
           "tag": "tokenspeed-fa3-v3.0.0.post20260810-cu130",
@@ -4695,7 +4701,7 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-fa3-v3.0.0.post20260408-cu130"
         }
       ],
-      "indexed": false
+      "indexed": true
     },
     {
       "name": "tokenspeed-flashkda",
@@ -4727,7 +4733,11 @@
         "91-180": 5685,
         "181+": 0
       },
-      "indexed_in": [],
+      "indexed_in": [
+        "cu129",
+        "archive/cu130",
+        "archive/cu134"
+      ],
       "release_list": [
         {
           "tag": "tokenspeed-flashkda-v0.0.1.post20260901-cu129",
@@ -4820,7 +4830,7 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-flashkda-v0.0.1.post20260526-cu129"
         }
       ],
-      "indexed": false
+      "indexed": true
     },
     {
       "name": "tokenspeed-deepselect",
@@ -8302,7 +8312,9 @@
         "91-180": 216,
         "181+": 0
       },
-      "indexed_in": [],
+      "indexed_in": [
+        "universal"
+      ],
       "release_list": [
         {
           "tag": "tokenspeed-scheduler-v0.1.58",
@@ -8809,7 +8821,7 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-scheduler-v0.1.0"
         }
       ],
-      "indexed": false
+      "indexed": true
     },
     {
       "name": "tokenspeed-fa4",
@@ -8831,7 +8843,9 @@
         "91-180": 187,
         "181+": 11
       },
-      "indexed_in": [],
+      "indexed_in": [
+        "archive/universal"
+      ],
       "release_list": [
         {
           "tag": "tokenspeed-fa4-v4.0.0.post20260923",
@@ -8897,7 +8911,7 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-fa4-v4.0.0.post20260510"
         }
       ],
-      "indexed": false
+      "indexed": true
     },
     {
       "name": "tokenspeed-triton-kernels",
@@ -8919,7 +8933,9 @@
         "91-180": 0,
         "181+": 133
       },
-      "indexed_in": [],
+      "indexed_in": [
+        "archive/universal"
+      ],
       "release_list": [
         {
           "tag": "tokenspeed-triton-kernels-v1.0.0.post20260510",
@@ -8931,7 +8947,7 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-triton-kernels-v1.0.0.post20260510"
         }
       ],
-      "indexed": false
+      "indexed": true
     },
     {
       "name": "torch",
@@ -8998,7 +9014,9 @@
         "91-180": 0,
         "181+": 45
       },
-      "indexed_in": [],
+      "indexed_in": [
+        "archive/rocm7.2"
+      ],
       "release_list": [
         {
           "tag": "tokenspeed-iris-v0.0.0.post20261031",
@@ -9037,7 +9055,7 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-iris-v0.0.0.post20260510"
         }
       ],
-      "indexed": false
+      "indexed": true
     },
     {
       "name": "tokenspeed-tritonblas",
@@ -9059,7 +9077,9 @@
         "91-180": 0,
         "181+": 37
       },
-      "indexed_in": [],
+      "indexed_in": [
+        "archive/rocm7.2"
+      ],
       "release_list": [
         {
           "tag": "tokenspeed-tritonblas-v0.1.0.post20260510",
@@ -9071,7 +9091,7 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-tritonblas-v0.1.0.post20260510"
         }
       ],
-      "indexed": false
+      "indexed": true
     },
     {
       "name": "futuretensor",
@@ -9093,7 +9113,9 @@
         "91-180": 0,
         "181+": 0
       },
-      "indexed_in": [],
+      "indexed_in": [
+        "universal"
+      ],
       "release_list": [
         {
           "tag": "futuretensor-v1.0.2",
@@ -9123,7 +9145,7 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/futuretensor-v1.0.0"
         }
       ],
-      "indexed": false
+      "indexed": true
     },
     {
       "name": "tokenspeed-futuretensor",
@@ -9145,7 +9167,9 @@
         "91-180": 0,
         "181+": 0
       },
-      "indexed_in": [],
+      "indexed_in": [
+        "universal"
+      ],
       "release_list": [
         {
           "tag": "futuretensor-v1.0.2",
@@ -9175,7 +9199,7 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/futuretensor-v1.0.0"
         }
       ],
-      "indexed": false
+      "indexed": true
     },
     {
       "name": "tokenspeed-quack",
@@ -9197,7 +9221,9 @@
         "91-180": 12,
         "181+": 0
       },
-      "indexed_in": [],
+      "indexed_in": [
+        "archive/universal"
+      ],
       "release_list": [
         {
           "tag": "tokenspeed-quack-v0.6.4.post20260923",
@@ -9209,7 +9235,7 @@
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-quack-v0.6.4.post20260923"
         }
       ],
-      "indexed": false
+      "indexed": true
     },
     {
       "name": "tokenspeed-flashmla-legacy",
