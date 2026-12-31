@@ -237,6 +237,13 @@ def build(repo_root: pathlib.Path, token: str | None) -> tuple[dict, list[dict]]
         "total": total_downloads,
         "platforms": {name: values["downloads"] for name, values in platform_totals.items()},
         "packages": {name: pkg["downloads"] for name, pkg in sorted(packages.items())},
+        "package_platforms": {
+            name: {
+                platform: values["downloads"]
+                for platform, values in pkg["platforms"].items()
+            }
+            for name, pkg in sorted(packages.items())
+        },
     }
     return latest, [snapshot]
 

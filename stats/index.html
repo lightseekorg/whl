@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Download statistics · lightseekorg/whl</title>
   <meta name="description" content="Download statistics for wheels published at lightseek.org/whl, collected from GitHub Releases.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%231f2328' d='M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="ts-logo.svg">
   <link rel="stylesheet" href="vendor/primer.css">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -27,8 +27,8 @@
   </svg>
   <header class="AppHeader">
     <div class="AppHeader-inner">
-      <a class="AppHeader-logo" href="https://github.com/lightseekorg/whl" aria-label="lightseekorg/whl on GitHub">
-        <svg width="32" height="32"><use href="#octicon-mark-github"/></svg>
+      <a class="AppHeader-logo" href="https://lightseek.org/" aria-label="LightSeek">
+        <img src="ts-logo.svg" alt="" width="28" height="23">
       </a>
       <a class="AppHeader-title" href="./">Wheel Stats</a>
       <nav class="AppHeader-nav" aria-label="Global">
@@ -80,7 +80,10 @@
 
         <section class="Box" aria-label="Overview">
           <div class="Box-header">
-            <h2 class="Box-title">Overview</h2>
+            <div>
+              <h2 class="Box-title">Overview</h2>
+              <p class="Box-subtitle">Cumulative downloads and published wheel assets at the latest snapshot.</p>
+            </div>
             <span class="Box-header-meta" id="updated-box"><span class="updated-dot"></span><strong id="updated-at">Loading…</strong> <code id="updated-detail"></code></span>
           </div>
           <div class="overview-grid">
@@ -119,6 +122,7 @@
           <div class="toolbar-control">
             <label class="control-label" for="package-sort">Sort</label>
             <select id="package-sort" class="form-select select-input">
+              <option value="priority" selected>Priority</option>
               <option value="downloads">Downloads</option>
               <option value="name">Package name</option>
               <option value="latest">Latest release</option>
@@ -129,7 +133,10 @@
         <div class="charts-grid">
           <section class="Box">
             <div class="Box-header">
-              <div><h2 class="Box-title">Top packages</h2></div>
+              <div>
+                <h2 class="Box-title">Top packages</h2>
+                <p class="Box-subtitle">Core packages first, then ranked by cumulative downloads for the selected platform.</p>
+              </div>
               <span class="Box-header-meta" id="top-platform-label"></span>
             </div>
             <div class="Box-body"><div id="top-packages" class="bar-list"></div></div>
@@ -137,29 +144,42 @@
 
           <section class="Box">
             <div class="Box-header">
-              <h2 class="Box-title">Downloads by platform</h2>
-              <span class="Box-header-meta" id="platform-total"></span>
+              <div>
+                <h2 class="Box-title">Downloads by platform</h2>
+                <p class="Box-subtitle">Release tags grouped by CUDA / ROCm suffix.</p>
+              </div>
             </div>
             <div class="Box-body">
-              <div id="platform-bar" class="language-bar" aria-hidden="true"></div>
-              <div id="platform-legend" class="language-legend"></div>
+              <div class="donut-layout">
+                <div class="donut">
+                  <svg id="platform-donut" viewBox="0 0 42 42" aria-hidden="true"></svg>
+                  <div class="donut-center"><strong id="donut-total">—</strong><span>downloads</span></div>
+                </div>
+                <div id="platform-legend" class="legend"></div>
+              </div>
             </div>
           </section>
 
           <section class="Box">
             <div class="Box-header">
-              <h2 class="Box-title">Release age attribution</h2>
+              <div>
+                <h2 class="Box-title">Release age attribution</h2>
+                <p class="Box-subtitle">Cumulative downloads grouped by how old the release was at snapshot time.</p>
+              </div>
             </div>
-            <div class="Box-body">
-              <p class="Box-subtitle">Cumulative downloads grouped by how old the release was at snapshot time.</p>
-              <div id="age-chart" class="bar-list"></div>
-            </div>
+            <div class="Box-body"><div id="age-chart" class="age-bars"></div></div>
           </section>
 
           <section class="Box">
             <div class="Box-header">
-              <h2 class="Box-title">Daily downloads</h2>
-              <span class="Box-header-meta" id="trend-subtitle"></span>
+              <div>
+                <h2 class="Box-title">Download trend</h2>
+                <p class="Box-subtitle">Downloads added between daily snapshots, grouped by Day, Week, Month, or Quarter.</p>
+              </div>
+              <div class="trend-header-controls">
+                <span class="Box-header-meta" id="trend-subtitle"></span>
+                <div class="segmented period-tabs" id="trend-periods" role="group" aria-label="Download trend period"></div>
+              </div>
             </div>
             <div class="Box-body" id="trend-section"></div>
           </section>
@@ -167,8 +187,11 @@
 
         <section class="Box packages-box" aria-label="Packages">
           <div class="Box-header">
-            <h2 class="Box-title">Packages</h2>
-            <span class="Counter" id="package-count">—</span>
+            <div>
+              <h2 class="Box-title">Packages</h2>
+              <p class="Box-subtitle">Core packages are pinned first; select a package to inspect its platforms, release ages, and downloads over time.</p>
+            </div>
+            <span class="Box-header-meta" id="package-count">—</span>
           </div>
           <div class="table-scroll">
             <table class="data-table">
@@ -222,7 +245,7 @@
           <div class="flash">
             <p>Download counts are the cumulative <code>download_count</code> reported by the GitHub Releases API. They include CI, automated installs, and mirrors, and are not unique users.</p>
             <p>Release-age buckets attribute a release's cumulative downloads by publication date; they are not downloads that happened in that window.</p>
-            <p>Daily deltas come from a snapshot stored in <code>stats/data/history.json</code>. The chart populates after the next snapshot.</p>
+            <p>Download trends come from daily snapshots stored in <code>stats/data/history.json</code>. The Day, Week, Month, and Quarter views aggregate the daily deltas; the charts populate after subsequent snapshots.</p>
           </div>
         </section>
 

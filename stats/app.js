@@ -10,14 +10,34 @@
   ];
 
   const DAY_MS = 24 * 60 * 60 * 1000;
+  const PRIORITY_PACKAGES = [
+    "tokenspeed",
+    "tokenspeed-engine",
+    "tokenspeed-kernel",
+    "tokenspeed-kernel-amd",
+  ];
+  const PERIODS = [
+    ["day", "Day"],
+    ["week", "Week"],
+    ["month", "Month"],
+    ["quarter", "Quarter"],
+  ];
+  const PERIOD_LIMITS = {day: 90, week: 52, month: 24, quarter: 12};
+  const MONTH_NAMES = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+  ];
+
+  let trendChartSequence = 0;
 
   const state = {
     data: null,
     history: [],
     platform: "all",
     search: "",
-    sort: "downloads",
+    sort: "priority",
     selectedPackage: null,
+    period: "day",
   };
 
   const $ = (id) => document.getElementById(id);
@@ -36,6 +56,10 @@
     return String(n);
   };
   const pct = (value, total) => (total > 0 ? `${((value / total) * 100).toFixed(1)}%` : "0%");
+  const priorityRank = (name) => {
+    const index = PRIORITY_PACKAGES.indexOf(name);
+    return index === -1 ? PRIORITY_PACKAGES.length : index;
+  };
 
   function platformLabel(platform) {
     if (platform === "all") return "All platforms";
@@ -207,7 +231,12 @@
   function renderTopPackages() {
     const list = packageMetricsList()
       .filter((metric) => metric.downloads > 0)
-      .sort((a, b) => b.downloads - a.downloads || a.name.localeCompare(b.name))
+      .sort(
+        (a, b) =>
+          priorityRank(a.name) - priorityRank(b.name) ||
+          b.downloads - a.downloads ||
+          a.name.localeCompare(b.name)
+      )
       .slice(0, 10);
     const container = $("top-packages");
     const labelNode = $("top-platform-label");
@@ -216,7 +245,7 @@
       container.innerHTML = `<div class="empty-state"><svg><use href="#octicon-package"/></svg><div>No releases match this platform.</div></div>`;
       return;
     }
-    const max = list[0].downloads || 1;
+    const max = Math.max(...list.map((metric) => metric.downloads), 1);
     container.innerHTML = list
       .map((metric) => {
         const width = Math.max(1.5, (metric.downloads / max) * 100);
@@ -233,37 +262,44 @@
     });
   }
 
-  function renderPlatformShare() {
+  function renderPlatformDonut() {
     const entries = Object.entries(state.data.platforms);
     const total = entries.reduce((sum, [, values]) => sum + (values.downloads || 0), 0);
-    const bar = $("platform-bar");
-    const legend = $("platform-legend");
-    const totalNode = $("platform-total");
-    if (totalNode) totalNode.textContent = `${fmt(total)} downloads`;
+    const svg = $("platform-donut");
+    const totalNode = $("donut-total");
+    if (totalNode) totalNode.textContent = fmtCompact(total);
     if (!total) {
-      bar.innerHTML = "";
-      legend.innerHTML = "";
+      svg.innerHTML = "";
+      $("platform-legend").innerHTML = "";
       return;
     }
     const ordered = platformOrder(entries.map(([name]) => name)).map((name) => [name, state.data.platforms[name]]);
-    bar.innerHTML = ordered
-      .map(([platform, values]) => {
-        const share = ((values.downloads || 0) / total) * 100;
-        if (share <= 0) return "";
-        return `<span data-platform="${escapeHtml(platform)}" style="width:${share.toFixed(4)}%;background:var(--platform-color)" title="${escapeHtml(platformLabel(platform))}: ${fmt(values.downloads)} downloads (${pct(values.downloads, total)})"></span>`;
-      })
-      .join("");
-    legend.innerHTML = ordered
+    const radius = 15.91549430918954;
+    let offset = 0;
+    const circles = [
+      `<circle cx="21" cy="21" r="${radius}" fill="none" stroke="var(--bgColor-muted)" stroke-width="5.2"></circle>`,
+    ];
+    for (const [platform, values] of ordered) {
+      const share = ((values.downloads || 0) / total) * 100;
+      if (share <= 0) continue;
+      const dash = Math.max(0.4, share - 0.8);
+      circles.push(
+        `<circle cx="21" cy="21" r="${radius}" fill="none" stroke="var(--platform-color)" stroke-width="5.2" stroke-dasharray="${dash.toFixed(3)} ${(100 - dash).toFixed(3)}" stroke-dashoffset="${(-offset).toFixed(3)}" data-platform="${escapeHtml(platform)}"><title>${escapeHtml(platformLabel(platform))}: ${fmt(values.downloads)} downloads (${pct(values.downloads, total)})</title></circle>`
+      );
+      offset += share;
+    }
+    svg.innerHTML = circles.join("");
+    $("platform-legend").innerHTML = ordered
       .map(([platform, values]) => {
         const active = state.platform === platform ? " active" : "";
-        return `<button type="button" class="language-legend-item${active}" data-platform="${escapeHtml(platform)}" title="Filter by ${escapeHtml(platformLabel(platform))} · ${fmt(values.downloads)} downloads">
-          <span class="legend-dot" data-platform="${escapeHtml(platform)}"></span>
-          <span>${escapeHtml(platformLabel(platform))}</span>
-          <span>${fmt(values.downloads)} · ${pct(values.downloads, total)}</span>
+        return `<button type="button" class="legend-item${active}" data-platform="${escapeHtml(platform)}" title="Filter by ${escapeHtml(platformLabel(platform))}">
+          <span class="legend-swatch platform-dot" data-platform="${escapeHtml(platform)}"></span>
+          <span class="legend-name">${escapeHtml(platformLabel(platform))}</span>
+          <span class="legend-value">${fmt(values.downloads)} · ${pct(values.downloads, total)}</span>
         </button>`;
       })
       .join("");
-    legend.querySelectorAll("button[data-platform]").forEach((button) => {
+    $("platform-legend").querySelectorAll("button[data-platform]").forEach((button) => {
       button.addEventListener("click", () => {
         const platform = button.dataset.platform;
         setPlatform(state.platform === platform ? "all" : platform);
@@ -278,76 +314,153 @@
       for (const [key, value] of Object.entries(metric.age)) totals[key] += value;
     }
     const max = Math.max(...Object.values(totals), 1);
-    const opacity = { "0-30": 1, "31-90": 0.82, "91-180": 0.66, "181+": 0.5 };
     const html = AGE_LABELS.map(([key, title, shortLabel]) => {
       const value = totals[key];
-      const width = value > 0 ? Math.max(1.5, (value / max) * 100) : 0;
-      return `<div class="bar-row static" title="${escapeHtml(title)}: ${fmt(value)} cumulative downloads">
-        <span class="bar-name">${escapeHtml(shortLabel)}</span>
-        <span class="bar-track"><span class="bar-fill" style="width:${width.toFixed(1)}%;opacity:${opacity[key]}"></span></span>
-        <span class="bar-value">${fmt(value)}</span>
+      const height = value > 0 ? Math.max(4, (value / max) * 100) : 0;
+      return `<div class="age-col" title="${escapeHtml(title)}: ${fmt(value)} cumulative downloads">
+        <div class="age-value">${fmtCompact(value)}</div>
+        <div class="age-track"><div class="age-fill" style="height:${height.toFixed(1)}%"></div></div>
+        <div class="age-label">${escapeHtml(shortLabel)}</div>
       </div>`;
     }).join("");
     $("age-chart").innerHTML = html;
   }
 
-  function trendSeries() {
-    const history = state.history || [];
-    if (history.length < 2) return [];
+  function trendSnapshotValue(snapshot, selectedPackage, platform) {
+    if (selectedPackage) {
+      if (platform !== "all") {
+        // Older snapshots lack per-platform package totals.
+        if (!snapshot.package_platforms) return null;
+        return Number(snapshot.package_platforms[selectedPackage]?.[platform] || 0);
+      }
+      return Number(snapshot.packages?.[selectedPackage] || 0);
+    }
+    if (platform !== "all") return Number(snapshot.platforms?.[platform] || 0);
+    return Number(snapshot.total || 0);
+  }
+
+  function trendDailyRows(selectedPackage, platform) {
+    const history = (state.history || [])
+      .map((snapshot) => ({date: snapshot.date, total: trendSnapshotValue(snapshot, selectedPackage, platform)}))
+      .filter((snapshot) => snapshot.total !== null);
     const rows = [];
-    const selected = state.selectedPackage;
     for (let index = 1; index < history.length; index += 1) {
       const previous = history[index - 1];
       const current = history[index];
       const elapsedDays = Math.round((Date.parse(current.date) - Date.parse(previous.date)) / DAY_MS);
-      if (elapsedDays !== 1) {
-        // The increase spans several days, so leave a gap instead of charging it to one day.
-        for (let day = 1; day <= elapsedDays; day += 1) {
-          const date = new Date(Date.parse(previous.date) + day * DAY_MS).toISOString().slice(0, 10);
-          rows.push({ date, value: null });
-        }
+      if (elapsedDays <= 0) continue;
+      const increase = Math.max(0, current.total - previous.total);
+      if (elapsedDays > 1) {
+        // Leave gaps in the daily view, but keep the known increase for longer periods.
+        const days = Array.from({length: elapsedDays}, (_, day) =>
+          new Date(Date.parse(previous.date) + (day + 1) * DAY_MS).toISOString().slice(0, 10)
+        );
+        const gap = {start: days[0], end: current.date, increase};
+        rows.push(...days.map((date) => ({date, value: null, gap})));
         continue;
       }
-      let before = 0;
-      let after = 0;
-      if (state.platform !== "all") {
-        before = Number(previous.platforms?.[state.platform] || 0);
-        after = Number(current.platforms?.[state.platform] || 0);
-      } else if (selected) {
-        before = Number(previous.packages?.[selected] || 0);
-        after = Number(current.packages?.[selected] || 0);
-      } else {
-        before = Number(previous.total || 0);
-        after = Number(current.total || 0);
-      }
-      rows.push({ date: current.date, value: Math.max(0, after - before) });
+      rows.push({date: current.date, value: increase});
     }
-    return rows.slice(-120);
+    return rows;
   }
 
-  function renderTrend() {
-    const section = $("trend-section");
-    const subtitle = $("trend-subtitle");
-    const label = state.platform !== "all" ? platformLabel(state.platform) : state.selectedPackage || "All packages";
-    const rows = trendSeries();
-    const gapNote = rows.some((row) => row.value === null) ? " · gaps mark missing snapshots" : "";
-    subtitle.textContent = `${label} · daily delta${gapNote}`;
-    if (!rows.some((row) => row.value !== null)) {
-      const started = state.history?.[0]?.date || "today";
-      section.innerHTML = `<div class="empty-state"><svg><use href="#octicon-calendar"/></svg><div>Daily snapshots started on <strong>${escapeHtml(started)}</strong>. The day-over-day chart needs snapshots from two consecutive days.</div></div>`;
-      return;
+  function periodKey(date, period) {
+    if (period === "week") {
+      const day = new Date(`${date}T00:00:00Z`);
+      day.setUTCDate(day.getUTCDate() - ((day.getUTCDay() + 6) % 7));
+      return day.toISOString().slice(0, 10);
     }
+    if (period === "month") return date.slice(0, 7);
+    if (period === "quarter") {
+      const month = Number(date.slice(5, 7));
+      return `${date.slice(0, 4)}-Q${Math.floor((month - 1) / 3) + 1}`;
+    }
+    return date;
+  }
+
+  function periodTitle(key, period) {
+    if (period === "week") return `Week of ${key}`;
+    if (period === "month") {
+      const [year, month] = key.split("-");
+      return `${MONTH_NAMES[Number(month) - 1]} ${year}`;
+    }
+    if (period === "quarter") return `${key.slice(0, 4)} ${key.slice(5)}`;
+    return key;
+  }
+
+  function periodAxisLabel(key, period) {
+    if (period === "day" || period === "week") return key.slice(5);
+    if (period === "month") {
+      const [year, month] = key.split("-");
+      return `${MONTH_NAMES[Number(month) - 1]} ${year}`;
+    }
+    if (period === "quarter") return `${key.slice(5)} ${key.slice(0, 4)}`;
+    return key;
+  }
+
+  function aggregateTrendRows(dailyRows, period) {
+    if (period === "day") return dailyRows.slice(-PERIOD_LIMITS.day);
+    const buckets = new Map();
+    for (const row of dailyRows) {
+      const key = periodKey(row.date, period);
+      let bucket = buckets.get(key);
+      if (!bucket) {
+        bucket = {date: key, value: 0, hasValue: false, missing: false};
+        buckets.set(key, bucket);
+      }
+      if (row.gap) {
+        // An increase across a bucket boundary can't be split between the buckets.
+        if (periodKey(row.gap.start, period) !== periodKey(row.gap.end, period)) {
+          bucket.missing = true;
+          continue;
+        }
+        if (row.date !== row.gap.end) continue;
+      }
+      bucket.value += row.gap ? row.gap.increase : row.value;
+      bucket.hasValue = true;
+    }
+    const rows = [...buckets.values()].map((bucket) => ({
+      date: bucket.date,
+      value: bucket.hasValue && !bucket.missing ? bucket.value : null,
+    }));
+    return rows.slice(-(PERIOD_LIMITS[period] || 90));
+  }
+
+  function periodLabel(period) {
+    return period === "day" ? "daily" : period === "week" ? "weekly" : period === "month" ? "monthly" : "quarterly";
+  }
+
+  function renderPeriodTabs(container) {
+    if (!container) return;
+    if (!container.querySelector("button[data-period]")) {
+      container.innerHTML = PERIODS.map(
+        ([id, label]) => `<button type="button" data-period="${id}" aria-pressed="false">${label}</button>`
+      ).join("");
+    }
+    container.querySelectorAll("button[data-period]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.period === state.period));
+    });
+  }
+
+  function emptyTrendHtml(period, subject) {
+    const started = state.history?.[0]?.date || "today";
+    const need = "snapshots from two consecutive days";
+    const forSubject = subject ? ` for <strong>${escapeHtml(subject)}</strong>` : "";
+    return `<div class="empty-state"><svg><use href="#octicon-calendar"/></svg><div>Download snapshots${forSubject} started on <strong>${escapeHtml(started)}</strong>. A ${escapeHtml(period)} trend needs ${need}.</div></div>`;
+  }
+
+  function trendChartHtml(rows, period, ariaLabel, subject) {
+    if (!rows.some((row) => row.value !== null)) return emptyTrendHtml(period, subject);
     const width = 640;
     const height = 200;
-    const padding = { top: 12, right: 12, bottom: 26, left: 48 };
+    const padding = {top: 12, right: 12, bottom: 26, left: 48};
     const plotW = width - padding.left - padding.right;
     const plotH = height - padding.top - padding.bottom;
-    const maxValue = Math.max(...rows.map((row) => row.value), 1);
+    const maxValue = Math.max(...rows.map((row) => row.value ?? 0), 1);
     const niceMax = maxValue <= 4 ? Math.max(4, maxValue) : Math.ceil(maxValue / 4) * 4;
-    const x = (index) =>
-      padding.left + (rows.length === 1 ? plotW / 2 : (index / (rows.length - 1)) * plotW);
+    const x = (index) => padding.left + (rows.length === 1 ? plotW / 2 : (index / (rows.length - 1)) * plotW);
     const y = (value) => padding.top + plotH - (value / niceMax) * plotH;
-    const points = rows.map((row, index) => ({ ...row, x: x(index), y: y(row.value) }));
+    const points = rows.map((row, index) => ({...row, x: x(index), y: row.value === null ? null : y(row.value)}));
     const segments = [];
     points.forEach((point, index) => {
       if (point.value === null) return;
@@ -361,6 +474,7 @@
     const areaPath = segments
       .map((segment) => `${segmentPath(segment)} L${segment[segment.length - 1].x.toFixed(1)},${baseline} L${segment[0].x.toFixed(1)},${baseline} Z`)
       .join(" ");
+    const gradientId = `trend-gradient-${++trendChartSequence}`;
 
     const gridLines = [];
     for (let step = 0; step <= 4; step += 1) {
@@ -375,27 +489,27 @@
     const xLabels = xIdx.map((index) => {
       const point = points[index];
       const anchor = index === 0 ? "start" : index === rows.length - 1 ? "end" : "middle";
-      return `<text class="trend-label" x="${point.x.toFixed(1)}" y="${height - 6}" text-anchor="${anchor}">${escapeHtml(point.date.slice(5))}</text>`;
+      return `<text class="trend-label" x="${point.x.toFixed(1)}" y="${height - 6}" text-anchor="${anchor}">${escapeHtml(periodAxisLabel(point.date, period))}</text>`;
     });
-    // A single-day segment has no line, so it always needs a dot.
+    // A single point has no line, so it always needs a dot.
     const dots = segments
       .filter((segment) => points.length <= 60 || segment.length === 1)
       .flat()
       .map(
         (point) =>
-          `<circle class="trend-point" cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="3"><title>${escapeHtml(point.date)}: +${fmt(point.value)} downloads</title></circle>`
+          `<circle class="trend-point" cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="3"><title>${escapeHtml(periodTitle(point.date, period))}: +${fmt(point.value)} downloads</title></circle>`
       )
       .join("");
-    section.innerHTML = `<div class="trend-wrap">
-      <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Daily wheel download trend">
+    return `<div class="trend-wrap">
+      <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(ariaLabel)}">
         <defs>
-          <linearGradient id="trend-gradient" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="${gradientId}" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="var(--bgColor-accent-emphasis)" stop-opacity="0.22"></stop>
             <stop offset="100%" stop-color="var(--bgColor-accent-emphasis)" stop-opacity="0"></stop>
           </linearGradient>
         </defs>
         ${gridLines.join("")}
-        <path class="trend-area" d="${areaPath}" fill="url(#trend-gradient)" style="opacity:1"></path>
+        <path class="trend-area" d="${areaPath}" fill="url(#${gradientId})" style="opacity:1"></path>
         <path class="trend-line" d="${linePath}"></path>
         ${dots}
         ${xLabels.join("")}
@@ -403,10 +517,56 @@
     </div>`;
   }
 
+  function renderTrend() {
+    const section = $("trend-section");
+    const subtitle = $("trend-subtitle");
+    renderPeriodTabs($("trend-periods"));
+    const label =
+      [state.selectedPackage, state.platform !== "all" && platformLabel(state.platform)].filter(Boolean).join(" · ") ||
+      "All packages";
+    if (state.selectedPackage && state.platform !== "all") {
+      const pkg = state.data.packages.find((item) => item.name === state.selectedPackage);
+      if (pkg && metricsForPackage(pkg, state.platform).releasesCount === 0) {
+        subtitle.textContent = `${pkg.name} · no ${platformLabel(state.platform)} releases`;
+        section.innerHTML = `<div class="empty-state"><svg><use href="#octicon-package"/></svg><div>No <strong>${escapeHtml(platformLabel(state.platform))}</strong> releases for <strong>${escapeHtml(pkg.name)}</strong>.</div></div>`;
+        return;
+      }
+    }
+    const rows = aggregateTrendRows(trendDailyRows(state.selectedPackage, state.platform), state.period);
+    const gapNote = rows.some((row) => row.value === null) ? " · gaps mark missing snapshots" : "";
+    subtitle.textContent = `${label} · ${periodLabel(state.period)} downloads${gapNote}`;
+    section.innerHTML = trendChartHtml(rows, state.period, `${label} download trend by ${state.period}`, label);
+  }
+
+  function renderDetailTrend() {
+    const content = $("detail-trend-body");
+    const meta = $("detail-trend-meta");
+    const pkg = state.data?.packages.find((item) => item.name === state.selectedPackage);
+    if (!content || !pkg) return;
+    const tabs = document.querySelector('[data-period-tabs="detail"]');
+    renderPeriodTabs(tabs);
+    if (meta) meta.textContent = `${periodLabel(state.period)} downloads · ${platformLabel(state.platform)}`;
+    const metric = metricsForPackage(pkg, state.platform);
+    if (state.platform !== "all" && metric.releasesCount === 0) {
+      content.innerHTML = `<div class="empty-state"><svg><use href="#octicon-package"/></svg><div>No <strong>${escapeHtml(platformLabel(state.platform))}</strong> releases for <strong>${escapeHtml(pkg.name)}</strong>.</div></div>`;
+      return;
+    }
+    const subject = state.platform === "all" ? pkg.name : `${pkg.name} · ${platformLabel(state.platform)}`;
+    const rows = aggregateTrendRows(trendDailyRows(pkg.name, state.platform), state.period);
+    content.innerHTML = trendChartHtml(rows, state.period, `${subject} download trend by ${state.period}`, subject);
+  }
+
   function renderTable() {
     const query = state.search.trim().toLowerCase();
     const list = packageMetricsList().filter((metric) => metric.name.toLowerCase().includes(query));
-    if (state.sort === "name") {
+    if (state.sort === "priority") {
+      list.sort(
+        (a, b) =>
+          priorityRank(a.name) - priorityRank(b.name) ||
+          b.downloads - a.downloads ||
+          a.name.localeCompare(b.name)
+      );
+    } else if (state.sort === "name") {
       list.sort((a, b) => a.name.localeCompare(b.name));
     } else if (state.sort === "latest") {
       list.sort((a, b) => (b.latestDate || "").localeCompare(a.latestDate || "") || b.downloads - a.downloads);
@@ -539,6 +699,13 @@
           <div class="kpi"><span>Wheel assets</span><strong>${fmt(metric.assets)}</strong></div>
           <div class="kpi"><span>Latest release</span><strong>${escapeHtml(metric.latestDate || "—")}</strong></div>
         </div>
+        <section class="detail-trend" aria-labelledby="detail-trend-title">
+          <div class="detail-trend-head">
+            <h3 class="subpanel-title" id="detail-trend-title">Download trend <span class="detail-trend-meta" id="detail-trend-meta"></span></h3>
+            <div class="segmented period-tabs" data-period-tabs="detail" role="group" aria-label="Package download trend period"></div>
+          </div>
+          <div id="detail-trend-body"></div>
+        </section>
         <div class="detail-grid">
           <div>
             <h3 class="subpanel-title">Downloads by platform (all time)</h3>
@@ -564,13 +731,14 @@
       button.addEventListener("click", () => setPlatform(button.dataset.detailPlatform));
     });
     container.querySelector("[data-clear-selection]")?.addEventListener("click", clearSelection);
+    renderDetailTrend();
   }
 
   function renderAll() {
     renderPlatformFilter();
     renderSummary();
     renderTopPackages();
-    renderPlatformShare();
+    renderPlatformDonut();
     renderAgeChart();
     renderTrend();
     renderTable();
@@ -603,6 +771,13 @@
     $("package-detail").focus({ preventScroll: true });
   }
 
+  function setPeriod(period) {
+    if (!PERIODS.some(([id]) => id === period) || state.period === period) return;
+    state.period = period;
+    renderTrend();
+    renderDetailTrend();
+  }
+
   function scrollToDetail() {
     $("package-detail").scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -625,6 +800,14 @@
         event.preventDefault();
       }
       selectPackage(row.dataset.package, { scroll: true });
+    });
+    $("trend-periods").addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-period]");
+      if (button) setPeriod(button.dataset.period);
+    });
+    $("package-detail").addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-period]");
+      if (button) setPeriod(button.dataset.period);
     });
     window.addEventListener("hashchange", () => {
       const name = decodeURIComponent(location.hash.slice(1));
