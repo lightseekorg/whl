@@ -28,6 +28,7 @@ PLATFORM_LABELS = {
 # Native wheels can depend on Python and the OS while serving every GPU backend.
 UNIVERSAL_PACKAGES = {
     "smg",
+    "tokenspeed-engine",
     "tokenspeed-scheduler",
     "tokenspeed-futuretensor",
     "futuretensor",

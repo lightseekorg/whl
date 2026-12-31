@@ -5,8 +5,8 @@
     "total": 108671,
     "platforms": {
       "cu129": 52280,
-      "universal": 20515,
-      "unknown": 13229,
+      "universal": 33738,
+      "unknown": 6,
       "cu130": 13120,
       "rocm7.2": 9273,
       "cu134": 254
@@ -71,7 +71,7 @@
         "cu129": 4680
       },
       "tokenspeed-engine": {
-        "unknown": 13223
+        "universal": 13223
       },
       "tokenspeed-fa3": {
         "cu130": 94,
