@@ -158,8 +158,11 @@
 
           <section class="Box">
             <div class="Box-header">
-              <h2 class="Box-title">Daily downloads</h2>
-              <span class="Box-header-meta" id="trend-subtitle"></span>
+              <h2 class="Box-title">Download trend</h2>
+              <div class="trend-header-controls">
+                <span class="Box-header-meta" id="trend-subtitle"></span>
+                <div class="segmented period-tabs" id="trend-periods" role="group" aria-label="Download trend period"></div>
+              </div>
             </div>
             <div class="Box-body" id="trend-section"></div>
           </section>
@@ -222,7 +225,7 @@
           <div class="flash">
             <p>Download counts are the cumulative <code>download_count</code> reported by the GitHub Releases API. They include CI, automated installs, and mirrors, and are not unique users.</p>
             <p>Release-age buckets attribute a release's cumulative downloads by publication date; they are not downloads that happened in that window.</p>
-            <p>Daily deltas come from a snapshot stored in <code>stats/data/history.json</code>. The chart populates after the next snapshot.</p>
+            <p>Download trends come from daily snapshots stored in <code>stats/data/history.json</code>. The Day, Week, Month, and Quarter views aggregate the daily deltas; the charts populate after subsequent snapshots.</p>
           </div>
         </section>
 

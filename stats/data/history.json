@@ -37,6 +37,105 @@
       "tokenspeed-tritonblas": 37,
       "tokenspeed-trtllm-kernel": 5769,
       "torch": 78
+    },
+    "package_platforms": {
+      "futuretensor": {
+        "generic": 15
+      },
+      "smg": {
+        "generic": 1217
+      },
+      "smg-grpc-proto": {
+        "generic": 992
+      },
+      "smg-grpc-servicer": {
+        "generic": 987
+      },
+      "tokenspeed": {
+        "generic": 16005
+      },
+      "tokenspeed-deepep": {
+        "cu134": 12,
+        "cu130": 136,
+        "cu129": 5657
+      },
+      "tokenspeed-deepgemm": {
+        "cu134": 91,
+        "cu129": 5960,
+        "cu130": 109
+      },
+      "tokenspeed-deepselect": {
+        "cu134": 16,
+        "cu130": 143,
+        "cu129": 4680
+      },
+      "tokenspeed-engine": {
+        "generic": 13223
+      },
+      "tokenspeed-fa3": {
+        "cu130": 94,
+        "cu129": 5622
+      },
+      "tokenspeed-fa4": {
+        "generic": 198
+      },
+      "tokenspeed-fast-hadamard-transform": {
+        "cu134": 24,
+        "cu129": 5571,
+        "cu130": 131
+      },
+      "tokenspeed-flashkda": {
+        "cu134": 8,
+        "cu129": 5637,
+        "cu130": 40
+      },
+      "tokenspeed-flashmla": {
+        "cu134": 94,
+        "cu129": 5775,
+        "cu130": 95
+      },
+      "tokenspeed-flashmla-legacy": {
+        "cu134": 9
+      },
+      "tokenspeed-futuretensor": {
+        "generic": 15
+      },
+      "tokenspeed-iris": {
+        "rocm7.2": 55
+      },
+      "tokenspeed-kernel": {
+        "rocm7.2": 3925,
+        "cu130": 11758,
+        "generic": 6,
+        "cu129": 48
+      },
+      "tokenspeed-kernel-amd": {
+        "rocm7.2": 3970
+      },
+      "tokenspeed-mooncake": {
+        "rocm7.2": 1286,
+        "cu130": 354,
+        "cu129": 7743
+      },
+      "tokenspeed-quack": {
+        "generic": 12
+      },
+      "tokenspeed-scheduler": {
+        "generic": 941
+      },
+      "tokenspeed-triton-kernels": {
+        "generic": 133
+      },
+      "tokenspeed-tritonblas": {
+        "rocm7.2": 37
+      },
+      "tokenspeed-trtllm-kernel": {
+        "cu130": 260,
+        "cu129": 5509
+      },
+      "torch": {
+        "cu129": 78
+      }
     }
   }
 ]

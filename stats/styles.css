@@ -540,6 +540,14 @@ code {
 .trend-area { opacity: 0.55; }
 .trend-point { fill: var(--bgColor-default); stroke: var(--bgColor-accent-emphasis); stroke-width: 2; }
 .trend-label { fill: var(--fgColor-muted); font-size: 10px; }
+.trend-header-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.period-tabs button { min-width: 44px; justify-content: center; }
 
 .empty-state {
   display: flex;
@@ -644,6 +652,29 @@ code {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: 24px;
+}
+.detail-trend { margin-bottom: 20px; }
+.detail-trend-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.detail-trend-head .subpanel-title { margin: 0; }
+.detail-trend-meta {
+  margin-left: 8px;
+  color: var(--fgColor-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.detail-trend .trend-wrap {
+  height: 220px;
+  padding: 10px;
+  border: 1px solid var(--borderColor-default);
+  border-radius: 6px;
+  background: var(--bgColor-default);
 }
 .subpanel-title {
   margin: 0 0 10px;
