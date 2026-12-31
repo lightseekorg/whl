@@ -122,6 +122,7 @@
           <div class="toolbar-control">
             <label class="control-label" for="package-sort">Sort</label>
             <select id="package-sort" class="form-select select-input">
+              <option value="priority" selected>Priority</option>
               <option value="downloads">Downloads</option>
               <option value="name">Package name</option>
               <option value="latest">Latest release</option>
@@ -134,7 +135,7 @@
             <div class="Box-header">
               <div>
                 <h2 class="Box-title">Top packages</h2>
-                <p class="Box-subtitle">Ranked by cumulative downloads for the selected platform.</p>
+                <p class="Box-subtitle">Core packages first, then ranked by cumulative downloads for the selected platform.</p>
               </div>
               <span class="Box-header-meta" id="top-platform-label"></span>
             </div>
@@ -188,7 +189,7 @@
           <div class="Box-header">
             <div>
               <h2 class="Box-title">Packages</h2>
-              <p class="Box-subtitle">Select a package to inspect its platforms, release ages, and downloads over time.</p>
+              <p class="Box-subtitle">Core packages are pinned first; select a package to inspect its platforms, release ages, and downloads over time.</p>
             </div>
             <span class="Box-header-meta" id="package-count">—</span>
           </div>

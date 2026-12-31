@@ -10,6 +10,12 @@
   ];
 
   const DAY_MS = 24 * 60 * 60 * 1000;
+  const PRIORITY_PACKAGES = [
+    "tokenspeed",
+    "tokenspeed-engine",
+    "tokenspeed-kernel",
+    "tokenspeed-kernel-amd",
+  ];
   const PERIODS = [
     ["day", "Day"],
     ["week", "Week"],
@@ -29,7 +35,7 @@
     history: [],
     platform: "all",
     search: "",
-    sort: "downloads",
+    sort: "priority",
     selectedPackage: null,
     period: "day",
   };
@@ -50,6 +56,10 @@
     return String(n);
   };
   const pct = (value, total) => (total > 0 ? `${((value / total) * 100).toFixed(1)}%` : "0%");
+  const priorityRank = (name) => {
+    const index = PRIORITY_PACKAGES.indexOf(name);
+    return index === -1 ? PRIORITY_PACKAGES.length : index;
+  };
 
   function platformLabel(platform) {
     if (platform === "all") return "All platforms";
@@ -221,7 +231,12 @@
   function renderTopPackages() {
     const list = packageMetricsList()
       .filter((metric) => metric.downloads > 0)
-      .sort((a, b) => b.downloads - a.downloads || a.name.localeCompare(b.name))
+      .sort(
+        (a, b) =>
+          priorityRank(a.name) - priorityRank(b.name) ||
+          b.downloads - a.downloads ||
+          a.name.localeCompare(b.name)
+      )
       .slice(0, 10);
     const container = $("top-packages");
     const labelNode = $("top-platform-label");
@@ -535,7 +550,14 @@
   function renderTable() {
     const query = state.search.trim().toLowerCase();
     const list = packageMetricsList().filter((metric) => metric.name.toLowerCase().includes(query));
-    if (state.sort === "name") {
+    if (state.sort === "priority") {
+      list.sort(
+        (a, b) =>
+          priorityRank(a.name) - priorityRank(b.name) ||
+          b.downloads - a.downloads ||
+          a.name.localeCompare(b.name)
+      );
+    } else if (state.sort === "name") {
       list.sort((a, b) => a.name.localeCompare(b.name));
     } else if (state.sort === "latest") {
       list.sort((a, b) => (b.latestDate || "").localeCompare(a.latestDate || "") || b.downloads - a.downloads);
