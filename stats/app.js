@@ -262,10 +262,51 @@
     });
   }
 
+  function renderPlatformShareFallback(entries, total) {
+    const bar = $("platform-bar");
+    const legend = $("platform-legend");
+    if (!bar || !legend) return;
+    const totalNode = $("platform-total");
+    if (totalNode) totalNode.textContent = `${fmt(total)} downloads`;
+    if (!total) {
+      bar.innerHTML = "";
+      legend.innerHTML = "";
+      return;
+    }
+    const ordered = platformOrder(entries.map(([name]) => name)).map((name) => [name, state.data.platforms[name]]);
+    bar.innerHTML = ordered
+      .map(([platform, values]) => {
+        const share = ((values.downloads || 0) / total) * 100;
+        if (share <= 0) return "";
+        return `<span data-platform="${escapeHtml(platform)}" style="width:${share.toFixed(4)}%;background:var(--platform-color)" title="${escapeHtml(platformLabel(platform))}: ${fmt(values.downloads)} downloads (${pct(values.downloads, total)})"></span>`;
+      })
+      .join("");
+    legend.innerHTML = ordered
+      .map(([platform, values]) => {
+        const active = state.platform === platform ? " active" : "";
+        return `<button type="button" class="language-legend-item${active}" data-platform="${escapeHtml(platform)}" title="Filter by ${escapeHtml(platformLabel(platform))} · ${fmt(values.downloads)} downloads">
+          <span class="legend-dot" data-platform="${escapeHtml(platform)}"></span>
+          <span>${escapeHtml(platformLabel(platform))}</span>
+          <span>${fmt(values.downloads)} · ${pct(values.downloads, total)}</span>
+        </button>`;
+      })
+      .join("");
+    legend.querySelectorAll("button[data-platform]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const platform = button.dataset.platform;
+        setPlatform(state.platform === platform ? "all" : platform);
+      });
+    });
+  }
+
   function renderPlatformDonut() {
     const entries = Object.entries(state.data.platforms);
     const total = entries.reduce((sum, [, values]) => sum + (values.downloads || 0), 0);
     const svg = $("platform-donut");
+    if (!svg) {
+      renderPlatformShareFallback(entries, total);
+      return;
+    }
     const totalNode = $("donut-total");
     if (totalNode) totalNode.textContent = fmtCompact(total);
     if (!total) {
@@ -801,11 +842,11 @@
       }
       selectPackage(row.dataset.package, { scroll: true });
     });
-    $("trend-periods").addEventListener("click", (event) => {
+    $("trend-periods")?.addEventListener("click", (event) => {
       const button = event.target.closest("button[data-period]");
       if (button) setPeriod(button.dataset.period);
     });
-    $("package-detail").addEventListener("click", (event) => {
+    $("package-detail")?.addEventListener("click", (event) => {
       const button = event.target.closest("button[data-period]");
       if (button) setPeriod(button.dataset.period);
     });
