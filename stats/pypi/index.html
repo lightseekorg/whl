@@ -21,8 +21,8 @@
   <link rel="icon" type="image/svg+xml" href="../ts-logo.svg">
   <link rel="stylesheet" href="../vendor/primer.css">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="charts.css">
-  <script src="charts.js" defer></script>
+  <link rel="stylesheet" href="charts.css?v=2">
+  <script src="charts.js?v=2" defer></script>
 </head>
 <body>
   <header>
@@ -57,8 +57,13 @@
     </div>
     <p id="status" role="status">Loading daily downloads…</p>
     <div id="charts"></div>
+    <section id="versions" aria-labelledby="versions-title">
+      <h2 id="versions-title">Downloads by version</h2>
+      <p>Shares use <a href="https://clickpy.clickhouse.com/">ClickPy</a> counts. Totals can differ from the PyPI Stats charts above.</p>
+      <div id="pies">Loading version downloads…</div>
+    </section>
     <footer>
-      <span>Source: <a href="https://pypistats.org/api/">PyPI Stats</a> · Dates in UTC · All shows the full history collected here.</span>
+      <span>Daily trends from <a href="https://pypistats.org/api/">PyPI Stats</a> · Dates in UTC · All shows the full history collected here.</span>
       <a href="../data/pypi.json">Daily JSON</a>
     </footer>
   </main>

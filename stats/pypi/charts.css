@@ -1,7 +1,7 @@
 .page-title { margin-bottom: 24px; }
 .periods { background: var(--bgColor-neutral-muted); }
 .periods button { min-width: 52px; height: 32px; font-weight: 500; }
-#charts {
+#charts, #pies {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
@@ -35,8 +35,48 @@ h2 a { color: var(--ink); }
 }
 .readout strong { display: block; font-size: 14px; }
 @media (max-width: 800px) {
-  #charts { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #charts, #pies { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .panel { padding: 16px; }
   .page-title { margin-bottom: 16px; }
   .total strong { font-size: 26px; }
+}
+
+#versions { margin-top: 32px; }
+#versions-title { font-size: 23px; letter-spacing: -.5px; }
+#versions > p { margin: 4px 0 18px; }
+#pies h2 { display: flex; }
+#pies h2 span { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--muted); }
+.pie-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 1.65fr);
+  align-items: center;
+  gap: 20px;
+}
+.pie { position: relative; }
+.pie svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pie .readout { top: -54px; left: 0; }
+.pie svg:has(.active) > :not(.active) { opacity: .42; }
+.pie .active { transform: scale(1.04); }
+.version-list { max-height: 204px; overflow-y: auto; }
+.version-list button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 9px 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 6px;
+  font-size: 12px;
+  text-align: left;
+  border-radius: 6px;
+  outline-offset: -2px;
+}
+.version-list button::before { content: ""; height: 9px; border-radius: 50%; background: var(--swatch); }
+.version-list .active { background: var(--canvas); }
+.version-list span:first-child { overflow-wrap: anywhere; font-weight: 500; }
+.version-list span:last-child { color: var(--muted); min-width: 46px; text-align: right; }
+@media (max-width: 1000px) and (min-width: 801px), (max-width: 510px) {
+  .pie-body { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .pie { width: 164px; margin: 4px auto; }
+  .pie .readout { left: 50%; transform: translateX(-50%); }
+  #pies .panel:has(.readout:not([hidden])) .total { visibility: hidden; }
 }
