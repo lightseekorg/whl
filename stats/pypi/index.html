@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-color-mode="light" data-light-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>PyPI downloads · TokenSpeed</title>
+  <meta name="description" content="Daily PyPI downloads for tokenspeed-mla, tokenspeed-smg, tokenspeed-triton and futuretensor, excluding known mirrors.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lightseek.org/whl/stats/pypi/">
+  <meta property="og:title" content="PyPI downloads · TokenSpeed">
+  <meta property="og:description" content="Daily PyPI downloads for tokenspeed-mla, tokenspeed-smg, tokenspeed-triton and futuretensor, excluding known mirrors.">
+  <meta property="og:image" content="https://lightseek.org/whl/stats/ts-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="TokenSpeed TS monogram">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://lightseek.org/whl/stats/ts-preview.png">
+  <meta name="twitter:image:alt" content="TokenSpeed TS monogram">
+  <link rel="icon" type="image/svg+xml" href="../ts-logo.svg">
+  <link rel="stylesheet" href="../vendor/primer.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="charts.css">
+  <script src="charts.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="../">
+        <picture>
+          <source media="(max-width: 670px)" srcset="../ts-logo.svg">
+          <img src="../tokenspeed-logo.svg" alt="TokenSpeed" width="148" height="30">
+        </picture>
+      </a>
+      <a href="../">Wheel stats</a>
+      <a href="../../">Wheel index</a>
+      <a href="https://github.com/lightseekorg/whl/releases">Releases</a>
+      <a class="repository" href="https://github.com/lightseekorg/whl" aria-label="GitHub repository">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg><span>GitHub</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="page-title">
+      <div>
+        <h1>PyPI downloads</h1>
+        <p>Daily downloads · Excludes known mirrors</p>
+      </div>
+      <div class="periods" role="group" aria-label="Date range">
+        <button type="button" value="30d">30d</button>
+        <button type="button" value="60d">60d</button>
+        <button type="button" value="120d">120d</button>
+        <button type="button" value="all">All</button>
+      </div>
+    </div>
+    <p id="status" role="status">Loading daily downloads…</p>
+    <div id="charts"></div>
+    <footer>
+      <span>Source: <a href="https://pypistats.org/api/">PyPI Stats</a> · Dates in UTC · All shows the full history collected here.</span>
+      <a href="../data/pypi.json">Daily JSON</a>
+    </footer>
+  </main>
+</body>
+</html>
