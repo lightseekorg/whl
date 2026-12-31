@@ -102,7 +102,97 @@ function draw(chart, id, first, values) {
   hide();
 }
 
+function dateRange(first, end) {
+  const from = new Date(first).getUTCFullYear() === new Date(end).getUTCFullYear() ? shortDate : fullDate;
+  return first === end ? fullDate.format(end) : `${from.format(first)} – ${fullDate.format(end)}`;
+}
+
+let clearSelection;
+document.addEventListener("pointerdown", () => clearSelection?.());
+
+function drawPie(name, data) {
+  const card = document.createElement("section");
+  card.className = "panel";
+  card.innerHTML = `<h2 class="key"></h2><p class="total"><strong></strong><span></span></p>`;
+  card.querySelector("h2").textContent = name;
+  if (!data) {
+    card.querySelector(".total").textContent = "No version data for this period.";
+    return card;
+  }
+  const rows = Object.entries(data.versions).sort((a, b) => b[1] - a[1]);
+  const total = rows.reduce((sum, [, count]) => sum + count, 0);
+  const badge = document.createElement("span");
+  badge.textContent = rows.length === 1 ? "1 version" : `${rows.length} versions`;
+  card.querySelector("h2").append(badge);
+  card.querySelector("strong").textContent = format(total);
+  card.querySelector(".total span").textContent = dateRange(Date.parse(data.first), Date.parse(data.last));
+  const body = document.createElement("div");
+  body.className = "pie-body";
+  body.innerHTML = `<div class="pie">
+    <svg viewBox="-101 -101 202 202" aria-hidden="true"></svg>
+    <div class="readout" hidden><span></span><strong></strong></div>
+    </div><div class="version-list"></div>`;
+  card.append(body);
+  const pie = body.querySelector("svg");
+  const list = body.querySelector(".version-list");
+  const tip = body.querySelector(".readout");
+  const colors = ["#3269f5", "#12ac9c", "#8760dd", "#f3a332", "#ea6486", "#53afd9", "#496488"];
+  const point = n => {
+    const angle = n / total * Math.PI * 2;
+    return `${100 * Math.sin(angle)},${-100 * Math.cos(angle)}`;
+  };
+  let offset = 0;
+  rows.forEach(([version, count], i) => {
+    const color = colors[i] || `hsl(${i * 137.5} 57% 57%)`;
+    const share = count / total * 100;
+    const percent = share < 0.01 ? "<0.01%" : `${share.toFixed(2)}%`;
+    const slice = document.createElementNS(pie.namespaceURI, rows.length === 1 ? "circle" : "path");
+    if (rows.length === 1) slice.setAttribute("r", 100);
+    else slice.setAttribute("d", `M0,0 L${point(offset)} A100,100 0 ${share > 50 ? 1 : 0} 1 ${point(offset + count)} Z`);
+    slice.setAttribute("fill", color);
+    pie.append(slice);
+    offset += count;
+
+    // The list keeps every release reachable, including subpixel slices.
+    const button = document.createElement("button");
+    button.style.setProperty("--swatch", color);
+    for (const text of [version, format(count), percent]) {
+      const field = document.createElement("span");
+      field.textContent = text;
+      button.append(field);
+    }
+    list.append(button);
+    function show() {
+      clearSelection?.();
+      clearSelection = clear;
+      slice.classList.add("active");
+      button.classList.add("active");
+      tip.querySelector("span").textContent = version;
+      tip.querySelector("strong").textContent = `${format(count)} downloads · ${percent}`;
+      tip.hidden = false;
+    }
+    function clear() {
+      slice.classList.remove("active");
+      button.classList.remove("active");
+      tip.hidden = true;
+      clearSelection = null;
+    }
+    slice.onpointerenter = slice.onclick = show;
+    button.onpointerenter = button.onfocus = button.onclick = show;
+    button.onblur = clear;
+  });
+  body.onpointerleave = event => {
+    if (event.pointerType !== "touch") clearSelection?.();
+  };
+  body.onkeydown = event => {
+    if (event.key === "Escape") clearSelection?.();
+  };
+  return card;
+}
+
 function setup(data) {
+  const pies = document.getElementById("pies");
+  let versions, shownRange;
   const cards = Object.entries(data).map(([name, days], index) => {
     const card = document.createElement("section");
     card.className = "panel";
@@ -119,6 +209,11 @@ function setup(data) {
     const requested = new URLSearchParams(location.search).get("range");
     const range = buttons.find(button => button.value === requested)?.value || "30d";
     for (const button of buttons) button.setAttribute("aria-pressed", button.value === range);
+    if (versions && shownRange !== range) {
+      clearSelection?.();
+      pies.replaceChildren(...Object.keys(data).map(name => drawPie(name, versions[name]?.[range])));
+      shownRange = range;
+    }
     const cutoff = range === "all" ? 0 : latest - (parseInt(range, 10) - 1) * DAY;
     for (const {card, counts, id} of cards) {
       const dates = [...counts.keys()].filter(day => day >= cutoff);
@@ -136,8 +231,7 @@ function setup(data) {
         values.push(counts.get(day) ?? null);
       }
       card.querySelector("strong").textContent = format(values.reduce((sum, n) => sum + (n ?? 0), 0));
-      const from = new Date(first).getUTCFullYear() === new Date(end).getUTCFullYear() ? shortDate : fullDate;
-      card.querySelector("span").textContent = first === end ? fullDate.format(end) : `${from.format(first)} – ${fullDate.format(end)}`;
+      card.querySelector("span").textContent = dateRange(first, end);
       draw(chart, id, first, values);
     }
   }
@@ -153,12 +247,18 @@ function setup(data) {
   window.addEventListener("popstate", render);
   new ResizeObserver(render).observe(charts);
   statusLine.hidden = true;
+  load("pypi-versions").then(result => {
+    versions = result;
+    render();
+  }).catch(() => { pies.textContent = "Unable to load version downloads."; });
 }
 
-fetch("../data/pypi.json", {cache: "no-store"})
-  .then(response => {
-    if (!response.ok) throw new Error(response.status);
-    return response.json();
-  })
+async function load(name) {
+  const response = await fetch(`../data/${name}.json`, {cache: "no-store"});
+  if (!response.ok) throw new Error(response.status);
+  return response.json();
+}
+
+load("pypi")
   .then(setup)
   .catch(() => { statusLine.textContent = "Unable to load daily downloads. Please refresh the page."; });
