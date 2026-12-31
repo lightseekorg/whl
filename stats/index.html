@@ -7,8 +7,8 @@
   <meta name="description" content="Compare Python package downloads by platform and release using GitHub Releases data.">
   <link rel="icon" type="image/svg+xml" href="ts-logo.svg">
   <link rel="stylesheet" href="vendor/primer.css">
-  <link rel="stylesheet" href="styles.css?v=20261231-2">
-  <script src="app.js?v=20261231-2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261231-3">
+  <script src="app.js?v=20261231-3" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
@@ -24,7 +24,12 @@
   </svg>
   <header>
     <nav class="wrap" aria-label="Main">
-      <a class="brand" href="./"><img src="ts-logo.svg" alt="" width="32" height="27">TokenSpeed</a>
+      <a class="brand" href="./">
+        <picture>
+          <source media="(max-width: 670px)" srcset="ts-logo.svg">
+          <img src="tokenspeed-logo.svg" alt="TokenSpeed" width="148" height="30">
+        </picture>
+      </a>
       <a href="../">Wheel index</a>
       <a href="https://github.com/lightseekorg/whl/releases">Releases</a>
       <a class="repository" href="https://github.com/lightseekorg/whl" aria-label="GitHub repository">
@@ -107,7 +112,8 @@
       <details>
         <summary>How downloads are counted</summary>
         <p>Each download of a .whl or .tar.gz file on GitHub Releases counts, including repeat downloads, CI and mirrors. These figures do not measure unique users or PyPI installs.</p>
-        <p>Platforms are inferred from release tags and known ROCm packages. Untagged releases may support multiple platforms. The platform chart always shows the full distribution. Table shares use the selected platform total, even when searching. Bars compare each row with the most downloaded item.</p>
+        <p>CUDA and ROCm labels come from release tags and known ROCm packages. For other releases, a package is <strong>Universal</strong> if it has wheels and all end in <code>-none-any.whl</code>. This describes the wheel files. Runtime dependencies may still require specific hardware. All other cases are <strong>Unknown</strong>.</p>
+        <p>Source archives count toward the same group as their package’s wheels. The platform chart always shows the full distribution. Table shares use the selected platform total, even when searching. Bars compare each row with the most downloaded item.</p>
         <p>Daily snapshots track changes in cumulative counts. Missing intervals and decreases in the counters appear as gaps. A period may include only part of its first or last day.</p>
         <p><a href="https://github.com/lightseekorg/whl/blob/gh-pages/stats/build_stats.py">Collection script</a> · <a href="https://github.com/lightseekorg/whl/blob/gh-pages/.github/workflows/update-wheel-stats.yml">Daily workflow</a></p>
       </details>
