@@ -2,10 +2,10 @@
   {
     "date": "2026-12-31",
     "captured_at": "2026-12-31T02:33:52Z",
-    "total": 108671,
+    "total": 108328,
     "platforms": {
       "cu129": 52280,
-      "universal": 33738,
+      "universal": 33395,
       "unknown": 6,
       "cu130": 13120,
       "rocm7.2": 9273,
@@ -22,7 +22,6 @@
       "tokenspeed-deepselect": 4839,
       "tokenspeed-engine": 13223,
       "tokenspeed-fa3": 5716,
-      "tokenspeed-fa4": 198,
       "tokenspeed-fast-hadamard-transform": 5726,
       "tokenspeed-flashkda": 5685,
       "tokenspeed-flashmla": 5964,
@@ -32,9 +31,7 @@
       "tokenspeed-kernel": 15737,
       "tokenspeed-kernel-amd": 3970,
       "tokenspeed-mooncake": 9383,
-      "tokenspeed-quack": 12,
       "tokenspeed-scheduler": 941,
-      "tokenspeed-triton-kernels": 133,
       "tokenspeed-tritonblas": 37,
       "tokenspeed-trtllm-kernel": 5769,
       "torch": 78
@@ -77,9 +74,6 @@
         "cu130": 94,
         "cu129": 5622
       },
-      "tokenspeed-fa4": {
-        "universal": 198
-      },
       "tokenspeed-fast-hadamard-transform": {
         "cu134": 24,
         "cu129": 5571,
@@ -118,14 +112,8 @@
         "cu130": 354,
         "cu129": 7743
       },
-      "tokenspeed-quack": {
-        "universal": 12
-      },
       "tokenspeed-scheduler": {
         "universal": 941
-      },
-      "tokenspeed-triton-kernels": {
-        "universal": 133
       },
       "tokenspeed-tritonblas": {
         "rocm7.2": 37

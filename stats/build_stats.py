@@ -16,6 +16,7 @@ from collections import defaultdict
 
 REPO = "lightseekorg/whl"
 API_URL = f"https://api.github.com/repos/{REPO}/releases"
+EXCLUDED_PACKAGES = {"tokenspeed-fa4", "tokenspeed-quack", "tokenspeed-triton-kernels"}
 PLATFORM_LABELS = {
     "cu129": "CUDA 12.9",
     "cu130": "CUDA 13.0",
@@ -167,7 +168,7 @@ def build(repo_root: pathlib.Path, token: str | None) -> tuple[dict, list[dict]]
             if not asset.get("name", "").endswith((".whl", ".tar.gz")):
                 continue
             package = package_from_asset(asset["name"])
-            if package:
+            if package and package not in EXCLUDED_PACKAGES:
                 by_package[package].append(asset)
         if not by_package:
             continue
