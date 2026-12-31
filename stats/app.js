@@ -115,7 +115,7 @@
     const totals = filtered ? scope.platforms[platform] : pkg || data.totals;
     const packages = pkg ? [pkg] : data.packages.filter((item) => !filtered || item.platforms[platform]);
     const releases = (item) => filtered ? item.release_list.filter((r) => r.platform === platform) : item.release_list;
-    state.rows = pkg ? releases(pkg).map((r) => ({...r, name: r.tag})) : packages.map((item) => ({
+    state.rows = pkg ? releases(pkg).map((r, order) => ({...r, name: r.tag, order})) : packages.map((item) => ({
       name: item.name, downloads: filtered ? item.platforms[platform].downloads : item.downloads,
       date: releases(item)[0].date, indexed: item.indexed,
       platforms: filtered ? [platform] : Object.keys(item.platforms).sort(),
@@ -150,7 +150,8 @@
     const max = rows[0]?.downloads || 1;
     const visible = rows.filter((item) => normalize(item.name).includes(query));
     if (sort === "name") visible.sort((a, b) => a.name.localeCompare(b.name));
-    if (sort === "latest") visible.sort((a, b) => b.date.localeCompare(a.date));
+    // The collector orders releases by full publication time, including same-day builds.
+    if (sort === "latest") visible.sort((a, b) => pkg ? a.order - b.order : b.date.localeCompare(a.date));
     if (sort === "priority") visible.sort((a, b) => priorityRank(a.name) - priorityRank(b.name));
     $("count").textContent = query ? `${visible.length} of ${rows.length}` : fmt(rows.length);
     $("no-results").hidden = visible.length > 0;
@@ -171,16 +172,41 @@
     }).join("");
   }
 
+  function selectPlatform(key) {
+    const url = new URL(location.href);
+    if (key === "all") url.searchParams.delete("platform");
+    else url.searchParams.set("platform", key);
+    history.pushState(null, "", url);
+    renderPage();
+  }
+
   function renderPage() {
     let name;
     try { name = decodeURIComponent(location.hash.slice(1)); } catch {}
     const pkg = state.data.packages.find((item) => item.name === name);
+    const url = new URL(location.href);
+    const key = url.searchParams.get("platform");
+    const platforms = (pkg || state.data).platforms;
+    const platform = key && Object.hasOwn(platforms, key) ? key : "all";
+    if (platform === "all" && key !== null) url.searchParams.delete("platform");
+    if (!url.hash) url.hash = "";
+    if (url.href !== location.href) history.replaceState(null, "", url);
+
+    // A platform change keeps the current search, sort and keyboard focus.
+    if (state.rows && pkg === state.pkg) {
+      if (state.platform !== platform) {
+        state.platform = platform;
+        $("platform").value = platform;
+        renderSummary();
+      }
+      return;
+    }
+    state.platform = platform;
     if (!state.pkg) {
       state.query = $("search").value;
       state.sort = $("sort").value || "downloads";
     }
     state.pkg = pkg;
-    if (pkg && !pkg.platforms[state.platform]) state.platform = "all";
     $("back").hidden = !pkg;
     $("title").textContent = pkg ? pkg.name : "Package downloads";
     document.title = $("title").textContent + " · TokenSpeed";
@@ -412,17 +438,12 @@
   }
 
   function bindEvents() {
-    $("platform").addEventListener("change", (event) => {
-      state.platform = event.target.value;
-      renderSummary();
-    });
+    $("platform").addEventListener("change", (event) => selectPlatform(event.target.value));
     $("legend").addEventListener("click", (event) => {
       const button = event.target.closest("button");
       if (!button) return;
       const key = button.dataset.platform;
-      state.platform = key === state.platform ? "all" : key;
-      $("platform").value = state.platform;
-      renderSummary();
+      selectPlatform(key === state.platform ? "all" : key);
     });
     $("trend-periods").addEventListener("click", (event) => {
       if (!event.target.dataset.period) return;
@@ -447,6 +468,7 @@
       if (width && width !== plotWidth) renderTrend();
       plotWidth = width;
     }).observe($("plot"));
+    window.addEventListener("popstate", renderPage);
     window.addEventListener("hashchange", () => {
       renderPage();
       $("title").focus({preventScroll: true});
