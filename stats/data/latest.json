@@ -17,10 +17,10 @@
     "181+"
   ],
   "totals": {
-    "downloads": 108671,
-    "assets": 3670,
-    "releases": 749,
-    "packages": 26,
+    "downloads": 108328,
+    "assets": 3661,
+    "releases": 740,
+    "packages": 23,
     "platforms": 6
   },
   "platforms": {
@@ -30,9 +30,9 @@
       "releases": 63
     },
     "universal": {
-      "downloads": 33738,
-      "assets": 1368,
-      "releases": 318
+      "downloads": 33395,
+      "assets": 1359,
+      "releases": 309
     },
     "cu130": {
       "downloads": 13120,
@@ -58,8 +58,8 @@
   "age_buckets_totals": {
     "0-30": 17618,
     "31-90": 37429,
-    "91-180": 50640,
-    "181+": 2984
+    "91-180": 50441,
+    "181+": 2840
   },
   "packages": [
     {
@@ -8824,132 +8824,6 @@
       "indexed": true
     },
     {
-      "name": "tokenspeed-fa4",
-      "downloads": 198,
-      "assets": 7,
-      "releases": 7,
-      "latest_date": "2026-09-23",
-      "latest_tag": "tokenspeed-fa4-v4.0.0.post20260923",
-      "platforms": {
-        "universal": {
-          "downloads": 198,
-          "assets": 7,
-          "releases": 7
-        }
-      },
-      "age_buckets": {
-        "0-30": 0,
-        "31-90": 0,
-        "91-180": 187,
-        "181+": 11
-      },
-      "indexed_in": [
-        "archive/universal"
-      ],
-      "release_list": [
-        {
-          "tag": "tokenspeed-fa4-v4.0.0.post20260923",
-          "date": "2026-09-23",
-          "platform": "universal",
-          "age": "91-180",
-          "downloads": 18,
-          "assets": 1,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-fa4-v4.0.0.post20260923"
-        },
-        {
-          "tag": "tokenspeed-fa4-v4.0.0.post20260829",
-          "date": "2026-08-29",
-          "platform": "universal",
-          "age": "91-180",
-          "downloads": 14,
-          "assets": 1,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-fa4-v4.0.0.post20260829"
-        },
-        {
-          "tag": "tokenspeed-fa4-v4.0.0.post20260815",
-          "date": "2026-08-27",
-          "platform": "universal",
-          "age": "91-180",
-          "downloads": 4,
-          "assets": 1,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-fa4-v4.0.0.post20260815"
-        },
-        {
-          "tag": "tokenspeed-fa4-v4.0.0.post20260710",
-          "date": "2026-07-11",
-          "platform": "universal",
-          "age": "91-180",
-          "downloads": 144,
-          "assets": 1,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-fa4-v4.0.0.post20260710"
-        },
-        {
-          "tag": "tokenspeed-fa4-v4.0.0.post20260706",
-          "date": "2026-07-10",
-          "platform": "universal",
-          "age": "91-180",
-          "downloads": 7,
-          "assets": 1,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-fa4-v4.0.0.post20260706"
-        },
-        {
-          "tag": "tokenspeed-fa4-v4.0.0.post20260524",
-          "date": "2026-06-18",
-          "platform": "universal",
-          "age": "181+",
-          "downloads": 5,
-          "assets": 1,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-fa4-v4.0.0.post20260524"
-        },
-        {
-          "tag": "tokenspeed-fa4-v4.0.0.post20260510",
-          "date": "2026-05-10",
-          "platform": "universal",
-          "age": "181+",
-          "downloads": 6,
-          "assets": 1,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-fa4-v4.0.0.post20260510"
-        }
-      ],
-      "indexed": true
-    },
-    {
-      "name": "tokenspeed-triton-kernels",
-      "downloads": 133,
-      "assets": 1,
-      "releases": 1,
-      "latest_date": "2026-05-10",
-      "latest_tag": "tokenspeed-triton-kernels-v1.0.0.post20260510",
-      "platforms": {
-        "universal": {
-          "downloads": 133,
-          "assets": 1,
-          "releases": 1
-        }
-      },
-      "age_buckets": {
-        "0-30": 0,
-        "31-90": 0,
-        "91-180": 0,
-        "181+": 133
-      },
-      "indexed_in": [
-        "archive/universal"
-      ],
-      "release_list": [
-        {
-          "tag": "tokenspeed-triton-kernels-v1.0.0.post20260510",
-          "date": "2026-05-10",
-          "platform": "universal",
-          "age": "181+",
-          "downloads": 133,
-          "assets": 1,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-triton-kernels-v1.0.0.post20260510"
-        }
-      ],
-      "indexed": true
-    },
-    {
       "name": "torch",
       "downloads": 78,
       "assets": 16,
@@ -9199,42 +9073,6 @@
           "downloads": 5,
           "assets": 5,
           "url": "https://github.com/lightseekorg/whl/releases/tag/futuretensor-v1.0.0"
-        }
-      ],
-      "indexed": true
-    },
-    {
-      "name": "tokenspeed-quack",
-      "downloads": 12,
-      "assets": 1,
-      "releases": 1,
-      "latest_date": "2026-09-23",
-      "latest_tag": "tokenspeed-quack-v0.6.4.post20260923",
-      "platforms": {
-        "universal": {
-          "downloads": 12,
-          "assets": 1,
-          "releases": 1
-        }
-      },
-      "age_buckets": {
-        "0-30": 0,
-        "31-90": 0,
-        "91-180": 12,
-        "181+": 0
-      },
-      "indexed_in": [
-        "archive/universal"
-      ],
-      "release_list": [
-        {
-          "tag": "tokenspeed-quack-v0.6.4.post20260923",
-          "date": "2026-09-23",
-          "platform": "universal",
-          "age": "91-180",
-          "downloads": 12,
-          "assets": 1,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-quack-v0.6.4.post20260923"
         }
       ],
       "indexed": true
