@@ -190,8 +190,18 @@
       state.platform === "all" ? "Distinct .whl / .tar.gz assets" : `${label} wheel / sdist assets`;
     const generatedDate = state.data.generated_at.slice(0, 10);
     $("updated-at").textContent = `Snapshot ${generatedDate}`;
-    $("updated-detail").innerHTML = `<code>${escapeHtml(state.data.generated_at.replace("T", " ").replace("Z", " UTC"))}</code>`;
+    $("updated-detail").textContent = state.data.generated_at.replace("T", " ").replace("Z", " UTC");
     $("footer-snapshot").textContent = generatedDate;
+    const sidebar = {
+      "sidebar-snapshot": generatedDate,
+      "sidebar-packages": fmt(state.data.totals.packages),
+      "sidebar-releases": fmt(state.data.totals.releases),
+      "sidebar-downloads": fmt(state.data.totals.downloads),
+    };
+    for (const [id, value] of Object.entries(sidebar)) {
+      const node = $(id);
+      if (node) node.textContent = value;
+    }
   }
 
   function renderTopPackages() {
@@ -200,6 +210,8 @@
       .sort((a, b) => b.downloads - a.downloads || a.name.localeCompare(b.name))
       .slice(0, 10);
     const container = $("top-packages");
+    const labelNode = $("top-platform-label");
+    if (labelNode) labelNode.textContent = `${platformLabel(state.platform)} · top 10`;
     if (!list.length) {
       container.innerHTML = `<div class="empty-state"><svg><use href="#octicon-package"/></svg><div>No releases match this platform.</div></div>`;
       return;
@@ -221,43 +233,37 @@
     });
   }
 
-  function renderPlatformDonut() {
+  function renderPlatformShare() {
     const entries = Object.entries(state.data.platforms);
     const total = entries.reduce((sum, [, values]) => sum + (values.downloads || 0), 0);
-    const svg = $("platform-donut");
-    $("donut-total").textContent = fmtCompact(total);
+    const bar = $("platform-bar");
+    const legend = $("platform-legend");
+    const totalNode = $("platform-total");
+    if (totalNode) totalNode.textContent = `${fmt(total)} downloads`;
     if (!total) {
-      svg.innerHTML = "";
-      $("platform-legend").innerHTML = "";
+      bar.innerHTML = "";
+      legend.innerHTML = "";
       return;
     }
     const ordered = platformOrder(entries.map(([name]) => name)).map((name) => [name, state.data.platforms[name]]);
-    const radius = 15.91549430918954;
-    let offset = 0;
-    const circles = [
-      `<circle cx="21" cy="21" r="${radius}" fill="none" stroke="var(--bgColor-muted)" stroke-width="5.2"></circle>`,
-    ];
-    for (const [platform, values] of ordered) {
-      const share = ((values.downloads || 0) / total) * 100;
-      if (share <= 0) continue;
-      const dash = Math.max(0.4, share - 0.8);
-      circles.push(
-        `<circle cx="21" cy="21" r="${radius}" fill="none" stroke="var(--platform-color)" stroke-width="5.2" stroke-dasharray="${dash.toFixed(3)} ${(100 - dash).toFixed(3)}" stroke-dashoffset="${(-offset).toFixed(3)}" data-platform="${escapeHtml(platform)}"><title>${escapeHtml(platformLabel(platform))}: ${fmt(values.downloads)} downloads (${pct(values.downloads, total)})</title></circle>`
-      );
-      offset += share;
-    }
-    svg.innerHTML = circles.join("");
-    $("platform-legend").innerHTML = ordered
+    bar.innerHTML = ordered
+      .map(([platform, values]) => {
+        const share = ((values.downloads || 0) / total) * 100;
+        if (share <= 0) return "";
+        return `<span data-platform="${escapeHtml(platform)}" style="width:${share.toFixed(4)}%;background:var(--platform-color)" title="${escapeHtml(platformLabel(platform))}: ${fmt(values.downloads)} downloads (${pct(values.downloads, total)})"></span>`;
+      })
+      .join("");
+    legend.innerHTML = ordered
       .map(([platform, values]) => {
         const active = state.platform === platform ? " active" : "";
-        return `<button type="button" class="legend-item${active}" data-platform="${escapeHtml(platform)}" title="Filter by ${escapeHtml(platformLabel(platform))}">
-          <span class="legend-swatch platform-dot" data-platform="${escapeHtml(platform)}"></span>
-          <span class="legend-name">${escapeHtml(platformLabel(platform))}</span>
-          <span class="legend-value">${fmt(values.downloads)} · ${pct(values.downloads, total)}</span>
+        return `<button type="button" class="language-legend-item${active}" data-platform="${escapeHtml(platform)}" title="Filter by ${escapeHtml(platformLabel(platform))} · ${fmt(values.downloads)} downloads">
+          <span class="legend-dot" data-platform="${escapeHtml(platform)}"></span>
+          <span>${escapeHtml(platformLabel(platform))}</span>
+          <span>${pct(values.downloads, total)}</span>
         </button>`;
       })
       .join("");
-    $("platform-legend").querySelectorAll("button[data-platform]").forEach((button) => {
+    legend.querySelectorAll("button[data-platform]").forEach((button) => {
       button.addEventListener("click", () => {
         const platform = button.dataset.platform;
         setPlatform(state.platform === platform ? "all" : platform);
@@ -272,13 +278,14 @@
       for (const [key, value] of Object.entries(metric.age)) totals[key] += value;
     }
     const max = Math.max(...Object.values(totals), 1);
+    const opacity = { "0-30": 1, "31-90": 0.82, "91-180": 0.66, "181+": 0.5 };
     const html = AGE_LABELS.map(([key, title, shortLabel]) => {
       const value = totals[key];
-      const height = value > 0 ? Math.max(4, (value / max) * 100) : 0;
-      return `<div class="age-col" title="${escapeHtml(title)}: ${fmt(value)} cumulative downloads">
-        <div class="age-value">${fmtCompact(value)}</div>
-        <div class="age-track"><div class="age-fill" style="height:${height.toFixed(1)}%"></div></div>
-        <div class="age-label">${escapeHtml(shortLabel)}</div>
+      const width = value > 0 ? Math.max(1.5, (value / max) * 100) : 0;
+      return `<div class="bar-row static" title="${escapeHtml(title)}: ${fmt(value)} cumulative downloads">
+        <span class="bar-name">${escapeHtml(shortLabel)}</span>
+        <span class="bar-track"><span class="bar-fill" style="width:${width.toFixed(1)}%;opacity:${opacity[key]}"></span></span>
+        <span class="bar-value">${fmt(value)}</span>
       </div>`;
     }).join("");
     $("age-chart").innerHTML = html;
@@ -324,7 +331,7 @@
     const label = state.platform !== "all" ? platformLabel(state.platform) : state.selectedPackage || "All packages";
     const rows = trendSeries();
     const gapNote = rows.some((row) => row.value === null) ? " · gaps mark missing snapshots" : "";
-    subtitle.textContent = `${label} · day-over-day delta from stored snapshots${gapNote}`;
+    subtitle.textContent = `${label} · daily delta${gapNote}`;
     if (!rows.some((row) => row.value !== null)) {
       const started = state.history?.[0]?.date || "today";
       section.innerHTML = `<div class="empty-state"><svg><use href="#octicon-calendar"/></svg><div>Daily snapshots started on <strong>${escapeHtml(started)}</strong>. The day-over-day chart needs snapshots from two consecutive days.</div></div>`;
@@ -457,7 +464,7 @@
     const container = $("package-detail");
     const pkg = state.data.packages.find((item) => item.name === state.selectedPackage);
     if (!pkg) {
-      container.innerHTML = `<div class="empty-detail">Select a package to see its details.</div>`;
+      container.innerHTML = `<div class="blankslate">Select a package to see its details.</div>`;
       return;
     }
     const full = metricsForPackage(pkg, "all");
@@ -482,7 +489,7 @@
     const ageBars = AGE_LABELS.map(([key, title, shortLabel]) => {
       const value = metric.age[key];
       const width = value > 0 ? Math.max(2, (value / maxAge) * 100) : 0;
-      return `<div class="mini-bar-row" title="${escapeHtml(title)}: ${fmt(value)} downloads">
+      return `<div class="mini-bar-row static" title="${escapeHtml(title)}: ${fmt(value)} downloads">
         <span>${escapeHtml(shortLabel)}</span>
         <span class="mini-bar-track"><span class="mini-bar-fill" style="width:${width.toFixed(1)}%;background:var(--bgColor-accent-emphasis)"></span></span>
         <span class="mini-bar-value">${fmt(value)}</span>
@@ -507,7 +514,7 @@
         : "";
 
     container.innerHTML = `
-      <div class="detail-head">
+      <div class="detail-header">
         <div>
           <h2 class="detail-title">${escapeHtml(pkg.name)}</h2>
           <div class="detail-meta">
@@ -518,50 +525,52 @@
           </div>
         </div>
         <div class="detail-actions">
-          <button type="button" class="btn-ghost" data-clear-selection>Clear selection</button>
+          <button type="button" class="btn btn-sm" data-clear-selection>Clear selection</button>
           ${indexLinksFor(pkg)
-            .map((link) => `<a class="btn-ghost" href="${escapeHtml(link.url)}" target="_blank" rel="noopener"><svg><use href="#octicon-package"/></svg>${escapeHtml(link.label)}</a>`)
+            .map((link) => `<a class="btn btn-sm" href="${escapeHtml(link.url)}" target="_blank" rel="noopener"><svg><use href="#octicon-package"/></svg>${escapeHtml(link.label)}</a>`)
             .join("")}
-          <a class="btn-ghost" href="https://github.com/lightseekorg/whl/releases" target="_blank" rel="noopener"><svg><use href="#octicon-mark-github"/></svg>All releases</a>
+          <a class="btn btn-sm" href="https://github.com/lightseekorg/whl/releases" target="_blank" rel="noopener"><svg><use href="#octicon-mark-github"/></svg>All releases</a>
         </div>
       </div>
-      <div class="kpi-row">
-        <div class="kpi"><span>Downloads${state.platform === "all" ? "" : ` · ${escapeHtml(platformLabel(state.platform))}`}</span><strong>${fmt(metric.downloads)}</strong></div>
-        <div class="kpi"><span>Releases</span><strong>${fmt(metric.releasesCount)}</strong></div>
-        <div class="kpi"><span>Wheel assets</span><strong>${fmt(metric.assets)}</strong></div>
-        <div class="kpi"><span>Latest release</span><strong>${escapeHtml(metric.latestDate || "—")}</strong></div>
-      </div>
-      <div class="detail-grid">
-        <div>
-          <h3 class="subpanel-title">Downloads by platform (all time)</h3>
-          <div class="mini-bars">${platformBars || '<div class="empty-state">No platform data.</div>'}</div>
-          <h3 class="subpanel-title" style="margin-top:18px;">Release age attribution</h3>
-          <div class="mini-bars">${ageBars}</div>
+      <div class="detail-body">
+        <div class="kpi-row">
+          <div class="kpi"><span>Downloads${state.platform === "all" ? "" : ` · ${escapeHtml(platformLabel(state.platform))}`}</span><strong>${fmt(metric.downloads)}</strong></div>
+          <div class="kpi"><span>Releases</span><strong>${fmt(metric.releasesCount)}</strong></div>
+          <div class="kpi"><span>Wheel assets</span><strong>${fmt(metric.assets)}</strong></div>
+          <div class="kpi"><span>Latest release</span><strong>${escapeHtml(metric.latestDate || "—")}</strong></div>
         </div>
-        <div>
-          <h3 class="subpanel-title">Releases${state.platform === "all" ? "" : ` · ${escapeHtml(platformLabel(state.platform))}`}</h3>
-          <div class="release-table-wrap">
-            <table class="release-table">
-              <thead><tr><th>Release</th><th>Date</th><th>Platform</th><th class="num">Downloads</th><th class="num">Assets</th></tr></thead>
-              <tbody>${releaseRows || `<tr><td colspan="5">No releases for this platform.</td></tr>`}</tbody>
-            </table>
+        <div class="detail-grid">
+          <div>
+            <h3 class="subpanel-title">Downloads by platform (all time)</h3>
+            <div class="mini-bars">${platformBars || '<div class="empty-state">No platform data.</div>'}</div>
+            <h3 class="subpanel-title" style="margin-top:20px;">Release age attribution</h3>
+            <div class="mini-bars">${ageBars}</div>
           </div>
-          ${releaseNote}
+          <div>
+            <h3 class="subpanel-title">Releases${state.platform === "all" ? "" : ` · ${escapeHtml(platformLabel(state.platform))}`}</h3>
+            <div class="release-table-wrap">
+              <table class="release-table">
+                <thead><tr><th>Release</th><th>Date</th><th>Platform</th><th class="num">Downloads</th><th class="num">Assets</th></tr></thead>
+                <tbody>${releaseRows || `<tr><td colspan="5">No releases for this platform.</td></tr>`}</tbody>
+              </table>
+            </div>
+            ${releaseNote}
+          </div>
         </div>
+        <div class="detail-note">Cumulative GitHub Release asset downloads for <strong>${escapeHtml(pkg.name)}</strong>. Click a platform bar to filter the whole dashboard.</div>
       </div>
-      <div class="detail-note">Cumulative GitHub Release asset downloads for <strong>${escapeHtml(pkg.name)}</strong>. Click a platform bar to filter the whole dashboard.</div>
     `;
     container.querySelectorAll("[data-detail-platform]").forEach((button) => {
       button.addEventListener("click", () => setPlatform(button.dataset.detailPlatform));
     });
-    container.querySelector("[data-clear-selection]").addEventListener("click", clearSelection);
+    container.querySelector("[data-clear-selection]")?.addEventListener("click", clearSelection);
   }
 
   function renderAll() {
     renderPlatformFilter();
     renderSummary();
     renderTopPackages();
-    renderPlatformDonut();
+    renderPlatformShare();
     renderAgeChart();
     renderTrend();
     renderTable();

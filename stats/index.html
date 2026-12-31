@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LightSeek Wheel Download Stats</title>
+  <title>Download statistics · lightseekorg/whl</title>
   <meta name="description" content="Download statistics for wheels published at lightseek.org/whl, collected from GitHub Releases.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%230969da'/%3E%3Cpath fill='%23fff' d='M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%231f2328' d='M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="vendor/primer.css">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -25,16 +25,18 @@
     <symbol id="octicon-repo" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></symbol>
     <symbol id="octicon-mark-github" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></symbol>
   </svg>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="./">
-        <span class="brand-mark"><svg width="18" height="18"><use href="#octicon-download"/></svg></span>
-        <span class="brand-text"><strong>LightSeek Wheel Stats</strong><small>lightseek.org/whl</small></span>
+  <header class="AppHeader">
+    <div class="AppHeader-inner">
+      <a class="AppHeader-logo" href="https://github.com/lightseekorg/whl" aria-label="lightseekorg/whl on GitHub">
+        <svg width="32" height="32"><use href="#octicon-mark-github"/></svg>
       </a>
-      <div class="header-actions">
-        <a class="btn-ghost" href="https://lightseek.org/whl/"><svg><use href="#octicon-package"/></svg>Wheel Index</a>
-        <a class="btn-ghost" href="https://github.com/lightseekorg/whl"><svg><use href="#octicon-mark-github"/></svg>GitHub</a>
+      <a class="AppHeader-title" href="./">Wheel Stats</a>
+      <nav class="AppHeader-nav" aria-label="Global">
+        <a href="https://lightseek.org/whl/">Wheel index</a>
+        <a href="https://github.com/lightseekorg/whl/releases">Releases</a>
+        <a href="https://github.com/lightseekorg/whl">Repository</a>
+      </nav>
+      <div class="AppHeader-actions">
         <div class="theme-switch" role="group" aria-label="Color mode">
           <button type="button" data-theme-mode="auto" title="System theme" aria-label="System theme" aria-pressed="true"><svg><use href="#octicon-devices"/></svg></button>
           <button type="button" data-theme-mode="light" title="Light theme" aria-label="Light theme" aria-pressed="false"><svg><use href="#octicon-sun"/></svg></button>
@@ -44,146 +46,197 @@
     </div>
   </header>
 
-  <main class="container page-main">
-    <section class="hero">
-      <div>
-        <div class="eyebrow"><span class="dot"></span>GitHub Releases · daily snapshot</div>
-        <h1>Wheel download statistics</h1>
-        <p>Download counts for every wheel published to <a href="https://lightseek.org/whl/">lightseek.org/whl</a>, collected from <code>lightseekorg/whl</code> GitHub Releases and updated by a daily snapshot workflow.</p>
-      </div>
-      <div class="hero-meta" id="updated-box">
-        <strong><span class="updated-dot"></span><span id="updated-at">Loading…</span></strong>
-        <span id="updated-detail"></span>
-      </div>
-    </section>
-
-    <div id="load-error" class="load-error" hidden></div>
-
-    <section class="metric-grid" aria-label="Summary">
-      <div class="card metric-card">
-        <div class="metric-accent"></div>
-        <div class="metric-label"><svg><use href="#octicon-download"/></svg>Total downloads</div>
-        <div class="metric-value" id="metric-downloads">—</div>
-        <div class="metric-foot" id="metric-downloads-foot">Cumulative GitHub Release asset downloads</div>
-      </div>
-      <div class="card metric-card">
-        <div class="metric-label"><svg><use href="#octicon-package"/></svg>Packages</div>
-        <div class="metric-value" id="metric-packages">—</div>
-        <div class="metric-foot" id="metric-packages-foot">Published wheel packages</div>
-      </div>
-      <div class="card metric-card">
-        <div class="metric-label"><svg><use href="#octicon-tag"/></svg>Releases</div>
-        <div class="metric-value" id="metric-releases">—</div>
-        <div class="metric-foot" id="metric-releases-foot">GitHub Releases with wheel assets</div>
-      </div>
-      <div class="card metric-card">
-        <div class="metric-label"><svg><use href="#octicon-repo"/></svg>Wheel assets</div>
-        <div class="metric-value" id="metric-assets">—</div>
-        <div class="metric-foot" id="metric-assets-foot">Distinct .whl / .tar.gz files</div>
-      </div>
-    </section>
-
-    <section class="card controls" aria-label="Filters">
-      <div class="search-wrap">
-        <svg><use href="#octicon-search"/></svg>
-        <input id="package-search" class="search-input" type="search" aria-label="Filter packages" placeholder="Filter packages…" autocomplete="off">
-      </div>
-      <div class="control-group">
-        <span class="control-label">Platform</span>
-        <div class="segmented" id="platform-filter" role="group" aria-label="Platform filter"></div>
-      </div>
-      <div class="control-group">
-        <label class="control-label" for="package-sort">Sort</label>
-        <select id="package-sort" class="select-input">
-          <option value="downloads">Downloads</option>
-          <option value="name">Package name</option>
-          <option value="latest">Latest release</option>
-        </select>
-      </div>
-    </section>
-
-    <section class="charts-grid">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Top packages</h2>
-            <p class="card-subtitle">Ranked by cumulative downloads for the selected platform.</p>
-          </div>
+  <div class="repo-header">
+    <div class="container repo-header-inner">
+      <div class="repo-title-row">
+        <div class="repo-title">
+          <svg class="repo-icon"><use href="#octicon-repo"/></svg>
+          <a href="https://github.com/lightseekorg">lightseekorg</a>
+          <span class="repo-slash">/</span>
+          <a class="repo-name" href="https://github.com/lightseekorg/whl">whl</a>
+          <span class="gh-label gh-label-outline">Public</span>
         </div>
-        <div class="card-body"><div id="top-packages" class="bar-list"></div></div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Downloads by platform</h2>
-            <p class="card-subtitle">Release tags grouped by CUDA / ROCm suffix.</p>
-          </div>
+        <div class="repo-title-actions">
+          <a class="btn btn-sm" href="https://lightseek.org/whl/"><svg><use href="#octicon-package"/></svg>Wheel index</a>
+          <a class="btn btn-sm" href="https://github.com/lightseekorg/whl"><svg><use href="#octicon-mark-github"/></svg>Repository</a>
         </div>
-        <div class="card-body">
-          <div class="donut-layout">
-            <div class="donut">
-              <svg id="platform-donut" viewBox="0 0 42 42" aria-hidden="true"></svg>
-              <div class="donut-center"><strong id="donut-total">—</strong><span>downloads</span></div>
+      </div>
+      <nav class="repo-tabs" aria-label="Repository navigation">
+        <a class="repo-tab" href="https://lightseek.org/whl/">Wheel index</a>
+        <a class="repo-tab" href="https://github.com/lightseekorg/whl/releases">Releases</a>
+        <a class="repo-tab active" href="./" aria-current="page">Download stats</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container page-layout">
+    <div class="page-heading">
+      <h1>Download statistics</h1>
+      <p>Cumulative wheel downloads for <a href="https://lightseek.org/whl/">lightseek.org/whl</a>, collected from GitHub Releases.</p>
+    </div>
+    <div class="page-grid">
+      <div class="main-column">
+        <div id="load-error" class="flash flash-error" hidden></div>
+
+        <section class="Box" aria-label="Overview">
+          <div class="Box-header">
+            <h2 class="Box-title">Overview</h2>
+            <span class="Box-header-meta" id="updated-box"><span class="updated-dot"></span><strong id="updated-at">Loading…</strong> <code id="updated-detail"></code></span>
+          </div>
+          <div class="overview-grid">
+            <div class="overview-stat">
+              <div class="metric-label"><svg><use href="#octicon-download"/></svg>Total downloads</div>
+              <div class="metric-value" id="metric-downloads">—</div>
+              <div class="metric-foot" id="metric-downloads-foot">Cumulative GitHub Release downloads</div>
             </div>
-            <div id="platform-legend" class="legend"></div>
+            <div class="overview-stat">
+              <div class="metric-label"><svg><use href="#octicon-package"/></svg>Packages</div>
+              <div class="metric-value" id="metric-packages">—</div>
+              <div class="metric-foot" id="metric-packages-foot">Published wheel packages</div>
+            </div>
+            <div class="overview-stat">
+              <div class="metric-label"><svg><use href="#octicon-tag"/></svg>Releases</div>
+              <div class="metric-value" id="metric-releases">—</div>
+              <div class="metric-foot" id="metric-releases-foot">GitHub Releases with wheel assets</div>
+            </div>
+            <div class="overview-stat">
+              <div class="metric-label"><svg><use href="#octicon-repo"/></svg>Wheel assets</div>
+              <div class="metric-value" id="metric-assets">—</div>
+              <div class="metric-foot" id="metric-assets-foot">Distinct .whl / .tar.gz files</div>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <section class="charts-grid-2">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Release age attribution</h2>
-            <p class="card-subtitle">Cumulative downloads grouped by how old the release was at snapshot time.</p>
+        <section class="Box toolbar" aria-label="Filters">
+          <div class="search-wrap">
+            <svg><use href="#octicon-search"/></svg>
+            <input id="package-search" class="form-control search-input" type="search" placeholder="Filter packages…" autocomplete="off">
           </div>
-        </div>
-        <div class="card-body"><div id="age-chart" class="age-bars"></div></div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Daily downloads</h2>
-            <p class="card-subtitle" id="trend-subtitle">Day-over-day delta from stored snapshots.</p>
+          <div class="toolbar-control">
+            <span class="control-label">Platform</span>
+            <div class="segmented" id="platform-filter" role="group" aria-label="Platform filter"></div>
           </div>
+          <div class="toolbar-control">
+            <span class="control-label">Sort</span>
+            <select id="package-sort" class="form-select select-input">
+              <option value="downloads">Downloads</option>
+              <option value="name">Package name</option>
+              <option value="latest">Latest release</option>
+            </select>
+          </div>
+        </section>
+
+        <div class="charts-grid">
+          <section class="Box">
+            <div class="Box-header">
+              <div><h2 class="Box-title">Top packages</h2></div>
+              <span class="Box-header-meta" id="top-platform-label"></span>
+            </div>
+            <div class="Box-body"><div id="top-packages" class="bar-list"></div></div>
+          </section>
+
+          <section class="Box">
+            <div class="Box-header">
+              <h2 class="Box-title">Downloads by platform</h2>
+              <span class="Box-header-meta" id="platform-total"></span>
+            </div>
+            <div class="Box-body">
+              <div id="platform-bar" class="language-bar" aria-hidden="true"></div>
+              <div id="platform-legend" class="language-legend"></div>
+            </div>
+          </section>
+
+          <section class="Box">
+            <div class="Box-header">
+              <h2 class="Box-title">Release age attribution</h2>
+            </div>
+            <div class="Box-body">
+              <p class="Box-subtitle">Cumulative downloads grouped by how old the release was at snapshot time.</p>
+              <div id="age-chart" class="bar-list"></div>
+            </div>
+          </section>
+
+          <section class="Box">
+            <div class="Box-header">
+              <h2 class="Box-title">Daily downloads</h2>
+              <span class="Box-header-meta" id="trend-subtitle"></span>
+            </div>
+            <div class="Box-body" id="trend-section"></div>
+          </section>
         </div>
-        <div class="card-body" id="trend-section"></div>
-      </div>
-    </section>
 
-    <section class="card packages-card" aria-label="Packages">
-      <div class="card-header" style="padding-bottom: 12px;">
-        <div>
-          <h2 class="card-title">Packages</h2>
-          <p class="card-subtitle" id="package-count">—</p>
-        </div>
-      </div>
-      <div class="table-scroll">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Package</th>
-              <th class="num">Downloads</th>
-              <th class="num">Share</th>
-              <th>Latest release</th>
-              <th>Platforms</th>
-              <th>Index status</th>
-            </tr>
-          </thead>
-          <tbody id="package-rows"></tbody>
-        </table>
-      </div>
-    </section>
+        <section class="Box packages-box" aria-label="Packages">
+          <div class="Box-header">
+            <h2 class="Box-title">Packages</h2>
+            <span class="Counter" id="package-count">—</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Package</th>
+                  <th class="num">Downloads</th>
+                  <th class="num">Share</th>
+                  <th>Latest release</th>
+                  <th>Platforms</th>
+                  <th>Index status</th>
+                </tr>
+              </thead>
+              <tbody id="package-rows"></tbody>
+            </table>
+          </div>
+        </section>
 
-    <section class="card detail-card" id="package-detail" aria-live="polite" aria-label="Package details" tabindex="-1">
-      <div class="empty-detail">Select a package to see its details.</div>
-    </section>
+        <section class="Box detail-box" id="package-detail" aria-live="polite">
+          <div class="blankslate">Select a package to see its details.</div>
+        </section>
 
-    <footer class="site-footer">
-      <p><strong>About this data.</strong> Download counts are the cumulative <code>download_count</code> reported by the GitHub Releases API for assets in <a href="https://github.com/lightseekorg/whl">lightseekorg/whl</a>. They include automated installs, CI, and mirrors, and are not unique users. Release-age buckets attribute a release's cumulative downloads by publication date; they are not downloads that happened in that window.</p>
-      <p>Daily deltas come from a snapshot stored each day in <code>stats/data/history.json</code>; the chart populates after the next snapshot. Snapshot: <span id="footer-snapshot">—</span>.</p>
-    </footer>
+        <footer class="footer">
+          <span>© 2026 LightSeek Foundation</span>
+          <a href="https://lightseek.org/whl/">Wheel index</a>
+          <a href="https://github.com/lightseekorg/whl">GitHub</a>
+          <a href="https://github.com/lightseekorg/whl/releases">Releases</a>
+        </footer>
+      </div>
+
+      <aside class="sidebar">
+        <section class="sidebar-section">
+          <h2 class="sidebar-title"><svg><use href="#octicon-repo"/></svg>About</h2>
+          <p class="sidebar-text">Download statistics for every wheel published to <a href="https://lightseek.org/whl/">lightseek.org/whl</a>, collected from <code>lightseekorg/whl</code> GitHub Releases.</p>
+          <div class="sidebar-links">
+            <a href="https://lightseek.org/whl/"><svg><use href="#octicon-package"/></svg>Wheel index</a>
+            <a href="https://github.com/lightseekorg/whl/releases"><svg><use href="#octicon-tag"/></svg>Releases</a>
+            <a href="https://github.com/lightseekorg/whl"><svg><use href="#octicon-mark-github"/></svg>Repository</a>
+          </div>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-stats">
+            <div><svg><use href="#octicon-calendar"/></svg><span>Snapshot <strong id="sidebar-snapshot">—</strong></span></div>
+            <div><svg><use href="#octicon-package"/></svg><span><strong id="sidebar-packages">—</strong> packages</span></div>
+            <div><svg><use href="#octicon-tag"/></svg><span><strong id="sidebar-releases">—</strong> releases</span></div>
+            <div><svg><use href="#octicon-download"/></svg><span><strong id="sidebar-downloads">—</strong> cumulative downloads</span></div>
+          </div>
+        </section>
+
+        <section class="sidebar-section">
+          <h2 class="sidebar-title"><svg><use href="#octicon-pulse"/></svg>Data notes</h2>
+          <div class="flash">
+            <p>Download counts are the cumulative <code>download_count</code> reported by the GitHub Releases API. They include CI, automated installs, and mirrors, and are not unique users.</p>
+            <p>Release-age buckets attribute a release's cumulative downloads by publication date; they are not downloads that happened in that window.</p>
+            <p>Daily deltas come from a snapshot stored in <code>stats/data/history.json</code>. The chart populates after the next snapshot.</p>
+          </div>
+        </section>
+
+        <section class="sidebar-section">
+          <h2 class="sidebar-title"><svg><use href="#octicon-graph"/></svg>Collection</h2>
+          <p class="sidebar-text">A scheduled workflow updates <code>stats/data/latest.json</code> and <code>stats/data/history.json</code> every day at 02:23 UTC.</p>
+          <div class="sidebar-links">
+            <a href="https://github.com/lightseekorg/whl/blob/gh-pages/stats/build_stats.py"><svg><use href="#octicon-graph"/></svg>build_stats.py</a>
+            <a href="https://github.com/lightseekorg/whl/blob/gh-pages/.github/workflows/update-wheel-stats.yml"><svg><use href="#octicon-pulse"/></svg>Update workflow</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <span id="footer-snapshot" hidden></span>
   </main>
 </body>
 </html>
