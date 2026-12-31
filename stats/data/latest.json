@@ -9015,6 +9015,7 @@
         "181+": 45
       },
       "indexed_in": [
+        "rocm7.2",
         "archive/rocm7.2"
       ],
       "release_list": [
@@ -9078,6 +9079,7 @@
         "181+": 37
       },
       "indexed_in": [
+        "rocm7.2",
         "archive/rocm7.2"
       ],
       "release_list": [
