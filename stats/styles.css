@@ -64,11 +64,16 @@ code {
 .AppHeader-logo {
   display: inline-flex;
   align-items: center;
-  color: var(--gh-header-fg);
+  justify-content: center;
+  width: 36px;
+  height: 32px;
   padding: 4px;
   border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
-.AppHeader-logo:hover { color: var(--gh-header-fg); opacity: 0.85; }
+.AppHeader-logo:hover { opacity: 0.88; }
+.AppHeader-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .AppHeader-title {
   color: var(--gh-header-fg);
   font-size: 15px;
