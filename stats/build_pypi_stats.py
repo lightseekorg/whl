@@ -9,7 +9,7 @@ from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
-PACKAGES = ("tokenspeed-mla", "tokenspeed-smg", "tokenspeed-triton", "futuretensor")
+PACKAGES = ("tokenspeed-mla", "tokenspeed-smg", "tokenspeed-triton")
 OUTPUT = Path(__file__).parent / "data" / "pypi.json"
 
 
@@ -73,6 +73,7 @@ def version_counts(history):
 
 def main():
     history = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
+    history = {name: history[name] for name in PACKAGES if name in history}
     for package in PACKAGES:
         try:
             days = daily_counts(package)

@@ -17,6 +17,7 @@ from collections import defaultdict
 REPO = "lightseekorg/whl"
 API_URL = f"https://api.github.com/repos/{REPO}/releases"
 EXCLUDED_PACKAGES = {
+    "futuretensor",
     "smg",
     "smg-grpc-proto",
     "smg-grpc-servicer",
@@ -40,8 +41,6 @@ UNIVERSAL_PACKAGES = {
     "smg",
     "tokenspeed-engine",
     "tokenspeed-scheduler",
-    "tokenspeed-futuretensor",
-    "futuretensor",
 }
 ROCM_PACKAGES = {
     "tokenspeed-kernel-amd",
