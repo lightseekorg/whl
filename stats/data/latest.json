@@ -17,10 +17,10 @@
     "181+"
   ],
   "totals": {
-    "downloads": 105302,
-    "assets": 2821,
-    "releases": 603,
-    "packages": 18,
+    "downloads": 105278,
+    "assets": 2801,
+    "releases": 599,
+    "packages": 17,
     "platforms": 6
   },
   "platforms": {
@@ -30,9 +30,9 @@
       "releases": 63
     },
     "universal": {
-      "downloads": 29885,
-      "assets": 506,
-      "releases": 169
+      "downloads": 29861,
+      "assets": 486,
+      "releases": 165
     },
     "cu130": {
       "downloads": 13139,
@@ -56,7 +56,7 @@
     }
   },
   "age_buckets_totals": {
-    "0-30": 16067,
+    "0-30": 16043,
     "31-90": 37853,
     "91-180": 50627,
     "181+": 755
@@ -6049,69 +6049,6 @@
           "downloads": 40,
           "assets": 1,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-tritonblas-v0.1.0.post20260510"
-        }
-      ],
-      "indexed": true
-    },
-    {
-      "name": "futuretensor",
-      "downloads": 24,
-      "assets": 20,
-      "releases": 4,
-      "latest_date": "2026-12-31",
-      "latest_tag": "futuretensor-v1.0.3",
-      "platforms": {
-        "universal": {
-          "downloads": 24,
-          "assets": 20,
-          "releases": 4
-        }
-      },
-      "age_buckets": {
-        "0-30": 24,
-        "31-90": 0,
-        "91-180": 0,
-        "181+": 0
-      },
-      "indexed_in": [
-        "universal"
-      ],
-      "release_list": [
-        {
-          "tag": "futuretensor-v1.0.3",
-          "date": "2026-12-31",
-          "platform": "universal",
-          "age": "0-30",
-          "downloads": 5,
-          "assets": 5,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/futuretensor-v1.0.3"
-        },
-        {
-          "tag": "futuretensor-v1.0.2",
-          "date": "2026-12-30",
-          "platform": "universal",
-          "age": "0-30",
-          "downloads": 9,
-          "assets": 5,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/futuretensor-v1.0.2"
-        },
-        {
-          "tag": "futuretensor-v1.0.1",
-          "date": "2026-12-29",
-          "platform": "universal",
-          "age": "0-30",
-          "downloads": 5,
-          "assets": 5,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/futuretensor-v1.0.1"
-        },
-        {
-          "tag": "futuretensor-v1.0.0",
-          "date": "2026-12-29",
-          "platform": "universal",
-          "age": "0-30",
-          "downloads": 5,
-          "assets": 5,
-          "url": "https://github.com/lightseekorg/whl/releases/tag/futuretensor-v1.0.0"
         }
       ],
       "indexed": true
