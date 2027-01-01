@@ -106,5 +106,113 @@
         "cu129": 78
       }
     }
+  },
+  {
+    "date": "2027-01-01",
+    "captured_at": "2027-01-01T02:31:09Z",
+    "total": 105302,
+    "platforms": {
+      "universal": 29885,
+      "rocm7.2": 9428,
+      "cu130": 13139,
+      "cu134": 266,
+      "cu129": 52577,
+      "unknown": 7
+    },
+    "packages": {
+      "futuretensor": 24,
+      "tokenspeed": 16105,
+      "tokenspeed-deepep": 5833,
+      "tokenspeed-deepgemm": 6188,
+      "tokenspeed-deepselect": 4867,
+      "tokenspeed-engine": 13756,
+      "tokenspeed-fa3": 5744,
+      "tokenspeed-fast-hadamard-transform": 5754,
+      "tokenspeed-flashkda": 5713,
+      "tokenspeed-flashmla": 6007,
+      "tokenspeed-flashmla-legacy": 18,
+      "tokenspeed-iris": 64,
+      "tokenspeed-kernel": 15828,
+      "tokenspeed-kernel-amd": 4042,
+      "tokenspeed-mooncake": 9443,
+      "tokenspeed-tritonblas": 40,
+      "tokenspeed-trtllm-kernel": 5797,
+      "torch": 79
+    },
+    "package_platforms": {
+      "futuretensor": {
+        "universal": 24
+      },
+      "tokenspeed": {
+        "universal": 16105
+      },
+      "tokenspeed-deepep": {
+        "cu134": 12,
+        "cu130": 136,
+        "cu129": 5685
+      },
+      "tokenspeed-deepgemm": {
+        "cu134": 91,
+        "cu129": 5988,
+        "cu130": 109
+      },
+      "tokenspeed-deepselect": {
+        "cu134": 16,
+        "cu130": 143,
+        "cu129": 4708
+      },
+      "tokenspeed-engine": {
+        "universal": 13756
+      },
+      "tokenspeed-fa3": {
+        "cu130": 94,
+        "cu129": 5650
+      },
+      "tokenspeed-fast-hadamard-transform": {
+        "cu134": 24,
+        "cu129": 5599,
+        "cu130": 131
+      },
+      "tokenspeed-flashkda": {
+        "cu134": 8,
+        "cu129": 5665,
+        "cu130": 40
+      },
+      "tokenspeed-flashmla": {
+        "cu134": 97,
+        "cu129": 5815,
+        "cu130": 95
+      },
+      "tokenspeed-flashmla-legacy": {
+        "cu134": 18
+      },
+      "tokenspeed-iris": {
+        "rocm7.2": 64
+      },
+      "tokenspeed-kernel": {
+        "rocm7.2": 3996,
+        "cu130": 11777,
+        "unknown": 7,
+        "cu129": 48
+      },
+      "tokenspeed-kernel-amd": {
+        "rocm7.2": 4042
+      },
+      "tokenspeed-mooncake": {
+        "rocm7.2": 1286,
+        "cu130": 354,
+        "cu129": 7803
+      },
+      "tokenspeed-tritonblas": {
+        "rocm7.2": 40
+      },
+      "tokenspeed-trtllm-kernel": {
+        "cu130": 260,
+        "cu129": 5537
+      },
+      "torch": {
+        "cu129": 79
+      }
+    }
   }
 ]
