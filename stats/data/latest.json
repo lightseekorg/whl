@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T02:31:09Z",
+  "generated_at": "2027-01-02T02:30:14Z",
   "repo": "lightseekorg/whl",
   "platform_labels": {
     "cu129": "CUDA 12.9",
@@ -17,32 +17,32 @@
     "181+"
   ],
   "totals": {
-    "downloads": 105278,
-    "assets": 2801,
-    "releases": 599,
+    "downloads": 106428,
+    "assets": 2820,
+    "releases": 604,
     "packages": 17,
     "platforms": 6
   },
   "platforms": {
     "cu129": {
-      "downloads": 52577,
+      "downloads": 52967,
       "assets": 468,
       "releases": 63
     },
     "universal": {
-      "downloads": 29861,
-      "assets": 486,
-      "releases": 165
+      "downloads": 30451,
+      "assets": 492,
+      "releases": 167
     },
     "cu130": {
-      "downloads": 13139,
-      "assets": 1136,
-      "releases": 155
+      "downloads": 13175,
+      "assets": 1143,
+      "releases": 156
     },
     "rocm7.2": {
-      "downloads": 9428,
-      "assets": 597,
-      "releases": 201
+      "downloads": 9562,
+      "assets": 603,
+      "releases": 203
     },
     "cu134": {
       "downloads": 266,
@@ -56,30 +56,30 @@
     }
   },
   "age_buckets_totals": {
-    "0-30": 16043,
-    "31-90": 37853,
-    "91-180": 50627,
+    "0-30": 16101,
+    "31-90": 38424,
+    "91-180": 51148,
     "181+": 755
   },
   "packages": [
     {
       "name": "tokenspeed",
-      "downloads": 16105,
-      "assets": 200,
-      "releases": 101,
-      "latest_date": "2027-01-01",
-      "latest_tag": "tokenspeed-nightly-v0.1.1.post20270101",
+      "downloads": 16200,
+      "assets": 202,
+      "releases": 102,
+      "latest_date": "2027-01-02",
+      "latest_tag": "tokenspeed-nightly-v0.1.1.post20270102",
       "platforms": {
         "universal": {
-          "downloads": 16105,
-          "assets": 200,
-          "releases": 101
+          "downloads": 16200,
+          "assets": 202,
+          "releases": 102
         }
       },
       "age_buckets": {
-        "0-30": 4036,
-        "31-90": 11873,
-        "91-180": 196,
+        "0-30": 4131,
+        "31-90": 11807,
+        "91-180": 262,
         "181+": 0
       },
       "indexed_in": [
@@ -91,11 +91,20 @@
       ],
       "release_list": [
         {
+          "tag": "tokenspeed-nightly-v0.1.1.post20270102",
+          "date": "2027-01-02",
+          "platform": "universal",
+          "age": "0-30",
+          "downloads": 1,
+          "assets": 2,
+          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-nightly-v0.1.1.post20270102"
+        },
+        {
           "tag": "tokenspeed-nightly-v0.1.1.post20270101",
           "date": "2027-01-01",
           "platform": "universal",
           "age": "0-30",
-          "downloads": 1,
+          "downloads": 27,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-nightly-v0.1.1.post20270101"
         },
@@ -104,7 +113,7 @@
           "date": "2026-12-31",
           "platform": "universal",
           "age": "0-30",
-          "downloads": 27,
+          "downloads": 32,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-nightly-v0.1.1.post20261231"
         },
@@ -113,7 +122,7 @@
           "date": "2026-12-30",
           "platform": "universal",
           "age": "0-30",
-          "downloads": 61,
+          "downloads": 70,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-nightly-v0.1.1.post20261230"
         },
@@ -140,7 +149,7 @@
           "date": "2026-12-29",
           "platform": "universal",
           "age": "0-30",
-          "downloads": 51,
+          "downloads": 52,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-nightly-v0.1.1.post20261229"
         },
@@ -149,7 +158,7 @@
           "date": "2026-12-28",
           "platform": "universal",
           "age": "0-30",
-          "downloads": 52,
+          "downloads": 53,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-nightly-v0.1.1.post20261228"
         },
@@ -167,7 +176,7 @@
           "date": "2026-12-26",
           "platform": "universal",
           "age": "0-30",
-          "downloads": 367,
+          "downloads": 417,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-nightly-v0.1.1.post20261226"
         },
@@ -221,7 +230,7 @@
           "date": "2026-12-20",
           "platform": "universal",
           "age": "0-30",
-          "downloads": 93,
+          "downloads": 94,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-nightly-v0.1.1.post20261220"
         },
@@ -383,7 +392,7 @@
           "date": "2026-12-05",
           "platform": "universal",
           "age": "0-30",
-          "downloads": 126,
+          "downloads": 127,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-nightly-v0.1.1.post20261205"
         },
@@ -976,7 +985,7 @@
           "tag": "tokenspeed-nightly-v0.1.0.post20261002",
           "date": "2026-10-02",
           "platform": "universal",
-          "age": "31-90",
+          "age": "91-180",
           "downloads": 66,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-nightly-v0.1.0.post20261002"
@@ -1004,21 +1013,21 @@
     },
     {
       "name": "tokenspeed-kernel",
-      "downloads": 15828,
-      "assets": 1160,
-      "releases": 201,
-      "latest_date": "2027-01-01",
-      "latest_tag": "tokenspeed-kernel-nightly-v0.1.5.post20270101-rocm72",
+      "downloads": 15930,
+      "assets": 1171,
+      "releases": 203,
+      "latest_date": "2027-01-02",
+      "latest_tag": "tokenspeed-kernel-nightly-v0.1.5.post20270102-rocm72",
       "platforms": {
         "rocm7.2": {
-          "downloads": 3996,
-          "assets": 387,
-          "releases": 94
+          "downloads": 4062,
+          "assets": 391,
+          "releases": 95
         },
         "cu130": {
-          "downloads": 11777,
-          "assets": 753,
-          "releases": 103
+          "downloads": 11813,
+          "assets": 760,
+          "releases": 104
         },
         "unknown": {
           "downloads": 7,
@@ -1032,9 +1041,9 @@
         }
       },
       "age_buckets": {
-        "0-30": 4063,
-        "31-90": 11434,
-        "91-180": 331,
+        "0-30": 4062,
+        "31-90": 11465,
+        "91-180": 403,
         "181+": 0
       },
       "indexed_in": [
@@ -1046,11 +1055,29 @@
       ],
       "release_list": [
         {
+          "tag": "tokenspeed-kernel-nightly-v0.1.5.post20270102-rocm72",
+          "date": "2027-01-02",
+          "platform": "rocm7.2",
+          "age": "0-30",
+          "downloads": 5,
+          "assets": 4,
+          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20270102-rocm72"
+        },
+        {
+          "tag": "tokenspeed-kernel-nightly-v0.1.5.post20270102-cu130",
+          "date": "2027-01-02",
+          "platform": "cu130",
+          "age": "0-30",
+          "downloads": 8,
+          "assets": 7,
+          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20270102-cu130"
+        },
+        {
           "tag": "tokenspeed-kernel-nightly-v0.1.5.post20270101-rocm72",
           "date": "2027-01-01",
           "platform": "rocm7.2",
           "age": "0-30",
-          "downloads": 5,
+          "downloads": 6,
           "assets": 4,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20270101-rocm72"
         },
@@ -1059,7 +1086,7 @@
           "date": "2027-01-01",
           "platform": "cu130",
           "age": "0-30",
-          "downloads": 8,
+          "downloads": 27,
           "assets": 7,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20270101-cu130"
         },
@@ -1068,7 +1095,7 @@
           "date": "2026-12-31",
           "platform": "rocm7.2",
           "age": "0-30",
-          "downloads": 19,
+          "downloads": 20,
           "assets": 4,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20261231-rocm72"
         },
@@ -1077,7 +1104,7 @@
           "date": "2026-12-31",
           "platform": "cu130",
           "age": "0-30",
-          "downloads": 13,
+          "downloads": 17,
           "assets": 7,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20261231-cu130"
         },
@@ -1086,7 +1113,7 @@
           "date": "2026-12-30",
           "platform": "rocm7.2",
           "age": "0-30",
-          "downloads": 34,
+          "downloads": 43,
           "assets": 4,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20261230-rocm72"
         },
@@ -1149,7 +1176,7 @@
           "date": "2026-12-28",
           "platform": "cu130",
           "age": "0-30",
-          "downloads": 36,
+          "downloads": 37,
           "assets": 7,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20261228-cu130"
         },
@@ -1176,7 +1203,7 @@
           "date": "2026-12-26",
           "platform": "rocm7.2",
           "age": "0-30",
-          "downloads": 349,
+          "downloads": 399,
           "assets": 4,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20261226-rocm72"
         },
@@ -1293,7 +1320,7 @@
           "date": "2026-12-20",
           "platform": "cu130",
           "age": "0-30",
-          "downloads": 34,
+          "downloads": 35,
           "assets": 7,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20261220-cu130"
         },
@@ -1590,7 +1617,7 @@
           "date": "2026-12-05",
           "platform": "cu130",
           "age": "0-30",
-          "downloads": 68,
+          "downloads": 69,
           "assets": 7,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20261205-cu130"
         },
@@ -1643,7 +1670,7 @@
           "tag": "tokenspeed-kernel-nightly-v0.1.5.post20261202-rocm72",
           "date": "2026-12-02",
           "platform": "rocm7.2",
-          "age": "0-30",
+          "age": "31-90",
           "downloads": 57,
           "assets": 4,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20261202-rocm72"
@@ -1652,7 +1679,7 @@
           "tag": "tokenspeed-kernel-nightly-v0.1.5.post20261202-cu130",
           "date": "2026-12-02",
           "platform": "cu130",
-          "age": "0-30",
+          "age": "31-90",
           "downloads": 44,
           "assets": 7,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.5.post20261202-cu130"
@@ -2130,7 +2157,7 @@
           "date": "2026-11-06",
           "platform": "cu130",
           "age": "31-90",
-          "downloads": 50,
+          "downloads": 51,
           "assets": 7,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.4.post20261106-cu130"
         },
@@ -2184,7 +2211,7 @@
           "date": "2026-11-03",
           "platform": "cu130",
           "age": "31-90",
-          "downloads": 39,
+          "downloads": 40,
           "assets": 7,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.4.post20261103-cu130"
         },
@@ -2750,7 +2777,7 @@
           "tag": "tokenspeed-kernel-nightly-v0.1.3.post20261003-rocm72",
           "date": "2026-10-03",
           "platform": "rocm7.2",
-          "age": "31-90",
+          "age": "91-180",
           "downloads": 27,
           "assets": 5,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.3.post20261003-rocm72"
@@ -2759,7 +2786,7 @@
           "tag": "tokenspeed-kernel-nightly-v0.1.3.post20261002-cu130",
           "date": "2026-10-02",
           "platform": "cu130",
-          "age": "31-90",
+          "age": "91-180",
           "downloads": 45,
           "assets": 9,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-nightly-v0.1.3.post20261002-cu130"
@@ -2859,21 +2886,21 @@
     },
     {
       "name": "tokenspeed-engine",
-      "downloads": 13756,
-      "assets": 286,
-      "releases": 66,
-      "latest_date": "2027-01-01",
-      "latest_tag": "tokenspeed-engine-v0.1.1.post20270101",
+      "downloads": 14251,
+      "assets": 290,
+      "releases": 67,
+      "latest_date": "2027-01-02",
+      "latest_tag": "tokenspeed-engine-v0.1.1.post20270102",
       "platforms": {
         "universal": {
-          "downloads": 13756,
-          "assets": 286,
-          "releases": 66
+          "downloads": 14251,
+          "assets": 290,
+          "releases": 67
         }
       },
       "age_buckets": {
-        "0-30": 3602,
-        "31-90": 10154,
+        "0-30": 3552,
+        "31-90": 10699,
         "91-180": 0,
         "181+": 0
       },
@@ -2883,11 +2910,20 @@
       ],
       "release_list": [
         {
+          "tag": "tokenspeed-engine-v0.1.1.post20270102",
+          "date": "2027-01-02",
+          "platform": "universal",
+          "age": "0-30",
+          "downloads": 0,
+          "assets": 4,
+          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-engine-v0.1.1.post20270102"
+        },
+        {
           "tag": "tokenspeed-engine-v0.1.1.post20270101",
           "date": "2027-01-01",
           "platform": "universal",
           "age": "0-30",
-          "downloads": 0,
+          "downloads": 22,
           "assets": 4,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-engine-v0.1.1.post20270101"
         },
@@ -2896,7 +2932,7 @@
           "date": "2026-12-31",
           "platform": "universal",
           "age": "0-30",
-          "downloads": 22,
+          "downloads": 26,
           "assets": 4,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-engine-v0.1.1.post20261231"
         },
@@ -2905,7 +2941,7 @@
           "date": "2026-12-30",
           "platform": "universal",
           "age": "0-30",
-          "downloads": 56,
+          "downloads": 65,
           "assets": 4,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-engine-v0.1.1.post20261230"
         },
@@ -2941,7 +2977,7 @@
           "date": "2026-12-28",
           "platform": "universal",
           "age": "0-30",
-          "downloads": 49,
+          "downloads": 50,
           "assets": 4,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-engine-v0.1.1.post20261228"
         },
@@ -3013,7 +3049,7 @@
           "date": "2026-12-20",
           "platform": "universal",
           "age": "0-30",
-          "downloads": 90,
+          "downloads": 91,
           "assets": 4,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-engine-v0.1.1.post20261220"
         },
@@ -3175,7 +3211,7 @@
           "date": "2026-12-05",
           "platform": "universal",
           "age": "0-30",
-          "downloads": 102,
+          "downloads": 103,
           "assets": 4,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-engine-v0.1.1.post20261205"
         },
@@ -3210,7 +3246,7 @@
           "tag": "tokenspeed-engine-v0.1.1.post20261202",
           "date": "2026-12-02",
           "platform": "universal",
-          "age": "0-30",
+          "age": "31-90",
           "downloads": 88,
           "assets": 4,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-engine-v0.1.1.post20261202"
@@ -3409,7 +3445,7 @@
           "date": "2026-11-11",
           "platform": "universal",
           "age": "31-90",
-          "downloads": 6962,
+          "downloads": 7419,
           "assets": 8,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-engine-v0.1.0.post20261112"
         },
@@ -3481,7 +3517,7 @@
     },
     {
       "name": "tokenspeed-mooncake",
-      "downloads": 9443,
+      "downloads": 9497,
       "assets": 211,
       "releases": 28,
       "latest_date": "2026-12-15",
@@ -3498,15 +3534,15 @@
           "releases": 13
         },
         "cu129": {
-          "downloads": 7803,
+          "downloads": 7857,
           "assets": 102,
           "releases": 13
         }
       },
       "age_buckets": {
-        "0-30": 1765,
+        "0-30": 1777,
         "31-90": 2414,
-        "91-180": 5235,
+        "91-180": 5277,
         "181+": 29
       },
       "indexed_in": [
@@ -3520,7 +3556,7 @@
           "date": "2026-12-15",
           "platform": "cu129",
           "age": "0-30",
-          "downloads": 460,
+          "downloads": 472,
           "assets": 8,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-mooncake-v0.3.14.post20261215-cu129"
         },
@@ -3691,7 +3727,7 @@
           "date": "2026-08-25",
           "platform": "cu129",
           "age": "91-180",
-          "downloads": 4747,
+          "downloads": 4789,
           "assets": 8,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-mooncake-v0.3.13.post20260825-cu129"
         },
@@ -3772,7 +3808,7 @@
     },
     {
       "name": "tokenspeed-deepgemm",
-      "downloads": 6188,
+      "downloads": 6230,
       "assets": 208,
       "releases": 28,
       "latest_date": "2026-12-31",
@@ -3784,7 +3820,7 @@
           "releases": 6
         },
         "cu129": {
-          "downloads": 5988,
+          "downloads": 6030,
           "assets": 104,
           "releases": 14
         },
@@ -3797,7 +3833,7 @@
       "age_buckets": {
         "0-30": 12,
         "31-90": 276,
-        "91-180": 5843,
+        "91-180": 5885,
         "181+": 57
       },
       "indexed_in": [
@@ -3946,7 +3982,7 @@
           "date": "2026-09-11",
           "platform": "cu129",
           "age": "91-180",
-          "downloads": 4908,
+          "downloads": 4950,
           "assets": 8,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-deepgemm-v2.8.0.post20260911-cu129"
         },
@@ -4063,7 +4099,7 @@
     },
     {
       "name": "tokenspeed-flashmla",
-      "downloads": 6007,
+      "downloads": 6049,
       "assets": 122,
       "releases": 19,
       "latest_date": "2026-12-31",
@@ -4075,7 +4111,7 @@
           "releases": 4
         },
         "cu129": {
-          "downloads": 5815,
+          "downloads": 5857,
           "assets": 60,
           "releases": 9
         },
@@ -4088,7 +4124,7 @@
       "age_buckets": {
         "0-30": 17,
         "31-90": 0,
-        "91-180": 5822,
+        "91-180": 5864,
         "181+": 168
       },
       "indexed_in": [
@@ -4210,7 +4246,7 @@
           "date": "2026-09-11",
           "platform": "cu129",
           "age": "91-180",
-          "downloads": 4969,
+          "downloads": 5011,
           "assets": 8,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-flashmla-v1.0.0.post20260910-cu129"
         },
@@ -4273,7 +4309,7 @@
     },
     {
       "name": "tokenspeed-deepep",
-      "downloads": 5833,
+      "downloads": 5875,
       "assets": 72,
       "releases": 9,
       "latest_date": "2026-12-09",
@@ -4290,7 +4326,7 @@
           "releases": 4
         },
         "cu129": {
-          "downloads": 5685,
+          "downloads": 5727,
           "assets": 32,
           "releases": 4
         }
@@ -4298,7 +4334,7 @@
       "age_buckets": {
         "0-30": 33,
         "31-90": 0,
-        "91-180": 5699,
+        "91-180": 5741,
         "181+": 101
       },
       "indexed_in": [
@@ -4339,7 +4375,7 @@
           "date": "2026-08-11",
           "platform": "cu129",
           "age": "91-180",
-          "downloads": 5551,
+          "downloads": 5593,
           "assets": 8,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-deepep-v2.1.0.post20260810-cu129"
         },
@@ -4393,7 +4429,7 @@
     },
     {
       "name": "tokenspeed-trtllm-kernel",
-      "downloads": 5797,
+      "downloads": 5839,
       "assets": 91,
       "releases": 13,
       "latest_date": "2026-09-24",
@@ -4405,7 +4441,7 @@
           "releases": 9
         },
         "cu129": {
-          "downloads": 5537,
+          "downloads": 5579,
           "assets": 32,
           "releases": 4
         }
@@ -4413,7 +4449,7 @@
       "age_buckets": {
         "0-30": 0,
         "31-90": 0,
-        "91-180": 5626,
+        "91-180": 5668,
         "181+": 171
       },
       "indexed_in": [
@@ -4471,7 +4507,7 @@
           "date": "2026-08-17",
           "platform": "cu129",
           "age": "91-180",
-          "downloads": 4933,
+          "downloads": 4975,
           "assets": 8,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-trtllm-kernel-v1.3.0.post20260817-cu129"
         },
@@ -4543,7 +4579,7 @@
     },
     {
       "name": "tokenspeed-fast-hadamard-transform",
-      "downloads": 5754,
+      "downloads": 5796,
       "assets": 72,
       "releases": 10,
       "latest_date": "2026-12-31",
@@ -4555,7 +4591,7 @@
           "releases": 2
         },
         "cu129": {
-          "downloads": 5599,
+          "downloads": 5641,
           "assets": 36,
           "releases": 5
         },
@@ -4568,7 +4604,7 @@
       "age_buckets": {
         "0-30": 42,
         "31-90": 0,
-        "91-180": 5712,
+        "91-180": 5754,
         "181+": 0
       },
       "indexed_in": [
@@ -4645,7 +4681,7 @@
           "date": "2026-08-11",
           "platform": "cu129",
           "age": "91-180",
-          "downloads": 5026,
+          "downloads": 5068,
           "assets": 8,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-fast-hadamard-transform-v1.1.0.post20260810-cu129"
         },
@@ -4672,7 +4708,7 @@
     },
     {
       "name": "tokenspeed-fa3",
-      "downloads": 5744,
+      "downloads": 5786,
       "assets": 8,
       "releases": 4,
       "latest_date": "2026-08-11",
@@ -4684,7 +4720,7 @@
           "releases": 2
         },
         "cu129": {
-          "downloads": 5650,
+          "downloads": 5692,
           "assets": 4,
           "releases": 2
         }
@@ -4692,7 +4728,7 @@
       "age_buckets": {
         "0-30": 0,
         "31-90": 0,
-        "91-180": 5615,
+        "91-180": 5657,
         "181+": 129
       },
       "indexed_in": [
@@ -4714,7 +4750,7 @@
           "date": "2026-08-11",
           "platform": "cu129",
           "age": "91-180",
-          "downloads": 5525,
+          "downloads": 5567,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-fa3-v3.0.0.post20260810-cu129"
         },
@@ -4741,7 +4777,7 @@
     },
     {
       "name": "tokenspeed-flashkda",
-      "downloads": 5713,
+      "downloads": 5755,
       "assets": 80,
       "releases": 10,
       "latest_date": "2026-09-26",
@@ -4753,7 +4789,7 @@
           "releases": 1
         },
         "cu129": {
-          "downloads": 5665,
+          "downloads": 5707,
           "assets": 40,
           "releases": 5
         },
@@ -4766,7 +4802,7 @@
       "age_buckets": {
         "0-30": 0,
         "31-90": 0,
-        "91-180": 5713,
+        "91-180": 5755,
         "181+": 0
       },
       "indexed_in": [
@@ -4807,7 +4843,7 @@
           "date": "2026-08-11",
           "platform": "cu129",
           "age": "91-180",
-          "downloads": 4774,
+          "downloads": 4816,
           "assets": 8,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-flashkda-v0.0.1.post20260810-cu129"
         },
@@ -4870,7 +4906,7 @@
     },
     {
       "name": "tokenspeed-deepselect",
-      "downloads": 4867,
+      "downloads": 4909,
       "assets": 64,
       "releases": 8,
       "latest_date": "2026-12-23",
@@ -4887,7 +4923,7 @@
           "releases": 3
         },
         "cu129": {
-          "downloads": 4708,
+          "downloads": 4750,
           "assets": 24,
           "releases": 3
         }
@@ -4895,7 +4931,7 @@
       "age_buckets": {
         "0-30": 56,
         "31-90": 0,
-        "91-180": 4811,
+        "91-180": 4853,
         "181+": 0
       },
       "indexed_in": [
@@ -4963,7 +4999,7 @@
           "date": "2026-09-11",
           "platform": "cu129",
           "age": "91-180",
-          "downloads": 4687,
+          "downloads": 4729,
           "assets": 8,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-deepselect-v1.0.0.post20260910-cu129"
         },
@@ -4981,22 +5017,22 @@
     },
     {
       "name": "tokenspeed-kernel-amd",
-      "downloads": 4042,
-      "assets": 198,
-      "releases": 100,
-      "latest_date": "2027-01-01",
-      "latest_tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20270101",
+      "downloads": 4110,
+      "assets": 200,
+      "releases": 101,
+      "latest_date": "2027-01-02",
+      "latest_tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20270102",
       "platforms": {
         "rocm7.2": {
-          "downloads": 4042,
-          "assets": 198,
-          "releases": 100
+          "downloads": 4110,
+          "assets": 200,
+          "releases": 101
         }
       },
       "age_buckets": {
-        "0-30": 2320,
-        "31-90": 1687,
-        "91-180": 24,
+        "0-30": 2322,
+        "31-90": 1748,
+        "91-180": 29,
         "181+": 11
       },
       "indexed_in": [
@@ -5005,11 +5041,20 @@
       ],
       "release_list": [
         {
+          "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20270102",
+          "date": "2027-01-02",
+          "platform": "rocm7.2",
+          "age": "0-30",
+          "downloads": 3,
+          "assets": 2,
+          "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-amd-nightly-v0.1.4.post20270102"
+        },
+        {
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20270101",
           "date": "2027-01-01",
           "platform": "rocm7.2",
           "age": "0-30",
-          "downloads": 3,
+          "downloads": 9,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-amd-nightly-v0.1.4.post20270101"
         },
@@ -5036,7 +5081,7 @@
           "date": "2026-12-30",
           "platform": "rocm7.2",
           "age": "0-30",
-          "downloads": 38,
+          "downloads": 47,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-amd-nightly-v0.1.4.post20261230"
         },
@@ -5081,7 +5126,7 @@
           "date": "2026-12-26",
           "platform": "rocm7.2",
           "age": "0-30",
-          "downloads": 352,
+          "downloads": 402,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-amd-nightly-v0.1.4.post20261226"
         },
@@ -5296,7 +5341,7 @@
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.4.post20261202",
           "date": "2026-12-02",
           "platform": "rocm7.2",
-          "age": "0-30",
+          "age": "31-90",
           "downloads": 66,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-amd-nightly-v0.1.4.post20261202"
@@ -5845,7 +5890,7 @@
           "tag": "tokenspeed-kernel-amd-nightly-v0.1.3.post20261003",
           "date": "2026-10-03",
           "platform": "rocm7.2",
-          "age": "31-90",
+          "age": "91-180",
           "downloads": 5,
           "assets": 2,
           "url": "https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-amd-nightly-v0.1.3.post20261003"
